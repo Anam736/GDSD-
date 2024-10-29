@@ -6,3 +6,8 @@ Student information:
 Student Name: Georg Haar
 Student E-Mail: georg.haar@informatik.hs-fulda.de  
 GitHub Username: GeorgHaar
+
+Student Name: Navneeth Krishna Anil
+Student E-Mail: 
+navneeth-krishna.anil@informatik.hs-fulda.de
+Github Username: 
