@@ -10,4 +10,8 @@ GitHub Username: GeorgHaar
 Student Name: Navneeth Krishna Anil
 Student E-Mail: 
 navneeth-krishna.anil@informatik.hs-fulda.de
-Github Username: NavneethKrishnaAnil
+GitHub Username: NavneethKrishnaAnil
+
+Student Name: Steffen Helmke
+Student E-Mail: steffen.helmke@informatik.hs-fulda.de
+GitHub Username: SteffenHelmke
