@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About Me</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        background-image: url("pictures/background.png");
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        color: #212427;
+        padding: 20px;
+        min-height: 100vh;
+      }
+
+      h1 {
+        color: #212427;
+        margin-bottom: 10px;
+      }
+
+      .container {
+        text-align: center;
+        max-width: 90%;
+        margin-top: 50px;
+        padding: 30px;
+        border-radius: 8px;
+        background-color: rgba(255, 255, 255, 0.9);
+        box-shadow: 0px 8px 12px rgba(0, 0, 0, 0.2);
+      }
+
+      .photo {
+        width: 200px;
+        height: 200px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin-top: 20px;
+        box-shadow: 0px 8px 12px rgba(0, 0, 0, 0.2);
+      }
+
+      .section {
+        margin-top: 25px;
+        text-align: left;
+      }
+
+      h2 {
+        color: #212427;
+        margin-bottom: 10px;
+      }
+
+      /* For the background change */
+      @media (max-width: 1350px) {
+        body {
+          background-image: none;
+          background-color: #ffffff;
+        }
+        .photo-row {
+          display: flex;
+          justify-content: center;
+          gap: 20px;
+          margin-top: 20px;
+        }
+        .photocat1,
+        .photo,
+        .photocat2 {
+          width: 200px;
+          height: 200px;
+          border-radius: 50%;
+          object-fit: cover;
+          box-shadow: 0px 8px 12px rgba(0, 0, 0, 0.2);
+          display: block;
+        }
+      }
+
+      @media (max-height: 700px) {
+        body {
+          background-image: none;
+          background-color: #ffffff;
+        }
+        .photo-row {
+          display: flex;
+          justify-content: center;
+          gap: 20px;
+          margin-top: 20px;
+        }
+        .photocat1,
+        .photo,
+        .photocat2 {
+          width: 200px;
+          height: 200px;
+          border-radius: 50%;
+          object-fit: cover;
+          box-shadow: 0px 8px 12px rgba(0, 0, 0, 0.2);
+          display: block;
+        }
+      }
+
+      /* For small screens */
+      @media (max-width: 750px) {
+        .container {
+          padding: 20px;
+        }
+
+        .photocat1,
+        .photo,
+        .photocat2 {
+          width: 120px;
+          height: 120px;
+        }
+      }
+      @media (max-width: 450px) {
+        .photocat1,
+        .photo,
+        .photocat2 {
+          width: 70px;
+          height: 70px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Katharina Zarife Canbulat</h1>
+      <div class="photo-row">
+        <img src="pictures/miau1.jpg" class="photocat1" hidden />
+        <img src="pictures/me_hehe.jpg" class="photo" />
+        <img src="pictures/miau2.jpg" class="photocat2" hidden />
+      </div>
+
+      <div class="section">
+        <h2>Studies</h2>
+        <p>
+          I did my "Abitur ;)" in my hometown called Bad Wildungen.
+          After that I moved to Fulda to do my Bachelor <br />
+          in Digital Media. Currently I am doing my Master in Global Software
+          Development.<br />
+          I am hoping to do my semester abroad in South Korea!
+        </p>
+      </div>
+
+      <div class="section">
+        <h2>Role in team project</h2>
+        <p>
+          I was elected Frontend Lead and I am excited to share my knowledge
+          with the team to make this project <br />
+          a once in a lifetime experience.
+        </p>
+      </div>
+
+      <div class="section">
+        <h2>Hobbies</h2>
+        <p>
+          In my free time I love to go to concerts. This year I have been to 19
+          different concerts and there are <br />
+          still (at least) two more planned to come. When I am not travelling, I
+          love to relax and play some video games.
+        </p>
+      </div>
+
+      <div class="section">
+        <h2>Favorite things</h2>
+        <p>
+          There are two things I cannot live without. Cats and noodles. I am
+          very passionate about making the noodles<br />
+          myself, instead of buying them. I also added pictures of my two cats!<br />Sadly,
+          both of them have already passed away, but they will continue to be in my
+          heart forever.
+        </p>
+      </div>
+    </div>
+  </body>
+</html>
