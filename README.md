@@ -19,3 +19,11 @@ GitHub Username: SteffenHelmke
 Student Name: Anam Suroor
 Student E-Mail: anam.suroor@informatik.hs-fulda.de
 GitHub Username: Anam367
+
+Student Name: Shariqa Moin
+Student E-Mail: shariqa.moin@informatik.hs-fulda.de
+GitHub Username: Shariqa725
+
+Student Name: Katharina Zarife Canbulat
+Student Email: katharina-zarife.canbulat@informatik.hs-fulda.de
+GitHub Username: KatharinaZC
