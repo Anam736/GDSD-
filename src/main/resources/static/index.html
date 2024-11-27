@@ -1,11 +1,33 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>StuRent</title>
+    <title>User Management</title>
 </head>
 <body>
-<a>Hello World</a>
+<h1>User Management</h1>
+
+<!-- Erfolgsmeldung -->
+<div id="successMessage" style="display: none;">User successfully added!</div>
+
+<!-- Fehlermeldung -->
+<div id="errorMessage" style="display: none;">Something went wrong!</div>
+
+<!-- Benutzererstellungsformular -->
+<form id="userForm">
+    <label for="username">Username:</label>
+    <input type="text" id="username" name="username" required>
+    <br><br>
+    <label for="firstName">Forname:</label>
+    <input type="text" id="firstName" name="firstName" required>
+    <br><br>
+    <label for="lastName">Surname:</label>
+    <input type="text" id="lastName" name="lastName" required>
+    <br><br>
+    <button type="submit">Submit</button>
+</form>
+
+<script src="script.js"></script> <!-- Verweise auf die JavaScript-Datei -->
 </body>
 </html>
