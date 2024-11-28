@@ -1,61 +1,72 @@
-/* General Styles */
 body {
     font-family: Arial, sans-serif;
     margin: 0;
     padding: 0;
     background-color: #f9f9f9;
     color: #333;
-    text-align: center;
     line-height: 1.6;
+    font-size: 18px;
 }
 
 h1, h2 {
     color: #444;
+    margin-bottom: 30px;
+    text-align: center;
+    font-size: 36px;
+}
+
+h3 {
+    font-size: 28px;
     margin-bottom: 20px;
 }
 
 .container {
-    max-width: 800px;
+    max-width: 1400px;
     margin: 0 auto;
-    padding: 20px;
+    padding: 30px;
 }
 
-/* Form Styles */
+
 form {
     background-color: #fff;
-    padding: 20px;
-    margin: 20px auto;
+    padding: 30px;
+    margin: 30px auto;
     border: 1px solid #ddd;
     border-radius: 6px;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-    max-width: 500px;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+    max-width: 1000px;
     text-align: left;
 }
 
 form label {
     display: block;
     font-weight: bold;
-    margin-bottom: 8px;
+    margin-bottom: 10px;
+    font-size: 20px;
 }
 
-form input[type="text"], form input[type="password"], form input[type="email"], form input[type="file"] {
+form input[type="text"],
+form input[type="number"],
+form textarea,
+form select,
+form input[type="file"] {
     width: 100%;
-    padding: 10px;
-    margin-bottom: 15px;
+    padding: 15px;
+    margin-bottom: 20px;
     border: 1px solid #ccc;
     border-radius: 4px;
-    font-size: 14px;
+    font-size: 18px;
     box-sizing: border-box;
 }
 
 form button {
     width: 100%;
-    padding: 12px;
+    padding: 15px;
     background-color: #007bff;
     color: white;
     border: none;
     border-radius: 4px;
-    font-size: 16px;
+    font-size: 20px;
     cursor: pointer;
     transition: background-color 0.3s ease;
 }
@@ -64,135 +75,190 @@ form button:hover {
     background-color: #0056b3;
 }
 
-/* Search Section */
-#searchQuery {
+
+#listingSearchQuery {
     width: 70%;
-    margin: 20px auto;
-    padding: 10px;
+    margin: 30px auto;
+    padding: 15px;
     border: 1px solid #ccc;
     border-radius: 4px;
-    font-size: 14px;
+    font-size: 18px;
     display: block;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
-#searchButton {
+#listingSearchButton {
     margin: 10px auto;
-    padding: 10px 20px;
+    padding: 12px 24px;
     background-color: #007bff;
     color: white;
     border: none;
     border-radius: 4px;
-    font-size: 14px;
+    font-size: 18px;
     cursor: pointer;
     transition: background-color 0.3s ease;
     display: inline-block;
 }
 
-#searchButton:hover {
+#listingSearchButton:hover {
     background-color: #0056b3;
 }
 
-/* Table Styles */
-#userTable {
-    width: 90%;
-    margin: 20px auto;
+
+#listingTable {
+    width: 100%;
+    margin: 30px auto;
     border-collapse: collapse;
+    table-layout: auto;
     background-color: #fff;
     border-radius: 6px;
     overflow: hidden;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
 }
 
-#userTable th, #userTable td {
+#listingTable th, #listingTable td {
     border: 1px solid #ddd;
-    padding: 12px 15px;
+    padding: 20px;
     text-align: left;
-    font-size: 14px;
+    vertical-align: top;
+    font-size: 18px;
     color: #555;
 }
 
-#userTable th {
+#listingTable th {
     background-color: #007bff;
     color: white;
     font-weight: bold;
     text-transform: uppercase;
 }
 
-#userTable tr:nth-child(even) {
+#listingTable tr:nth-child(even) {
     background-color: #f2f2f2;
 }
 
-#userTable tr:hover {
+#listingTable tr:hover {
     background-color: #e9ecef;
-    cursor: pointer;
 }
 
-/* Success and Error Messages */
-#successMessage, #errorMessage {
-    display: none;
-    max-width: 500px;
-    margin: 20px auto;
-    padding: 10px;
-    text-align: center;
-    font-size: 14px;
+
+#listingTable th:nth-child(1), #listingTable td:nth-child(1) {
+    width: 200px;
+}
+
+#listingTable th:nth-child(2), #listingTable td:nth-child(2) {
+    width: 250px;
+}
+
+#listingTable th:nth-child(3), #listingTable td:nth-child(3) {
+    width: 250px;
+}
+
+#listingTable th:nth-child(4), #listingTable td:nth-child(4) {
+    width: 400px;
+}
+
+#listingTable th:nth-child(5), #listingTable td:nth-child(5) {
+    width: 150px;
+}
+
+#listingTable th:nth-child(6), #listingTable td:nth-child(6) {
+    width: 150px;
+}
+
+#listingTable th:nth-child(7), #listingTable td:nth-child(7) {
+    width: 150px;
+}
+
+#listingTable td {
+    word-wrap: break-word;
+    word-break: break-word;
+}
+
+
+.listing-image {
+    max-width: 100%;
+    height: auto;
+    cursor: pointer;
     border-radius: 4px;
 }
 
-#successMessage {
-    background-color: #d4edda;
-    color: #155724;
-    border: 1px solid #c3e6cb;
-}
 
-#errorMessage {
-    background-color: #f8d7da;
-    color: #721c24;
-    border: 1px solid #f5c6cb;
+#listingTable button {
+    font-size: 18px;
+    padding: 10px 20px;
 }
 
 /* Responsive Design */
 @media (max-width: 768px) {
-    #searchQuery {
-        width: 90%;
+    .container {
+        padding: 15px;
     }
 
-    form, #userTable {
-        width: 95%;
-    }
-
-    form input[type="text"], form input[type="password"], form input[type="email"], form input[type="file"], form button {
+    form,
+    #listingTable {
         width: 100%;
+    }
+
+    #listingTable th, #listingTable td {
+        font-size: 16px;
+        padding: 15px;
+    }
+
+    form label,
+    form input[type="text"],
+    form input[type="number"],
+    form textarea,
+    form select,
+    form input[type="file"],
+    form button {
+        font-size: 16px;
+        padding: 12px;
     }
 }
 
-/* Zusätzliche Responsive Tabellen-Stile */
-@media (max-width: 600px) {
-    #userTable, #userTable thead, #userTable tbody, #userTable th, #userTable td, #userTable tr {
-        display: block;
-    }
+/* Modal Styles */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.8);
+}
 
-    #userTable tr {
-        margin-bottom: 15px;
-    }
+.modal-content {
+    margin: 5% auto;
+    display: block;
+    max-width: 90%;
+    border-radius: 4px;
+}
 
-    #userTable td {
-        text-align: right;
-        padding-left: 50%;
-        position: relative;
-    }
+.close {
+    position: absolute;
+    top: 30px;
+    right: 35px;
+    color: #fff;
+    font-size: 50px;
+    font-weight: bold;
+    cursor: pointer;
+}
 
-    #userTable td::before {
-        content: attr(data-label);
-        position: absolute;
-        left: 0;
-        width: 50%;
-        padding-left: 15px;
-        font-weight: bold;
-        text-align: left;
-    }
+.close:hover,
+.close:focus {
+    color: #bbb;
+    text-decoration: none;
+    cursor: pointer;
+}
+.button-group {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    margin-top: 20px;
+}
 
-    #userTable th {
-        display: none;
-    }
+.button-group button {
+    flex: 1;
 }

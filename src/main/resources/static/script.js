@@ -1,102 +1,230 @@
-document.addEventListener("DOMContentLoaded", () => {
-    console.log("JavaScript loaded!");
 
-    const form = document.getElementById("userForm");
-    form.addEventListener("submit", async (event) => {
-        event.preventDefault();
-        await submitUser();
-        fetchUsers();
-    });
+const modal = document.getElementById("imageModal");
+const modalImg = document.getElementById("modalImage");
+const closeBtn = document.querySelector(".close");
 
-    const searchButton = document.getElementById("searchButton");
-    searchButton.addEventListener("click", async () => {
-        const query = document.getElementById("searchQuery").value.trim();
-        if (query) {
-            await searchUsers(query);
-        } else {
-            fetchUsers();
-        }
-    });
+function openModal(src, alt) {
+    modal.style.display = "block";
+    modalImg.src = src;
+    modalImg.alt = alt;
+}
+
+closeBtn.addEventListener("click", () => {
+    modal.style.display = "none";
 });
 
-async function submitUser() {
-    const username = document.getElementById("username").value;
-    const firstName = document.getElementById("firstName").value;
-    const lastName = document.getElementById("lastName").value;
+window.addEventListener("click", (event) => {
+    if (event.target == modal) {
+        modal.style.display = "none";
+    }
+});
 
-    const userData = {
-        username: username,
-        firstName: firstName,
-        lastName: lastName
-    };
+document.addEventListener('DOMContentLoaded', () => {
 
-    console.log("JSON-Daten:", JSON.stringify(userData));
+    const listingForm = document.getElementById('listingForm');
+    const listingTableBody = document.querySelector('#listingTable tbody');
+    const cancelButton = document.getElementById('cancelButton');
 
-    try {
-        const response = await fetch("/api/users/add", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify(userData)
+    cancelButton.addEventListener('click', () => {
+        listingForm.reset();
+    });
+
+    const listingSearchButton = document.getElementById('listingSearchButton');
+    const listingSearchQuery = document.getElementById('listingSearchQuery');
+
+    if (listingSearchButton && listingSearchQuery) {
+        listingSearchButton.addEventListener('click', () => {
+            const query = listingSearchQuery.value.trim();
+            if (query) {
+                searchListings(query);
+            } else {
+                populateListings();
+            }
         });
 
-        if (response.ok) {
-            const result = await response.json();
-            const successMessage = document.getElementById("successMessage");
-            successMessage.textContent = result.message;
-            successMessage.style.display = "block";
-            document.getElementById("errorMessage").style.display = "none";
-        } else {
-            const error = await response.json();
-            const errorMessage = document.getElementById("errorMessage");
-            errorMessage.textContent = error.error || "Error Adding User.";
-            errorMessage.style.display = "block";
-            document.getElementById("successMessage").style.display = "none";
-        }
-    } catch (err) {
-        console.error("Network Error:", err);
+        listingSearchQuery.addEventListener('keyup', (event) => {
+            if (event.key === 'Enter') {
+                listingSearchButton.click();
+            }
+        });
+    } else {
+        console.warn("Elements 'listingSearchButton' or 'listingSearchQuery' not found.");
     }
-}
 
-async function fetchUsers() {
-    try {
-        const response = await fetch("/api/users/all");
-        if (!response.ok) {
-            throw new Error("Error fetching users.");
+    listingForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+
+        const imageFile = document.getElementById('listingImage').files[0];
+        if (!imageFile) {
+            alert('Choose a image to upload.');
+            return;
         }
-        const users = await response.json();
-        populateTable(users);
-    } catch (err) {
-        console.error("Error fetching users:", err);
-    }
-}
 
-async function searchUsers(query) {
-    try {
-        const response = await fetch(`/api/users/search?name=${encodeURIComponent(query)}`);
-        if (!response.ok) {
-            throw new Error("error getting users");
+        const imageFormData = new FormData();
+        imageFormData.append('imageFile', imageFile);
+
+        let imageId;
+        try {
+            const uploadResponse = await fetch('/api/images/upload', {
+                method: 'POST',
+                body: imageFormData
+            });
+
+            if (!uploadResponse.ok) {
+                const errorText = await uploadResponse.text();
+                console.error('Image-Upload failed:', errorText);
+                alert('Failed to upload image.');
+                return;
+            }
+
+            imageId = await uploadResponse.json();
+            console.log('Image uploaded successfully with id:', imageId);
+        } catch (error) {
+            console.error('Error uploading image:', error);
+            alert('Unexpected error uploading image.');
+            return;
         }
-        const users = await response.json();
-        populateTable(users);
-    } catch (err) {
-        console.error("Error searching:", err);
-    }
-}
 
-function populateTable(users) {
-    const tableBody = document.querySelector("#userTable tbody");
-    tableBody.innerHTML = "";
+        const listingData = {
+            title: document.getElementById('listingTitle').value,
+            subtitle: document.getElementById('listingSubtitle').value,
+            description: document.getElementById('listingDescription').value,
+            price: parseFloat(document.getElementById('listingPrice').value),
+            available: document.getElementById('listingAvailable').value === 'true',
+            images: [{ id: imageId }]
+        };
 
-    users.forEach(user => {
-        const row = document.createElement("tr");
-        row.innerHTML = `
-            <td>${user.id}</td>
-            <td>${user.username}</td>
-            <td>${user.firstName}</td>
-            <td>${user.lastName}</td>
-        `;
-        tableBody.appendChild(row);
+        try {
+            const listingResponse = await fetch('/api/listings', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(listingData)
+            });
+
+            if (!listingResponse.ok) {
+                const errorText = await listingResponse.text();
+                console.error('Create Listing failed:', errorText);
+                alert('Create Listing failed.');
+                return;
+            }
+
+            const newListing = await listingResponse.json();
+            console.log('Listing created successfully:', newListing);
+
+            addListingToTable(newListing);
+            alert('Listing created successfully!');
+            listingForm.reset();
+        } catch (error) {
+            console.error('Error creating listing:', error);
+            alert('Error creating listing.');
+        }
     });
-}
+
+    function addListingToTable(listing) {
+        const row = document.createElement('tr');
+
+        const imageCell = document.createElement('td');
+        const img = document.createElement('img');
+        if (listing.images && listing.images.length > 0) {
+            const imageId = listing.images[0].id;
+            img.src = `/api/images/${imageId}`;
+            img.alt = listing.images[0].name;
+
+            img.addEventListener("click", () => {
+                openModal(img.src, img.alt);
+            });
+        } else {
+            img.src = 'placeholder.jpg';
+            img.alt = 'No image available';
+        }
+        img.classList.add('listing-image');
+        imageCell.appendChild(img);
+
+        const titleCell = document.createElement('td');
+        titleCell.textContent = listing.title;
+
+        const subtitleCell = document.createElement('td');
+        subtitleCell.textContent = listing.subtitle;
+
+        const descriptionCell = document.createElement('td');
+        descriptionCell.textContent = listing.description;
+
+        const priceCell = document.createElement('td');
+        priceCell.textContent = `€${listing.price}`;
+
+        const availableCell = document.createElement('td');
+        availableCell.textContent = listing.available ? 'Yes' : 'No';
+
+        // Löschen-Button-Zelle
+        const deleteCell = document.createElement('td');
+        const deleteButton = document.createElement('button');
+        deleteButton.textContent = 'Delete';
+        deleteButton.style.color = 'red';
+        deleteButton.addEventListener('click', () => {
+            if (confirm(`Do you really want to delete "${listing.title}" ?`)) {
+                deleteListing(listing.listingID, row);
+            }
+        });
+        deleteCell.appendChild(deleteButton);
+
+
+        row.appendChild(imageCell);
+        row.appendChild(titleCell);
+        row.appendChild(subtitleCell);
+        row.appendChild(descriptionCell);
+        row.appendChild(priceCell);
+        row.appendChild(availableCell);
+        row.appendChild(deleteCell);
+
+
+        listingTableBody.appendChild(row);
+    }
+
+    function deleteListing(listingId, tableRow) {
+        fetch(`/api/listings/${listingId}`, {
+            method: 'DELETE'
+        })
+            .then(response => {
+                if (response.ok) {
+                    tableRow.remove();
+                    alert('Listing deleted successfully');
+                } else {
+                    alert('Error deleting.');
+                }
+            })
+            .catch(error => {
+                console.error('Error deleting listing:', error);
+                alert('Error deleting listing.');
+            });
+    }
+
+    function populateListings() {
+
+        listingTableBody.innerHTML = '';
+        fetch('/api/listings')
+            .then(response => response.json())
+            .then(data => {
+                data.forEach(listing => addListingToTable(listing));
+            })
+            .catch(error => console.error('Error Loading Listings:', error));
+    }
+
+    async function searchListings(title) {
+        try {
+            const response = await fetch(`/api/listings/search?title=${encodeURIComponent(title)}`);
+            if (!response.ok) {
+                throw new Error('Error searching Listings.');
+            }
+            const data = await response.json();
+
+            listingTableBody.innerHTML = '';
+
+            data.forEach(listing => addListingToTable(listing));
+        } catch (error) {
+            console.error('Error searching Listing:', error);
+            alert('Error searching Listing.');
+        }
+    }
+
+    populateListings();
+});
