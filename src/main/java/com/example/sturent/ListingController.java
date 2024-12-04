@@ -14,24 +14,24 @@ public class ListingController {
     private ListingRepository listingRepository;
 
     @Autowired
-    private ImageService imageService;
+    private MediaService mediaService;
 
     @PostMapping
     public ResponseEntity<?> createListing(@RequestBody Listing listing) {
         try {
-            Set<Image> processedImages = new HashSet<>();
-            if (listing.getImages() != null) {
-                for (Image img : listing.getImages()) {
-                    Image fullImage = imageService.getImageById(img.getId());
-                    if (fullImage != null) {
-                        processedImages.add(fullImage);
+            Set<Media> processedMedia = new HashSet<>();
+            if (listing.getMedia() != null) {
+                for (Media media : listing.getMedia()) {
+                    Media fullMedia = mediaService.getMediaById(media.getId());
+                    if (fullMedia != null) {
+                        processedMedia.add(fullMedia);
                     } else {
-                        return ResponseEntity.badRequest().body("Image with ID " + img.getId() + " not found.");
+                        return ResponseEntity.badRequest().body("Media with ID " + media.getId() + " not found.");
                     }
                 }
             }
 
-            listing.setImages(processedImages);
+            listing.setMedia(processedMedia);
             listing.setPublishedDate(new Date());
 
             Listing savedListing = listingRepository.save(listing);
@@ -55,14 +55,14 @@ public class ListingController {
             if (optionalListing.isPresent()) {
                 Listing listing = optionalListing.get();
 
-                if (listing.getImages() != null) {
-                    for (Image image : listing.getImages()) {
-                        imageService.deleteImage(image.getId());
+                if (listing.getMedia() != null) {
+                    for (Media media : listing.getMedia()) {
+                        mediaService.deleteMedia(media.getId());
                     }
                 }
 
                 listingRepository.delete(listing);
-                return ResponseEntity.ok("Listing deleted succesfully.");
+                return ResponseEntity.ok("Listing deleted successfully.");
             } else {
                 return ResponseEntity.status(404).body("Listing not found.");
             }
@@ -82,6 +82,4 @@ public class ListingController {
             return ResponseEntity.status(500).body("Error searching for listing: " + e.getMessage());
         }
     }
-
-
 }

@@ -15,20 +15,22 @@ import java.nio.file.Paths;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/images")
-public class ImageController {
+@RequestMapping("/api/media")
+public class MediaController {
 
-    private final ImageService imageService;
+    private final MediaService mediaService;
 
-    public ImageController(ImageService imageService) {
-        this.imageService = imageService;
+    public MediaController(MediaService mediaService) {
+        this.mediaService = mediaService;
     }
 
     @PostMapping("/upload")
-    public ResponseEntity<Long> uploadImage(@RequestParam("imageFile") MultipartFile file) {
+    public ResponseEntity<Long> uploadMedia(
+            @RequestParam("mediaFile") MultipartFile file,
+            @RequestParam("mediaType") MediaType mediaType) {
         try {
-            Image image = imageService.saveImage(file);
-            return ResponseEntity.ok(image.getId());
+            Media media = mediaService.saveMedia(file, mediaType);
+            return ResponseEntity.ok(media.getId());
         } catch (IOException e) {
             e.printStackTrace();
             return ResponseEntity.status(500).body(null);
@@ -36,19 +38,19 @@ public class ImageController {
     }
 
     @GetMapping("/list")
-    public ResponseEntity<List<Image>> getAllImages() {
-        List<Image> images = imageService.getAllImages();
-        return ResponseEntity.ok(images);
+    public ResponseEntity<List<Media>> getAllMedia() {
+        List<Media> mediaList = mediaService.getAllMedia();
+        return ResponseEntity.ok(mediaList);
     }
 
     @GetMapping("/{id:\\d+}")
     public ResponseEntity<Resource> serveFile(@PathVariable Long id) {
-        Image image = imageService.getImageById(id);
-        if (image == null) {
+        Media media = mediaService.getMediaById(id);
+        if (media == null) {
             return ResponseEntity.notFound().build();
         }
 
-        Path path = Paths.get(image.getPath());
+        Path path = Paths.get(media.getPath());
         try {
             Resource resource = new UrlResource(path.toUri());
             if (resource.exists() || resource.isReadable()) {
@@ -75,14 +77,13 @@ public class ImageController {
     }
 
     @DeleteMapping("/delete/{id}")
-    public ResponseEntity<String> deleteImage(@PathVariable Long id) {
+    public ResponseEntity<String> deleteMedia(@PathVariable Long id) {
         try {
-            imageService.deleteImage(id);
-            return ResponseEntity.ok("Image deleted successfully!");
+            mediaService.deleteMedia(id);
+            return ResponseEntity.ok("Media deleted successfully!");
         } catch (IOException e) {
             e.printStackTrace();
-            return ResponseEntity.status(500).body("Error deleting image: " + e.getMessage());
+            return ResponseEntity.status(500).body("Error deleting media: " + e.getMessage());
         }
     }
-
 }

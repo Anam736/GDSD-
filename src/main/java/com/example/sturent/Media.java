@@ -1,26 +1,40 @@
 package com.example.sturent;
 
-
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 
-import java.time.LocalDateTime;
-
 @Entity
-public class Image {
+public class Media {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     @ManyToOne
     @JoinColumn(name = "listing_id")
+    @JsonIgnore
     private Listing listing;
 
     private String name;
     private String path;
-    private LocalDateTime uploadTime;
 
+    @Enumerated(EnumType.STRING)
+    private MediaType mediaType;
+
+    // Getter und Setter
     public Long getId() {
         return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public Listing getListing() {
+        return listing;
+    }
+
+    public void setListing(Listing listing) {
+        this.listing = listing;
     }
 
     public String getName() {
@@ -31,10 +45,6 @@ public class Image {
         this.name = name;
     }
 
-    public void setId(Long id) {
-        this.id = id;
-    }
-
     public String getPath() {
         return path;
     }
@@ -43,11 +53,11 @@ public class Image {
         this.path = path;
     }
 
-    public LocalDateTime getUploadTime() {
-        return uploadTime;
+    public MediaType getMediaType() {
+        return mediaType;
     }
 
-    public void setUploadTime(LocalDateTime uploadTime) {
-        this.uploadTime = uploadTime;
+    public void setMediaType(MediaType mediaType) {
+        this.mediaType = mediaType;
     }
 }
