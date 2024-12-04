@@ -16,6 +16,10 @@ public class ListingController {
     @Autowired
     private MediaService mediaService;
 
+    @Autowired
+    private ListingService listingService;
+
+
     @PostMapping
     public ResponseEntity<?> createListing(@RequestBody Listing listing) {
         try {
@@ -73,13 +77,18 @@ public class ListingController {
     }
 
     @GetMapping("/search")
-    public ResponseEntity<?> searchListings(@RequestParam("title") String title) {
+    public ResponseEntity<?> searchListings(
+            @RequestParam(value = "title", required = false) String title,
+            @RequestParam(value = "minPrice", required = false) Double minPrice,
+            @RequestParam(value = "maxPrice", required = false) Double maxPrice,
+            @RequestParam(value = "available", required = false) Boolean available) {
         try {
-            List<Listing> listings = listingRepository.findByTitleContainingIgnoreCase(title);
+            List<Listing> listings = listingService.searchListings(title, minPrice, maxPrice, available);
             return ResponseEntity.ok(listings);
         } catch (Exception e) {
             e.printStackTrace();
-            return ResponseEntity.status(500).body("Error searching for listing: " + e.getMessage());
+            return ResponseEntity.status(500).body("Error searching for listings: " + e.getMessage());
         }
     }
+
 }

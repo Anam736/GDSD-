@@ -10,6 +10,14 @@
     <div class="container">
       <header class="header">
         <h1>Listing Management</h1>
+
+        <div class="project-info">
+          <span><i class="class"></i> <strong>Global Software Development</strong></span>
+          <br>
+          <span><i class="semester"></i> <strong>Semester:</strong> Wintersemester 2024/25</span>
+          <span><i class="team"></i> <strong>Team Number:</strong> 04</span>
+        </div>
+
       </header>
 
       <section id="listingManagement">
@@ -63,15 +71,43 @@
 
         <hr />
 
+        <!-- Suchbereich mit zusätzlichen Filtern -->
         <h3>Search for listings</h3>
         <div class="search-group">
           <input
-            type="text"
-            id="listingSearchQuery"
-            placeholder="Search all Listings by title"
+                  type="text"
+                  id="listingSearchQuery"
+                  placeholder="Search Listings by title"
           />
+
+          <label for="minPrice">Min Price (€):</label>
+          <input
+                  type="number"
+                  id="minPrice"
+                  name="minPrice"
+                  step="0.01"
+                  placeholder="0.00"
+          />
+
+          <label for="maxPrice">Max Price (€):</label>
+          <input
+                  type="number"
+                  id="maxPrice"
+                  name="maxPrice"
+                  step="0.01"
+                  placeholder="1000.00"
+          />
+
+          <label for="filterAvailable">Available:</label>
+          <select id="filterAvailable" name="available">
+            <option value="">Any</option>
+            <option value="true">Yes</option>
+            <option value="false">No</option>
+          </select>
+
           <button id="listingSearchButton">Search</button>
         </div>
+
 
         <!-- Listings Table -->
         <h3>Current Listings</h3>

@@ -104,16 +104,16 @@ form button:hover {
 /* Button Group Styles */
 .button-group {
     display: flex;
-    gap: 20px; 
-    justify-content: space-between; 
+    gap: 20px;
+    justify-content: space-between;
     margin-top: 20px;
 }
 
 .button-group button {
-    width: auto; 
-    min-width: 100px; 
-    max-width: 200px; 
-    flex: 1; 
+    width: auto;
+    min-width: 100px;
+    max-width: 200px;
+    flex: 1;
     padding: 10px;
     font-size: 16px;
     font-weight: bold;
@@ -124,25 +124,25 @@ form button:hover {
 
 /* Submit Button */
 #submitButton {
-    background-color: #333333; 
-    color: #FFFFFF; 
+    background-color: #333333;
+    color: #FFFFFF;
     border: 2px solid #333333;
 }
 
 #submitButton:hover {
-    background-color: #1f1f1f; 
+    background-color: #1f1f1f;
 }
 
 /* Cancel Button */
 #cancelButton {
-    background-color: #FFFFFF; 
-    color: #333333; 
+    background-color: #FFFFFF;
+    color: #333333;
     border: 2px solid #333333;
 }
 
 #cancelButton:hover {
-    background-color: #cdcdcd; 
-    color: #333333; 
+    background-color: #cdcdcd;
+    color: #333333;
 }
 
 /* Search Query */
@@ -160,80 +160,80 @@ form button:hover {
 /* Search Button */
 #listingSearchButton {
     background-color: #333333;
-    color: #FFFFFF; 
-    border: 2px solid #333333; 
-    padding: 8px 16px; 
-    font-size: 14px; 
+    color: #FFFFFF;
+    border: 2px solid #333333;
+    padding: 8px 16px;
+    font-size: 14px;
     font-weight: bold;
     border-radius: 10px;
     cursor: pointer;
-    transition: all 0.3s ease; 
+    transition: all 0.3s ease;
     display: inline-block;
 }
 
 #listingSearchButton:hover {
-    background-color: #1f1f1f; 
-    border-color: #1f1f1f; 
+    background-color: #1f1f1f;
+    border-color: #1f1f1f;
 }
 
 
-/* Table Styles */
+
 #listingTable {
     width: 100%;
     margin: 30px auto;
-    border-collapse: collapse; 
-    border: 1px solid #ddd; 
-    background-color: #ffffff; 
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); 
+    border-collapse: collapse;
+    border: 1px solid #ddd;
+    background-color: #ffffff;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
 
 #listingTable th {
-    background-color: #f3f3f3; 
-    color: #333333; 
+    background-color: #f3f3f3;
+    color: #333333;
     font-weight: bold;
     text-transform: uppercase;
     padding: 15px;
     font-size: 16px;
-    border-bottom: 2px solid #ddd; 
-    border-right: 1px solid #ddd; 
+    border-bottom: 2px solid #ddd;
+    border-right: 1px solid #ddd;
     text-align: left;
 }
 
 #listingTable td {
     padding: 15px;
-    font-size: 15px; 
-    color: #333333; 
-    border-bottom: 1px solid #ddd; 
-    border-right: 1px solid #ddd; 
+    font-size: 15px;
+    color: #333333;
+    border-bottom: 1px solid #ddd;
+    border-right: 1px solid #ddd;
     text-align: left;
-    vertical-align: middle; 
+    vertical-align: middle;
 }
 
 #listingTable tr:nth-child(even) {
-    background-color: #f9f9f9; 
+    background-color: #f9f9f9;
 }
 
 #listingTable tr:hover {
-    background-color: #f1f1f1; 
+    background-color: #f1f1f1;
 }
 
-#listingTable th:last-child, 
+#listingTable th:last-child,
 #listingTable td:last-child {
-    border-right: none; 
+    border-right: none;
 }
 
 
 .listing-image {
-    max-width: 100px; 
+    max-width: 100px;
     height: auto;
-    border-radius: 4px; 
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); 
+    border-radius: 4px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
     cursor: pointer;
 }
 
 #listingTable td button {
-    background-color: #333333; 
-    color: white; 
+    background-color: #333333;
+    color: white;
     border: none;
     border-radius: 10px;
     padding: 8px 12px;
@@ -243,7 +243,7 @@ form button:hover {
 }
 
 #listingTable td button:hover {
-    background-color: #555555; 
+    background-color: #555555;
 }
 
 
@@ -311,3 +311,25 @@ form button:hover {
 }
 
 
+.project-info {
+    max-width: 800px;
+    margin: 20px auto;
+    text-align: center;
+    opacity: 0;
+    animation: fadeIn 3s forwards;
+    animation-delay: 0.5s;
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    display: block;
+    position: relative;
+}
+
+.header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}

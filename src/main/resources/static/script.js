@@ -2,6 +2,10 @@ const modal = document.getElementById("imageModal");
 const modalImg = document.getElementById("modalImage");
 const closeBtn = document.querySelector(".close");
 
+const minPriceInput = document.getElementById("minPrice");
+const maxPriceInput = document.getElementById("maxPrice");
+const filterAvailable = document.getElementById("filterAvailable");
+
 function openModal(src, alt) {
     modal.style.display = "block";
     modalImg.src = src;
@@ -31,11 +35,21 @@ document.addEventListener("DOMContentLoaded", () => {
     const listingSearchButton = document.getElementById("listingSearchButton");
     const listingSearchQuery = document.getElementById("listingSearchQuery");
 
-    if (listingSearchButton && listingSearchQuery) {
+    if (listingSearchButton && listingSearchQuery && minPriceInput && maxPriceInput && filterAvailable) {
+
         listingSearchButton.addEventListener("click", () => {
             const query = listingSearchQuery.value.trim();
-            if (query) {
-                searchListings(query);
+            const minPrice = minPriceInput.value;
+            const maxPrice = maxPriceInput.value;
+            const available = filterAvailable.value;
+
+            if (minPrice && maxPrice && parseFloat(minPrice) > parseFloat(maxPrice)) {
+                alert("Minimal price cannot be greater than maximal price.");
+                return;
+            }
+
+            if (query || minPrice || maxPrice || available !== "") {
+                searchListings(query, minPrice, maxPrice, available);
             } else {
                 populateListings();
             }
@@ -46,8 +60,25 @@ document.addEventListener("DOMContentLoaded", () => {
                 listingSearchButton.click();
             }
         });
+
+        minPriceInput.addEventListener("keyup", (event) => {
+            if (event.key === "Enter") {
+                listingSearchButton.click();
+            }
+        });
+
+        maxPriceInput.addEventListener("keyup", (event) => {
+            if (event.key === "Enter") {
+                listingSearchButton.click();
+            }
+        });
+
+        filterAvailable.addEventListener("change", () => {
+            listingSearchButton.click();
+        });
+
     } else {
-        console.warn("Elements \"listingSearchButton\" or \"listingSearchQuery\" not found.");
+        console.warn("Elements \"listingSearchButton\", \"listingSearchQuery\", \"minPrice\", \"maxPrice\" or \"filterAvailable\" not found.");
     }
 
     listingForm.addEventListener("submit", async (event) => {
@@ -59,7 +90,6 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
-        // Ermitteln des Medientyps basierend auf der Dateiendung
         const fileExtension = mediaFile.name.split(".").pop().toLowerCase();
         let mediaType;
         if (["jpg", "jpeg", "png", "gif", "bmp", "svg", "webp"].includes(fileExtension)) {
@@ -123,7 +153,6 @@ document.addEventListener("DOMContentLoaded", () => {
             const newListing = await listingResponse.json();
             console.log("Listing created successfully:", newListing);
 
-            addListingToTable(newListing);
             alert("Listing created successfully!");
             listingForm.reset();
         } catch (error) {
@@ -135,6 +164,7 @@ document.addEventListener("DOMContentLoaded", () => {
     function addListingToTable(listing) {
         const row = document.createElement("tr");
 
+        // Media Zelle
         const mediaCell = document.createElement("td");
         const img = document.createElement("img");
         if (listing.media && listing.media.length > 0) {
@@ -162,18 +192,21 @@ document.addEventListener("DOMContentLoaded", () => {
         descriptionCell.textContent = listing.description;
 
         const priceCell = document.createElement("td");
-        priceCell.textContent = `€${listing.price}`;
+        priceCell.textContent = `€${listing.price.toFixed(2)}`;
 
         const availableCell = document.createElement("td");
-        availableCell.textContent = listing.available ? "Yes" : "No";
+        if (listing.available) {
+            availableCell.textContent = "Yes";
+        } else {
+            availableCell.textContent = "No";
+        }
 
-        // Löschen-Button-Zelle
         const deleteCell = document.createElement("td");
         const deleteButton = document.createElement("button");
         deleteButton.textContent = "Delete";
         deleteButton.style.color = "red";
+        deleteButton.style.cursor = "pointer";
 
-        // ID korrekt verwenden (listingID statt id)
         if (!listing.listingID) {
             console.error("Listing ID is undefined:", listing);
         }
@@ -196,7 +229,6 @@ document.addEventListener("DOMContentLoaded", () => {
         listingTableBody.appendChild(row);
     }
 
-
     function deleteListing(listingId, tableRow) {
         fetch(`/api/listings/${listingId}`, {
             method: "DELETE"
@@ -216,7 +248,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function populateListings() {
-
         listingTableBody.innerHTML = "";
         fetch("/api/listings")
             .then(response => response.json())
@@ -226,9 +257,16 @@ document.addEventListener("DOMContentLoaded", () => {
             .catch(error => console.error("Error Loading Listings:", error));
     }
 
-    async function searchListings(title) {
+    async function searchListings(title, minPrice, maxPrice, available) {
         try {
-            const response = await fetch(`/api/listings/search?title=${encodeURIComponent(title)}`);
+
+            let queryParams = new URLSearchParams();
+            if (title) queryParams.append("title", title);
+            if (minPrice) queryParams.append("minPrice", minPrice);
+            if (maxPrice) queryParams.append("maxPrice", maxPrice);
+            if (available !== "") queryParams.append("available", available);
+
+            const response = await fetch(`/api/listings/search?${queryParams.toString()}`);
             if (!response.ok) {
                 throw new Error("Error searching Listings.");
             }
@@ -243,5 +281,4 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    populateListings();
 });
