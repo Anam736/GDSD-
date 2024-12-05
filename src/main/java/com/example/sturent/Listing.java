@@ -28,7 +28,8 @@ public class Listing {
 
     @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
     @JoinColumn(name = "listing_id")
-    private Set<Image> images;
+
+    private Set<Media> media;
 
 
     public Long getListingID() {
@@ -87,11 +88,11 @@ public class Listing {
         this.publishedDate = publishedDate;
     }
 
-    public Set<Image> getImages() {
-        return images;
+    public Set<Media> getMedia() {
+        return media;
     }
 
-    public void setImages(Set<Image> images) {
-        this.images = images;
+    public void setMedia(Set<Media> media) {
+        this.media = media;
     }
 }
