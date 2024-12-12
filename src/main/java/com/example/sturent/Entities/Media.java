@@ -1,4 +1,4 @@
-package com.example.sturent;
+package com.example.sturent.Entities;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;

@@ -1,4 +1,4 @@
-package com.example.sturent;
+package com.example.sturent.Entities;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;

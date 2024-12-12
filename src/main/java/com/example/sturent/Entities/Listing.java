@@ -1,4 +1,4 @@
-package com.example.sturent;
+package com.example.sturent.Entities;
 
 import jakarta.persistence.*;
 import java.util.Date;
@@ -22,6 +22,12 @@ public class Listing {
     private Float price;
 
     private Boolean available;
+
+    private Float size;
+
+    private Float distance;
+
+    private Boolean furnished;
 
     @Temporal(TemporalType.DATE)
     private Date publishedDate;
@@ -78,6 +84,30 @@ public class Listing {
 
     public void setAvailable(Boolean available) {
         this.available = available;
+    }
+
+    public Float getSize() {
+        return size;
+    }
+
+    public void setSize(Float size) {
+        this.size = size;
+    }
+
+    public Float getDistance() {
+        return distance;
+    }
+
+    public void setDistance(Float distance) {
+        this.distance = distance;
+    }
+
+    public Boolean getFurnished() {
+        return furnished;
+    }
+
+    public void setFurnished(Boolean furnished) {
+        this.furnished = furnished;
     }
 
     public Date getPublishedDate() {
