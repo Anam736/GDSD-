@@ -3,7 +3,7 @@ import styles from "./Chatbox.module.css"
 import SockJS from "sockjs-client"
 import { Client } from "@stomp/stompjs"
 
-const SOCKET_URL = "http://104.248.140.47:8080/wss"
+const SOCKET_URL = "http://104.248.140.47/wss"
 
 const Chatbox = () => {
   const [isOpen, setIsOpen] = useState(false)
@@ -106,7 +106,7 @@ const Chatbox = () => {
 
   async function fetchChatHistory() {
     try {
-      const response = await fetch("http://104.248.140.47:8080/api/chat/history")
+      const response = await fetch("http://104.248.140.47/api/chat/history")
       if (!response.ok) {
         throw new Error("Error loading chat history")
       }
