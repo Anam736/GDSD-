@@ -77,6 +77,13 @@
   align-self: flex-end;
 }
 
+/* Neue Klasse für Nachrichten anderer Benutzer */
+.otherMessage {
+  background: #e9e9e9;
+  color: #333;
+  align-self: flex-start;
+}
+
 .inputContainer {
   display: flex;
   padding: 10px;
@@ -103,6 +110,6 @@
 
 .sendButton:hover {
   background: #ffffff;
-  border: 1px solid #6d9773; /* Corrected property */
+  border: 1px solid #6d9773;
   color: #6d9773;
 }
