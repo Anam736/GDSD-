@@ -3,14 +3,11 @@ import styles from "./Chatbox.module.css"
 import SockJS from "sockjs-client"
 import { Client } from "@stomp/stompjs"
 
-const SOCKET_URL = "http://localhost:8080/wss"
+const SOCKET_URL = "http://104.248.140.47:8080/wss"
 
 const Chatbox = () => {
   const [isOpen, setIsOpen] = useState(false)
-  const [messages, setMessages] = useState([
-    { content: "Hello there", sender: "system", type: "JOIN" },
-    { content: "How can we help you?", sender: "system", type: "JOIN" }
-  ])
+  const [messages, setMessages] = useState([])
   const [newMessage, setNewMessage] = useState("")
   const [username, setUsername] = useState("")
   const [isLoggedIn, setIsLoggedIn] = useState(false)
@@ -109,7 +106,7 @@ const Chatbox = () => {
 
   async function fetchChatHistory() {
     try {
-      const response = await fetch("http://localhost:8080/api/chat/history")
+      const response = await fetch("http://104.248.140.47:8080/api/chat/history")
       if (!response.ok) {
         throw new Error("Error loading chat history")
       }
@@ -147,15 +144,13 @@ const Chatbox = () => {
   return (
       <div className={styles.chatContainer}>
         {!isOpen && (
-            <div className={styles.chatIcon} onClick={toggleChatbox}>
-              💬
-            </div>
+            <div className={styles.chatIcon} onClick={toggleChatbox}></div>
         )}
         {isOpen && (
             <div className={styles.chatbox}>
               <div className={styles.header}>
                 <h4>Chat</h4>
-                <button className={styles.closeButton} onClick={toggleChatbox}>✖</button>
+                <button className={styles.closeButton} onClick={toggleChatbox}></button>
               </div>
               <div className={styles.messages}>
                 {!isLoggedIn && (
