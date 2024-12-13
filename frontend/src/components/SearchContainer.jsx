@@ -1,7 +1,41 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import "../styles/SearchContainer.css";
+// import axios from "axios";
 
 const SearchContainer = () => {
+  // TODO the listings itself should be printed out at the Listings.jsx component, not here!
+  // const [listings, setListings] = useState([]);
+  // const [text, setText] = useState("");
+  // const [distance, setDistance] = useState("");
+  // const [size, setSize] = useState("");
+  // const [minPrice, setMinPrice] = useState("");
+  // const [maxPrice, setMaxPrice] = useState("");
+  // const [available, setAvailable] = useState(false);
+  // const [furnished, setFurnished] = useState(false);
+  
+  // const handleSearch = async () => {
+  //   try {
+  //     const params = {
+  //       text: text || undefined,
+  //       distance: distance || undefined,
+  //       size: size || undefined,
+  //       minPrice: minPrice || undefined,
+  //       maxPrice: maxPrice || undefined,
+  //       // available: available || undefined,
+  //       // furnished: furnished || undefined,
+  //     };
+
+  //     const response = await axios.get("http://localhost:8080/api/listings/search", { params });
+  //     setListings(response.data);
+  //   } catch (error) {
+  //     console.error("Error fetching listings:", error);
+  //   }
+  // };
+
+  // useEffect(() => {
+  //   fetchListings();
+  // }, []);
+
   return (
     <div>
       <div class="search-container">
@@ -14,8 +48,11 @@ const SearchContainer = () => {
               type="text"
               class="search-bar"
               placeholder="Start your own search..."
+              // value={searchText}
+              // onChange={(e) => setSearchText(e.target.value)}
             />
-            <button class="search-btn">Search</button>
+            {/* add to button onClick={handleSearch} */}
+            <button class="search-btn">Search</button> 
           </div>
           {/* TODO rename dropdown because not fitting */}
           <div className="dropdown-container">
@@ -28,6 +65,8 @@ const SearchContainer = () => {
                   className="dropdown-input"
                   min="0"
                   step="1"
+                  // value={distance}
+                  // onChange={(e) => setDistance(e.target.value)}
                 />
               </div>
             </div>
@@ -40,6 +79,8 @@ const SearchContainer = () => {
                   className="dropdown-input"
                   min="0"
                   step="1"
+                  // value={size}
+                  // onChange={(e) => setSize(e.target.value)}
                 />
               </div>
             </div>
@@ -52,6 +93,8 @@ const SearchContainer = () => {
                   className="dropdown-input"
                   min="0"
                   step="1"
+                  // value={minPrice}
+                  // onChange={(e) => setMinPrice(e.target.value)}
                 />
               </div>
             </div>
@@ -64,6 +107,8 @@ const SearchContainer = () => {
                   className="dropdown-input"
                   min="0"
                   step="1"
+                  // value={maxPrice}
+                  // onChange={(e) => setMaxPrice(e.target.value)}
                 />
               </div>
             </div>
