@@ -1,0 +1,38 @@
+.property-card {
+  background-color: #f1f1f1;
+  border: 1.5px solid black;
+  padding: 15px;
+  border-radius: 5px;
+  margin-bottom: 20px;
+}
+
+.property-header h3 {
+  margin: 0;
+}
+
+.property-header p {
+  color: #777;
+  margin: 5px 0;
+}
+
+.rating {
+  font-style: italic;
+  color: #444;
+}
+
+.property-image .image-placeholder {
+  background-color: #d3d3d3;
+  height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #555;
+  margin: 10px 0;
+}
+
+.property-details {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  color: #444;
+}
