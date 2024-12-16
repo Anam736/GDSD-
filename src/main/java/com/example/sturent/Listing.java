@@ -1,0 +1,98 @@
+package com.example.sturent;
+
+import jakarta.persistence.*;
+import java.util.Date;
+import java.util.Set;
+
+@Entity
+public class Listing {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long listingID;
+
+    @Column(nullable = false)
+    private String title;
+
+    private String subtitle;
+
+    @Column(columnDefinition = "TEXT")
+    private String description;
+
+    private Float price;
+
+    private Boolean available;
+
+    @Temporal(TemporalType.DATE)
+    private Date publishedDate;
+
+    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
+    @JoinColumn(name = "listing_id")
+
+    private Set<Media> media;
+
+
+    public Long getListingID() {
+        return listingID;
+    }
+
+    public void setListingID(Long listingID) {
+        this.listingID = listingID;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public void setTitle(String title) {
+        this.title = title;
+    }
+
+    public String getSubtitle() {
+        return subtitle;
+    }
+
+    public void setSubtitle(String subtitle) {
+        this.subtitle = subtitle;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    public Float getPrice() {
+        return price;
+    }
+
+    public void setPrice(Float price) {
+        this.price = price;
+    }
+
+    public Boolean getAvailable() {
+        return available;
+    }
+
+    public void setAvailable(Boolean available) {
+        this.available = available;
+    }
+
+    public Date getPublishedDate() {
+        return publishedDate;
+    }
+
+    public void setPublishedDate(Date publishedDate) {
+        this.publishedDate = publishedDate;
+    }
+
+    public Set<Media> getMedia() {
+        return media;
+    }
+
+    public void setMedia(Set<Media> media) {
+        this.media = media;
+    }
+}
