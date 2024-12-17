@@ -2,6 +2,8 @@ package com.example.sturent;
 
 import org.springframework.data.jpa.domain.Specification;
 
+import com.example.sturent.Entities.Listing;
+
 public class ListingSpecification {
 
     public static Specification<Listing> hasTitleLike(String title) {

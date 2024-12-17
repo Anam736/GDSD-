@@ -1,8 +1,12 @@
-package com.example.sturent;
+package com.example.sturent.Services;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
+
+import com.example.sturent.ListingSpecification;
+import com.example.sturent.Entities.Listing;
+import com.example.sturent.Repositories.ListingRepository;
 
 import java.util.List;
 

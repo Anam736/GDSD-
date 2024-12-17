@@ -1,4 +1,4 @@
-package com.example.sturent;
+package com.example.sturent.Entities;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -14,15 +14,17 @@ public class User {
     private String username;
     private String firstName;
     private String lastName;
+    private String password;
 
     // Standardkonstruktor
     public User() {}
 
     // Konstruktor mit Parametern
-    public User(String username, String firstName, String lastName) {
+    public User(String username, String firstName, String lastName, String password) {
         this.username = username;
         this.firstName = firstName;
         this.lastName = lastName;
+        this.password = password;
     }
 
     // Getter und Setter
@@ -58,5 +60,13 @@ public class User {
 
     public void setLastName(String lastName) {
         this.lastName = lastName;
+    }
+
+    public String getPassword() {
+        return password;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
     }
 }
