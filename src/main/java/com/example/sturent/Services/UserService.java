@@ -30,4 +30,8 @@ public class UserService {
         return userRepository.existsByUserNameAndPassword(username, password);
     }
 
+    public Boolean checkUserNameExists(String username) {
+        return userRepository.existsByUserName(username);
+    }
+
 }

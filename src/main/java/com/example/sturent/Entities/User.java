@@ -15,16 +15,20 @@ public class User {
     private String firstName;
     private String lastName;
     private String password;
+    private String email;
+    private String userType;
 
     // Standardkonstruktor
     public User() {}
 
     // Konstruktor mit Parametern
-    public User(String username, String firstName, String lastName, String password) {
+    public User(String username, String firstName, String lastName, String password, String email, String userType) {
         this.username = username;
         this.firstName = firstName;
         this.lastName = lastName;
         this.password = password;
+        this.email = email;
+        this.userType = userType;
     }
 
     // Getter und Setter
@@ -68,5 +72,21 @@ public class User {
 
     public void setPassword(String password) {
         this.password = password;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public String getUserType(){
+        return userType;
+    }
+
+    public void setUserType(String userType) {
+        this.userType =  userType;
     }
 }
