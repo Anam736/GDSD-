@@ -4,9 +4,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 
-import com.example.sturent.ListingSpecification;
 import com.example.sturent.Entities.Listing;
 import com.example.sturent.Repositories.ListingRepository;
+import com.example.sturent.Specifications.ListingSpecification;
 
 import java.util.List;
 

@@ -1,4 +1,4 @@
-package com.example.sturent;
+package com.example.sturent.Specifications;
 
 import org.springframework.data.jpa.domain.Specification;
 
