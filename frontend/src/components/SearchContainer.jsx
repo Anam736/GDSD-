@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import "../styles/SearchContainer.css";
 
 const SearchContainer = ({ setFilters }) => {
@@ -18,7 +18,6 @@ const SearchContainer = ({ setFilters }) => {
       size,
     });
   };
-  
   
   return (
     <div>
@@ -104,5 +103,3 @@ const SearchContainer = ({ setFilters }) => {
 };
 
 export default SearchContainer;
-
-
