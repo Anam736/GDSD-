@@ -40,4 +40,27 @@ public class UserController {
         List<User> users = userService.findUsersByName(name);
         return ResponseEntity.ok(users);
     }
+
+    @PostMapping("/api/users/login")
+    public ResponseEntity<Boolean> loginUser(
+        @RequestParam(value = "username") String username,
+        @RequestParam(value = "password") String password
+    ) {
+        return ResponseEntity.ok(userService.checkLogin(username, password));
+    }
+
+    @PostMapping("/api/users/registration")
+    public ResponseEntity<Boolean> registerUser(
+        @RequestParam(value = "username") String username,
+        @RequestParam(value = "password") String password,
+        @RequestParam(value = "email") String email,
+        @RequestParam(value = "userType") String userType
+    ) {
+        if(userService.checkUserNameExists(username)) {
+            return ResponseEntity.ok(false);
+        }
+        User newUser = new User(username, "Max", "Musterman", password, email, userType);
+        userService.saveUser(newUser);
+        return ResponseEntity.ok(true);
+    }
 }

@@ -26,4 +26,12 @@ public class UserService {
         return userRepository.findByFirstNameContainingIgnoreCaseOrLastNameContainingIgnoreCase(name, name);
     }
 
+    public Boolean checkLogin(String username, String password) {
+        return userRepository.existsByUsernameAndPassword(username, password);
+    }
+
+    public Boolean checkUserNameExists(String username) {
+        return userRepository.existsByUsername(username);
+    }
+
 }

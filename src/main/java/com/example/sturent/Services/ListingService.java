@@ -56,7 +56,6 @@ public class ListingService {
         if (furnished != null) {
             spec = spec.and(ListingSpecification.isFurnished(furnished));
         }
-
         return listingRepository.findAll(spec);
     }
 

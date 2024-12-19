@@ -6,6 +6,7 @@ import org.springframework.web.bind.annotation.*;
 
 import com.example.sturent.Entities.Listing;
 import com.example.sturent.Entities.Media;
+import com.example.sturent.Repositories.ListingRepository;
 import com.example.sturent.Services.ListingService;
 import com.example.sturent.Services.MediaService;
 
@@ -39,7 +40,6 @@ public class ListingController {
 
             listing.setMedia(processedMedia);
             listing.setPublishedDate(new Date());
-
             Listing savedListing = listingService.saveListing(listing);
             return ResponseEntity.ok(savedListing);
         } catch (Exception e) {

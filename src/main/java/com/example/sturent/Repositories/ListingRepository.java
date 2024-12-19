@@ -7,6 +7,8 @@ import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 
 import com.example.sturent.Entities.Listing;
 
+import java.util.List;
+
 public interface ListingRepository extends JpaRepository<Listing, Long>, JpaSpecificationExecutor<Listing> {
     List<Listing> findByTitleContainingIgnoreCase(String title);
 }
