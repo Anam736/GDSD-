@@ -17,9 +17,6 @@ import java.util.*;
 public class ListingController {
 
     @Autowired
-    private ListingRepository listingRepository;
-
-    @Autowired
     private MediaService mediaService;
 
     @Autowired
@@ -43,8 +40,7 @@ public class ListingController {
 
             listing.setMedia(processedMedia);
             listing.setPublishedDate(new Date());
-
-            Listing savedListing = listingRepository.save(listing);
+            Listing savedListing = listingService.saveListing(listing);
             return ResponseEntity.ok(savedListing);
         } catch (Exception e) {
             e.printStackTrace();
@@ -54,14 +50,14 @@ public class ListingController {
 
     @GetMapping
     public ResponseEntity<List<Listing>> getAllListings() {
-        List<Listing> listings = listingRepository.findAll();
+        List<Listing> listings = listingService.findAllListings();
         return ResponseEntity.ok(listings);
     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<?> deleteListing(@PathVariable Long id) {
         try {
-            Optional<Listing> optionalListing = listingRepository.findById(id);
+            Optional<Listing> optionalListing = listingService.findListingById(id);
             if (optionalListing.isPresent()) {
                 Listing listing = optionalListing.get();
 
@@ -71,7 +67,7 @@ public class ListingController {
                     }
                 }
 
-                listingRepository.delete(listing);
+                listingService.deleteListing(listing);
                 return ResponseEntity.ok("Listing deleted successfully.");
             } else {
                 return ResponseEntity.status(404).body("Listing not found.");
@@ -84,12 +80,15 @@ public class ListingController {
 
     @GetMapping("/search")
     public ResponseEntity<?> searchListings(
-            @RequestParam(value = "title", required = false) String title,
-            @RequestParam(value = "minPrice", required = false) Double minPrice,
-            @RequestParam(value = "maxPrice", required = false) Double maxPrice,
-            @RequestParam(value = "available", required = false) Boolean available) {
+            @RequestParam(value = "text", required = false) String text,
+            @RequestParam(value = "minPrice", required = false) Float minPrice,
+            @RequestParam(value = "maxPrice", required = false) Float maxPrice,
+            @RequestParam(value = "available", required = false) Boolean available,
+            @RequestParam(value = "size", required = false) Float size,
+            @RequestParam(value = "distance",  required = false) Float distance,
+            @RequestParam(value = "furnished", required = false) Boolean furnished) {
         try {
-            List<Listing> listings = listingService.searchListings(title, minPrice, maxPrice, available);
+            List<Listing> listings = listingService.searchListings(text, minPrice, maxPrice, available, size, distance, furnished);
             return ResponseEntity.ok(listings);
         } catch (Exception e) {
             e.printStackTrace();
