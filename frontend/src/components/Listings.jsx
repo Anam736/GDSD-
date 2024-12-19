@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import ListingCard from './ListingCard'; 
 import SearchContainer from './SearchContainer'; 
 import { getAllListings, searchListings } from "../listings";
+import { useNavigate } from "react-router-dom";
 
 const Listings = () => {
   const [listings, setListings] = useState([]);
@@ -13,6 +14,12 @@ const Listings = () => {
     distance: '',
     size: '',
   });
+
+  const navigate = useNavigate();
+
+  const goToListing = () => {
+    navigate("/listing");
+  };
 
   //fetch listings
   const fetchListings = () => {
@@ -57,7 +64,7 @@ const Listings = () => {
           <p style={{ textAlign: "center" }}>No results found. Start a new search!!!</p>
         ) : (
           listings.map((listing) => (
-            <ListingCard key={listing.id} listing={listing} />
+            <ListingCard key={listing.id} listing={listing} onClick={goToListing} />
           ))
         )}
       </div>
