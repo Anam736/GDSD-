@@ -1,9 +1,13 @@
-package com.example.sturent;
+package com.example.sturent.Services;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
 import org.springframework.web.multipart.MultipartFile;
+
+import com.example.sturent.Entities.Media;
+import com.example.sturent.Entities.MediaType;
+import com.example.sturent.Repositories.MediaRepository;
 
 import java.io.IOException;
 import java.nio.file.*;
