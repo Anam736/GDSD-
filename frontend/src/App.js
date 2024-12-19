@@ -1,11 +1,13 @@
 import logo from "./logo.svg";
 import "./App.css";
 import Chatbox from "./chatbox/chatbox";
+import ProfileForm from "./profile_form/profile_form";
 
 function App() {
   return (
     <div className="App">
       <Chatbox />;
+      <ProfileForm />;
       <header className="App-header">
         <img src={logo} className="App-logo" alt="logo" />
         <p>
@@ -20,9 +22,6 @@ function App() {
           Learn React
         </a>
       </header>
-
-        {/* <Header/> */}
-        <Footer/>
     </div>
   );
 }
