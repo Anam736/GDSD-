@@ -9,22 +9,28 @@ const Listings = () => {
   const [filters, setFilters] = useState({
     text: '',
     minPrice: 0,
-    maxPrice: 50000,
+    maxPrice: 9999,
     distance: '',
     size: '',
   });
 
-  //TODO do this into a Promise
-  const fetchListings = async () => {
-    try {
+  //fetch listings
+  const fetchListings = () => {
+    return new Promise((resolve, reject) => {
       setLoading(true);
-      const response = await searchListings(filters);
-      setListings(response);
-    } catch (error) {
-      console.error("Error fetching the listings:", error);
-    } finally {
-      setLoading(false);
-    }
+      searchListings(filters)
+        .then((response) => {
+          setListings(response);
+          resolve(response);
+        })
+        .catch((error) => {
+          console.error("Error fetching the listings:", error);
+          reject(error);
+        })
+        .finally(() => {
+          setLoading(false);
+        });
+    });
   };
 
   // on load

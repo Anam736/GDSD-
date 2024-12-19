@@ -4,7 +4,7 @@ import "../styles/SearchContainer.css";
 const SearchContainer = ({ setFilters }) => {
   const [text, setText] = useState('');
   const [minPrice, setMinPrice] = useState(0);
-  const [maxPrice, setMaxPrice] = useState(50000);
+  const [maxPrice, setMaxPrice] = useState(9999);
   const [distance, setDistance] = useState('');
   const [size, setSize] = useState('');
 
@@ -74,8 +74,8 @@ const SearchContainer = ({ setFilters }) => {
                 type="range"
                 className="price-slider"
                 min="0"
-                max="50000"
-                step="100"
+                max="9999"
+                step="50"
                 value={minPrice}
                 onChange={(e) => setMinPrice(e.target.value)}
               />
@@ -87,8 +87,8 @@ const SearchContainer = ({ setFilters }) => {
                 type="range"
                 className="price-slider"
                 min="0"
-                max="50000"
-                step="100"
+                max="9999"
+                step="50"
                 value={maxPrice}
                 onChange={(e) => setMaxPrice(e.target.value)}
               />
