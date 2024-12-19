@@ -23,6 +23,8 @@ public class Listing {
 
     private Boolean available;
 
+    private Boolean approved;
+
     @Temporal(TemporalType.DATE)
     private Date publishedDate;
 
@@ -78,6 +80,14 @@ public class Listing {
 
     public void setAvailable(Boolean available) {
         this.available = available;
+    }
+
+    public Boolean getApproved(){
+        return approved;
+    }
+
+    public void setApproved(Boolean approved)  {
+        this.approved = approved;
     }
 
     public Date getPublishedDate() {
