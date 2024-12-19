@@ -3,7 +3,7 @@ import "../styles/SearchContainer.css";
 
 const SearchContainer = () => {
   const [minPrice, setMinPrice] = useState(0);
-  const [maxPrice, setMaxPrice] = useState(0);
+  const [maxPrice, setMaxPrice] = useState(9999);
   return (
     <div className="search-container">
       <p>
@@ -49,8 +49,8 @@ const SearchContainer = () => {
             type="range"
             className="price-slider"
             min="0"
-            max="50000"
-            step="100"
+            max="9999"
+            step="50"
             value={minPrice}
             onChange={(e) => setMinPrice(e.target.value)}
           />
@@ -62,8 +62,8 @@ const SearchContainer = () => {
             type="range"
             className="price-slider"
             min="0"
-            max="50000"
-            step="100"
+            max="9999"
+            step="50"
             value={maxPrice}
             onChange={(e) => setMaxPrice(e.target.value)}
           />
