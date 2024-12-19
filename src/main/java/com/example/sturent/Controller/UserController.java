@@ -41,7 +41,7 @@ public class UserController {
         return ResponseEntity.ok(users);
     }
 
-    @GetMapping("/api/users/login")
+    @PostMapping("/api/users/login")
     public ResponseEntity<Boolean> loginUser(
         @RequestParam(value = "username") String username,
         @RequestParam(value = "password") String password
@@ -49,7 +49,7 @@ public class UserController {
         return ResponseEntity.ok(userService.checkLogin(username, password));
     }
 
-    @GetMapping("/api/users/registration")
+    @PostMapping("/api/users/registration")
     public ResponseEntity<Boolean> registerUser(
         @RequestParam(value = "username") String username,
         @RequestParam(value = "password") String password,
