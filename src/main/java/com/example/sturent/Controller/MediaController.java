@@ -1,4 +1,4 @@
-package com.example.sturent;
+package com.example.sturent.Controller;
 
 import org.springframework.core.io.Resource;
 import org.springframework.core.io.UrlResource;
@@ -6,6 +6,10 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
+
+import com.example.sturent.Entities.Media;
+import com.example.sturent.Entities.MediaType;
+import com.example.sturent.Services.MediaService;
 
 import java.io.IOException;
 import java.net.MalformedURLException;
