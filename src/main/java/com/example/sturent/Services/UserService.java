@@ -27,11 +27,11 @@ public class UserService {
     }
 
     public Boolean checkLogin(String username, String password) {
-        return userRepository.existsByUserNameAndPassword(username, password);
+        return userRepository.existsByUsernameAndPassword(username, password);
     }
 
     public Boolean checkUserNameExists(String username) {
-        return userRepository.existsByUserName(username);
+        return userRepository.existsByUsername(username);
     }
 
 }

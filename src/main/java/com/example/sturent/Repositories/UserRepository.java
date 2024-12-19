@@ -12,7 +12,7 @@ import java.util.List;
 public interface UserRepository extends JpaRepository<User, Long> {
     List<User> findByFirstNameContainingIgnoreCaseOrLastNameContainingIgnoreCase(String firstName, String lastName);
 
-    Boolean existsByUserNameAndPassword(String username, String password);
+    Boolean existsByUsernameAndPassword(String username, String password);
 
-    Boolean existsByUserName(String username);
+    Boolean existsByUsername(String username);
 }

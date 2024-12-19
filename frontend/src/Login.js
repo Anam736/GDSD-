@@ -8,10 +8,28 @@ function Login() {
   const [password, setPassword] = useState('');
   const [rememberMe, setRememberMe] = useState(false);
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
     console.log({ username, password, rememberMe });
-    // Here, you can later send these values to the backend
+    try {
+      const response = await fetch('/api/users/login?username=' + username + '&password=' + password, {
+        method: 'POST', // Ensure POST method is specified
+        headers: {
+          'Content-Type': 'x-www-form-urlencoded'
+        },
+      });
+      if (!response.ok) { throw new Error('Network response was not ok'); }
+      const result = await response.json();
+
+      if (result) {
+        alert("Login successful!");
+      } else {
+        alert("Login failed. Username or password might be wrong.");
+      }
+    } catch (error) {
+      console.error('Error:', error);  // Log error to console
+      alert("An error occurred. Please try again.");
+    }
   };
 
   return (

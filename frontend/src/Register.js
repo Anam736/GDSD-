@@ -13,14 +13,35 @@ function Register() {
     landlord: false
   });
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
     if (password !== confirmPassword) {
       alert("Passwords do not match!");
       return;
     }
-    console.log({ username, email, password, userType });
-    // Send these details to the backend for registration
+
+    const selectedUserType = userType.student ? 'student' : userType.landlord ? 'landlord' : '';
+
+    try {
+      const response = await fetch('/api/users/registration?username=' + username + '&email=' + email + '&password=' + password + '&userType=' + selectedUserType, {
+        method: 'POST', // Ensure POST method is specified
+        headers: {
+          'Content-Type': 'x-www-form-urlencoded'
+        },
+      });
+      if (!response.ok) { throw new Error('Network response was not ok'); }
+      const result = await response.json();
+
+      if (result) {
+        alert("Registration successful!");
+      } else {
+        alert("Registration failed. Username might already be taken.");
+      }
+    } catch (error) {
+      console.error('Error:', error);  // Log error to console
+      alert("An error occurred. Please try again.");
+    }
+    
   };
 
   const handleUserTypeChange = (event) => {
