@@ -1,0 +1,377 @@
+.add-listing {
+    font-size: 20px;
+    color: #007bff;
+    font-weight: bold;
+}
+
+.create-new-listing {
+    max-width: 800px;
+    margin: 30px auto;
+    padding: 20px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.create-new-listing h1 {
+    font-size: 24px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.section {
+    margin-bottom: 30px;
+}
+
+.section h2 {
+    background-color: #f0f0f0;
+    padding: 10px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.form-group {
+    margin: 15px 0;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 14px;
+    color: #333;
+    text-align: left;
+    padding-left: 6px;
+}
+
+.form-group input {
+    flex: 1; /* Ensures the label takes up equal space */
+
+    width: 100%;
+    padding: 10px;
+    font-size: 14px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.help-link {
+    font-size: 12px;
+    color: #007bff;
+    text-decoration: none;
+    float: right;
+    margin-top: 5px;
+}
+
+.help-link:hover {
+    text-decoration: underline;
+}
+
+.upload-instructions {
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.upload-instructions p {
+    margin: 5px 0;
+}
+
+.upload-options {
+    display: flex;
+    gap: 20px;
+}
+
+.upload-box {
+    flex: 1;
+    text-align: center;
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background-color: #f9f9f9;
+    cursor: pointer;
+}
+
+.upload-box img {
+    width: 50px;
+    margin-bottom: 10px;
+}
+
+.upload-box p {
+    font-size: 14px;
+    color: #333;
+}
+
+.upload-box:hover {
+    background-color: #f0f0f0;
+}
+.add-details-button {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 10px 15px;
+    font-size: 14px;
+    color: #333;
+    background-color: #f0f0f0;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.add-details-button:hover {
+    background-color: #e0e0e0;
+}
+
+.description-box {
+    margin-top: 15px;
+}
+
+.description-box label {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.description-box textarea {
+    width: 100%;
+    padding: 10px;
+    font-size: 14px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.details-info {
+    margin-top: 5px;
+    font-size: 12px;
+    color: #666;
+}
+
+.details-info .info-icon {
+    font-style: normal;
+    color: #007bff;
+    font-weight: bold;
+}
+/* Price Section */
+.price-input-section {
+display: flex;
+align-items: center;
+justify-content: space-between;
+margin-top: 15px;
+}
+
+.price-map {
+width: 60%;
+height: 150px;
+background-color: #f0f0f0;
+border: 1px solid #ccc;
+border-radius: 8px;
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+justify-content: center;
+position: relative;
+}
+
+.price-marker {
+background-color: #ffffff;
+padding: 5px 10px;
+border: 1px solid #007bff;
+border-radius: 5px;
+font-size: 12px;
+color: #007bff;
+margin: 5px;
+box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.price-input {
+display: flex;
+align-items: center;
+padding-right: 50px;
+}
+
+.price-input input {
+padding: 10px;
+font-size: 14px;
+border: 1px solid #ccc;
+border-radius: 4px;
+margin-right: 5px;
+}
+
+.currency-symbol {
+font-size: 14px;
+font-weight: bold;
+color: #333;
+}
+
+/* Document Upload Section */
+.upload-box {
+text-align: center;
+padding: 20px;
+border: 1px dashed #ccc;
+border-radius: 8px;
+background-color: #f9f9f9;
+margin-top: 15px;
+}
+
+.upload-icon {
+font-size: 24px;
+color: #007bff;
+margin-bottom: 10px;
+}
+
+.upload-box p {
+margin: 5px 0;
+font-size: 14px;
+color: #666;
+}
+
+.upload-button {
+padding: 10px 20px;
+font-size: 14px;
+color: #ffffff;
+background-color: #007bff;
+border: none;
+border-radius: 4px;
+cursor: pointer;
+}
+
+.upload-button:hover {
+background-color: #0056b3;
+}
+
+.file-types {
+font-size: 12px;
+color: #999;
+}
+
+/* Action Buttons Section */
+.action-buttons {
+display: flex;
+justify-content: space-between;
+margin-top: 30px;
+}
+
+.back-button,
+.save-button,
+.publish-button {
+padding: 10px 20px;
+font-size: 14px;
+color: #ffffff;
+border: none;
+border-radius: 4px;
+cursor: pointer;
+}
+
+.back-button {
+background-color: #6c757d;
+}
+
+.back-button:hover {
+background-color: #5a6268;
+}
+
+.right-buttons {
+display: flex;
+gap: 10px;
+}
+
+.save-button {
+background-color: #007bff;
+}
+
+.save-button:hover {
+background-color: #0056b3;
+}
+
+.publish-button {
+background-color: #28a745;
+}
+
+.publish-button:hover {
+background-color: #218838;
+}
+/* Additional Fields Styling */
+.form-group input[type="checkbox"] {
+    width: auto;
+    margin-right: 10px;
+  }
+  
+  /* Price Section */
+  .price-input input {
+    width: 100%;
+    padding: 10px;
+    font-size: 14px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+  }
+  
+  .currency-symbol {
+    font-size: 14px;
+    font-weight: bold;
+    color: #333;
+  }
+  
+  /* Action Buttons Section */
+  .action-buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 30px;
+  }
+  
+  .back-button,
+  .save-button,
+  .publish-button {
+    padding: 10px 20px;
+    font-size: 14px;
+    color: #ffffff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  
+  .back-button {
+    background-color: #6c757d;
+  }
+  
+  .back-button:hover {
+    background-color: #5a6268;
+  }
+  
+  .right-buttons {
+    display: flex;
+    gap: 10px;
+  }
+  
+  .save-button {
+    background-color: #007bff;
+  }
+  
+  .save-button:hover {
+    background-color: #0056b3;
+  }
+  
+  .publish-button {
+    background-color: #28a745;
+  }
+  
+  .publish-button:hover {
+    background-color: #218838;
+  }
+  .form-group {
+    display: flex;
+    align-items: center; /* Vertically aligns the label and radio buttons */
+    gap: 10px; /* Adds space between label and options */
+  }
+  
+  .availability-options {
+    display: flex;
+    gap: 10px; /* Space between Yes and No */
+    flex: 1; /* Ensures the label takes up equal space */
+
+  }
+  .availability-options label {
+    display: flex;
+    align-items: center; /* Ensures the radio buttons are vertically aligned */
+  }
+  
+  .form-group label {
+    font-size: 14px;
+    color: #333;
+    margin: 0;
+  }
+  
