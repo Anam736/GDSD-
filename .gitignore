@@ -34,3 +34,4 @@ build/
 
 /node/node
 /src/main/resources/static
+/frontend/yarn.lock
