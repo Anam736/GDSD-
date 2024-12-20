@@ -2,6 +2,8 @@
 
 import React, { useState } from 'react';
 import './Register.css';  // Import the CSS for styling
+import { useNavigate } from "react-router-dom";
+import Disclaimer from './components/Disclaimer';
 
 function Register() {
   const [username, setUsername] = useState('');
@@ -12,6 +14,8 @@ function Register() {
     student: false,
     landlord: false
   });
+
+  const navigate = useNavigate();
 
   const handleSubmit = async (event) => {
     event.preventDefault();
@@ -33,7 +37,7 @@ function Register() {
       const result = await response.json();
 
       if (result) {
-        alert("Registration successful!");
+        navigate("/");
       } else {
         alert("Registration failed. Username might already be taken.");
       }
@@ -54,6 +58,7 @@ function Register() {
 
   return (
     <div className="login-container">
+      <Disclaimer/>
       {/* <div className="logo">
         <img src="https://via.placeholder.com/120" alt="StuRent Logo" />
       </div> */}

@@ -2,11 +2,15 @@
 
 import React, { useState } from 'react';
 import './Login.css';  // Import the CSS file for styling
+import { useNavigate } from "react-router-dom";
+import Disclaimer from './components/Disclaimer';
 
 function Login() {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [rememberMe, setRememberMe] = useState(false);
+
+  const navigate = useNavigate();
 
   const handleSubmit = async (event) => {
     event.preventDefault();
@@ -22,7 +26,7 @@ function Login() {
       const result = await response.json();
 
       if (result) {
-        alert("Login successful!");
+        navigate("/");
       } else {
         alert("Login failed. Username or password might be wrong.");
       }
@@ -34,6 +38,7 @@ function Login() {
 
   return (
     <div className="login-container">
+      <Disclaimer/>
       {/* <div className="logo">
         <img src="https://via.placeholder.com/120" alt="StuRent Logo" />
       </div> */}
