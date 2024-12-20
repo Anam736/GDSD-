@@ -59,4 +59,8 @@ public class ListingService {
         return listingRepository.findAll(spec);
     }
 
+    public List<Listing> getPendingListings() {
+        return listingRepository.findByApprovedFalse();
+    }
+
 }
