@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Listing Management</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header class="header">
+        <h1>Listing Management</h1>
+
+        <div class="project-info">
+          <span><i class="class"></i> <strong>Global Software Development</strong></span>
+          <br>
+          <span><i class="semester"></i> <strong>Semester:</strong> Wintersemester 2024/25</span>
+          <span><i class="team"></i> <strong>Team Number:</strong> 04</span>
+        </div>
+
+      </header>
+
+      <section id="listingManagement">
+        <form id="listingForm" method="post" enctype="multipart/form-data">
+          <h3>Create a Listing</h3>
+
+          <label for="listingTitle">Title:</label>
+          <input type="text" id="listingTitle" name="title" required />
+
+          <label for="listingSubtitle">Subtitle:</label>
+          <input type="text" id="listingSubtitle" name="subtitle" />
+
+          <label for="listingDescription">Description:</label>
+          <textarea
+            id="listingDescription"
+            name="description"
+            rows="4"
+          ></textarea>
+
+          <label for="listingPrice">Price:</label>
+          <input
+            type="number"
+            id="listingPrice"
+            name="price"
+            step="0.01"
+            required
+          />
+
+          <label for="listingAvailable"
+            >Is the apartment available instantly?</label
+          >
+          <select id="listingAvailable" name="available">
+            <option value="true">Yes</option>
+            <option value="false">No</option>
+          </select>
+
+          <label for="listingImage">Upload pictures of the apartment:</label>
+          <input
+            type="file"
+            id="listingImage"
+            name="image"
+            accept="image/*"
+            required
+          />
+
+          <div class="button-group">
+            <button type="button" id="cancelButton">Cancel</button>
+            <button type="submit" id="submitButton">Submit</button>
+          </div>
+        </form>
+
+        <hr />
+
+        <!-- Suchbereich mit zusätzlichen Filtern -->
+        <h3>Search for listings</h3>
+        <div class="search-group">
+          <input
+                  type="text"
+                  id="listingSearchQuery"
+                  placeholder="Search Listings by title"
+          />
+
+          <label for="minPrice">Min Price (€):</label>
+          <input
+                  type="number"
+                  id="minPrice"
+                  name="minPrice"
+                  step="0.01"
+                  placeholder="0.00"
+          />
+
+          <label for="maxPrice">Max Price (€):</label>
+          <input
+                  type="number"
+                  id="maxPrice"
+                  name="maxPrice"
+                  step="0.01"
+                  placeholder="1000.00"
+          />
+
+          <label for="filterAvailable">Available:</label>
+          <select id="filterAvailable" name="available">
+            <option value="">Any</option>
+            <option value="true">Yes</option>
+            <option value="false">No</option>
+          </select>
+
+          <button id="listingSearchButton">Search</button>
+        </div>
+
+
+        <!-- Listings Table -->
+        <h3>Current Listings</h3>
+        <table id="listingTable">
+          <thead>
+            <tr>
+              <th>Image</th>
+              <th>Title</th>
+              <th>Subtitle</th>
+              <th>Description</th>
+              <th>Price</th>
+              <th>Instantly Available</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+              <!--Dynamically changed-->
+          </tbody>
+        </table>
+      </section>
+    </div>
+
+    <!-- Image Display Modal -->
+    <div id="imageModal" class="modal">
+      <span class="close">&times;</span>
+      <img class="modal-content" id="modalImage" />
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
+
