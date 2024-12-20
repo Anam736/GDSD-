@@ -31,3 +31,7 @@ build/
 
 ### VS Code ###
 .vscode/
+
+/node/node
+/src/main/resources/static
+/frontend/yarn.lock
