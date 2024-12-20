@@ -1,0 +1,53 @@
+/* PriceSection.css */
+.input-wrapper{
+  display: flex;
+align-items: center;
+}
+.price-input-section {
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 15px;
+  }
+  
+  .price-input {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  
+  .price-input input {
+    width: 50%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+  }
+  
+  .currency-symbol {
+    font-size: 20px;
+    font-weight: bold;
+    color: #333;
+  }
+  /* FactsSection.css */
+/* .form-group {
+  margin: 15px 0;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 14px;
+  color: #333;
+} */
+
+/* .form-group input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 14px;
+} */
+ .description-text{
+  font-size: 15px;
+  margin-bottom: 5px;
+ }
