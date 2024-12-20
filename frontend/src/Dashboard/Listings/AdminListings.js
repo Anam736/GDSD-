@@ -1,5 +1,9 @@
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import Footer from "../../footer";
+import Header from "../../header";
+import Chatbox from "../../chatbox/chatbox";
+import Disclaimer from '../../components/Disclaimer';
+import { useNavigate } from "react-router-dom";
 import "./AdminListings.css";
 
 const AdminListings = () => {
@@ -10,29 +14,33 @@ const AdminListings = () => {
     { id: 4, name: "Pending Listing 4" },
   ]);
 
+  const navigate = useNavigate();
+
+  const goToAdminListings = () => {
+    navigate("/adminListings");
+  };
+
+  const goToAdminDash = () => {
+    navigate("/admin");
+  }
+
+  const goToListing = () => {
+    navigate("/listing");
+  }
+
   const handleAction = (id, action) => {
     console.log(`Listing ID: ${id}, Action: ${action}`);
-    alert(`Listing ${id} has been ${action}`);
-    if (action !== "view") {
-      setListings(listings.filter((listing) => listing.id !== id));
-    }
   };
 
   return (
     <div className="admin-listings">
+      <Disclaimer />
+      <Header />
       <div className="tabs">
-        <Link to="/students" className="tab">
-          Students
-        </Link>
-        <Link to="/landlords" className="tab">
-          Landlords
-        </Link>
-        <Link to="/listings" className="tab active">
-          Listings
-        </Link>
-        <Link to="/dashboard" className="tab dashboard-tab">
-          Dashboard
-        </Link>
+        <button className="tab">Students</button>
+        <button className="tab">Landlords</button>
+        <button className="tab" onClick={goToAdminListings}>Listings</button>
+        <button className="tab dashboard-tab" onClick={goToAdminDash}>Listings</button>
       </div>
 
       <div className="search-bar">
@@ -47,7 +55,7 @@ const AdminListings = () => {
             <div className="actions">
               <button
                 className="action-btn view"
-                onClick={() => handleAction(listing.id, "view")}
+                onClick={goToListing}
               >
                 View
               </button>
@@ -67,6 +75,8 @@ const AdminListings = () => {
           </div>
         ))}
       </div>
+      <Footer />
+      <Chatbox />;
     </div>
   );
 };

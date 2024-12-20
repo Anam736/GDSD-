@@ -1,28 +1,33 @@
 import React from "react";
-import { Link } from "react-router-dom";
 import "./Listings/AdminListings.css";
+import Header from '../components/Header';
+import Footer from '../components/Footer';
+import Disclaimer from '../components/Disclaimer';
+import Chatbox from "../chatbox/chatbox";
+import { useNavigate } from "react-router-dom";
 
 const Dashboard = () => {
+  const navigate = useNavigate();
+
+  const goToAdminListings = () => {
+    navigate("/adminListings");
+  };
+
   return (
     <div className="admin-listings">
+      <Disclaimer />
+      <Header />
       <div className="tabs">
-        <Link to="/students" className="tab">
-          Students
-        </Link>
-
-        <Link to="/landlords" className="tab">
-          Landlords
-        </Link>
-
-        <Link to="/listings" className="tab">
-          Listings
-        </Link>
+        <button className="tab">Students</button>
+        <button className="tab">Landlords</button>
+        <button className="tab" onClick={goToAdminListings}>Listings</button>
       </div>
-
       <div className="search-bar">
         <input type="text" placeholder="Search Entry..." />
         <button>Search</button>
       </div>
+      <Footer />
+      <Chatbox />;
     </div>
   );
 };
