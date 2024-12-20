@@ -1,3 +1,4 @@
+
 package com.example.sturent;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -49,7 +50,7 @@ public class UserController {
     DecodedJWT cleanToken = ver.verify(token);
     String username = cleanToken.getSubject();*/
 
-    
+
     @GetMapping("/api/users/getToken")
     public ResponseEntity<String> getToken(@RequestParam(value = "username") String username) {
         String token = JWT.create().withSubject(username).withExpiresAt(new Date(System.currentTimeMillis()+3600000)).sign(Algorithm.HMAC256("123"));

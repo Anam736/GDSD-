@@ -1,115 +1,195 @@
+
+/* Container der gesamten Chatbox */
 .chatContainer {
   position: fixed;
   bottom: 20px;
   right: 20px;
-  z-index: 1000;
-}
-
-.chatIcon {
-  width: 50px;
-  height: 50px;
-  background-color: #6d9773;
-  color: white;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 24px;
-  cursor: pointer;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-}
-
-.chatbox {
-  width: 300px;
-  height: 400px;
-  background: white;
-  border: 1px solid #ddd;
-  border-radius: 10px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  width: 800px; /* Breite der Chatbox */
+  height: 500px; /* Höhe der Chatbox */
   display: flex;
   flex-direction: column;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  border-radius: 10px;
+  background-color: white;
+  overflow: hidden;
+  z-index: 1000; /* Sicherstellen, dass die Box über anderen Elementen liegt */
 }
 
+/* Header der Chatbox */
 .header {
-  background: #6d9773;
+  background-color: #007bff;
   color: white;
   padding: 10px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-top-left-radius: 10px;
-  border-top-right-radius: 10px;
 }
 
 .closeButton {
-  background: #6d9773;
+  background: none;
   border: none;
-  color: rgb(255, 255, 255);
-  font-size: 16px;
+  color: white;
+  font-size: 20px;
   cursor: pointer;
 }
 
-.messages {
-  flex: 1;
-  padding: 10px;
-  overflow-y: auto;
+/* Hauptinhalt der Chatbox */
+.mainContent {
+  display: flex;
+  flex: 1; /* Nutze den gesamten verfügbaren Platz */
+  overflow: hidden;
+}
+
+/* Sidebar für die Benutzerliste */
+.sidebar {
+  width: 200px; /* Breite der Benutzerliste */
+  background-color: #f1f1f1;
+  overflow-y: auto; /* Scrollbar, wenn die Liste zu lang ist */
+  border-right: 1px solid #ccc;
   display: flex;
   flex-direction: column;
-  gap: 5px;
 }
 
-.message {
-  margin-bottom: 10px;
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  flex: 1;
+}
+
+.sidebar li {
   padding: 10px;
-  border-radius: 8px;
-  max-width: 70%;
+  cursor: pointer;
+  border-bottom: 1px solid #ddd;
+  text-align: center;
 }
 
-.systemMessage {
-  background: #f1f1f1;
-  color: black;
-  align-self: flex-start;
+.sidebar li:hover {
+  background-color: #e0e0e0;
 }
 
-.userMessage {
-  background: #f1f1f1;
-  color: black;
-  align-self: flex-end;
+.sidebar li.active {
+  background-color: #007bff;
+  color: white;
 }
 
-/* Neue Klasse für Nachrichten anderer Benutzer */
-.otherMessage {
-  background: #e9e9e9;
-  color: #333;
-  align-self: flex-start;
+/* Nachrichtenbereich */
+.messages {
+  flex: 1; /* Nachrichtenbereich füllt den restlichen Platz */
+  display: flex;
+  flex-direction: column;
+  padding: 15px;
+  overflow-y: auto; /* Scrollbar für Nachrichten */
 }
 
+.messages p {
+  margin: 0;
+  color: #666;
+  font-style: italic;
+  text-align: center;
+}
+
+/* Nachrichteneingabe */
 .inputContainer {
   display: flex;
   padding: 10px;
-  border-top: 1px solid #ddd;
+  background-color: #f8f8f8;
+  border-top: 1px solid #ccc;
 }
 
 .input {
   flex: 1;
-  padding: 8px;
-  border: 1px solid #ddd;
+  padding: 10px;
+  border: 1px solid #ccc;
   border-radius: 5px;
+  margin-right: 10px;
   outline: none;
 }
 
 .sendButton {
-  background: #6d9773;
+  background-color: #007bff;
   color: white;
+  padding: 10px 20px;
   border: none;
-  padding: 8px 15px;
-  margin-left: 5px;
   border-radius: 5px;
   cursor: pointer;
+  transition: background-color 0.3s;
 }
 
 .sendButton:hover {
-  background: #ffffff;
-  border: 1px solid #6d9773;
-  color: #6d9773;
+  background-color: #0056b3;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .chatContainer {
+    width: 100%;
+    height: 100%;
+    bottom: 0;
+    right: 0;
+    border-radius: 0;
+  }
+
+  .sidebar {
+    width: 150px; /* Kleinere Sidebar auf kleinen Geräten */
+  }
+}
+.chatIcon {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 50px;
+  height: 50px;
+  background-color: #007bff;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 24px;
+  color: white;
+  cursor: pointer;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+  z-index: 1000;
+}
+
+.chatIcon:hover {
+  background-color: #0056b3;
+}
+.userSelection {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  width: 300px;
+  text-align: center;
+}
+
+.userSelection h4 {
+  margin-bottom: 20px;
+  font-size: 18px;
+  color: #333;
+}
+
+.userList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.userItem {
+  padding: 10px;
+  margin: 5px 0;
+  background-color: #007bff;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.userItem:hover {
+  background-color: #0056b3;
 }

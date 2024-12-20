@@ -1,211 +1,314 @@
-import React, { useState, useEffect, useRef } from "react"
-import styles from "./Chatbox.module.css"
-import SockJS from "sockjs-client"
-import { Client } from "@stomp/stompjs"
+import React, { useState, useEffect, useRef } from "react";
+import styles from "./Chatbox.module.css";
+import SockJS from "sockjs-client";
+import { Client } from "@stomp/stompjs";
 
-const SOCKET_URL = "http://104.248.140.47/wss"
+const SOCKET_URL = "http://104.248.140.47/wss";
 
 const Chatbox = () => {
-  const [isOpen, setIsOpen] = useState(false)
-  const [messages, setMessages] = useState([])
-  const [newMessage, setNewMessage] = useState("")
-  const [username, setUsername] = useState("")
-  const [isLoggedIn, setIsLoggedIn] = useState(false)
-  const [error, setError] = useState("")
+    const [isOpen, setIsOpen] = useState(false);
+    const [newMessage, setNewMessage] = useState("");
+    const [username, setUsername] = useState("");
+    const [isLoggedIn, setIsLoggedIn] = useState(false);
+    const [error, setError] = useState("");
+    const [users, setUsers] = useState([]);
+    const [selectedUser, setSelectedUser] = useState(null);
+    const [privateMessages, setPrivateMessages] = useState({});
 
-  const messagesEndRef = useRef(null)
-  const stompClientRef = useRef(null)
+    const messagesEndRef = useRef(null);
+    const stompClientRef = useRef(null);
 
-  const toggleChatbox = () => setIsOpen(!isOpen)
-
-  const handleSendMessage = () => {
-    if (newMessage.trim() && isLoggedIn) {
-      const updatedMessages = messages.concat({
-        content: newMessage,
-        sender: username,
-        type: "CHAT"
-      })
-      setMessages(updatedMessages)
-      sendMessage(newMessage)
-      setNewMessage("")
-    }
-  }
-
-  const handleKeyDown = (e) => {
-    if (e.key === "Enter") {
-      handleSendMessage()
-    }
-  }
-
-  const handleUsernameSubmit = () => {
-    if (username.trim()) {
-      setIsOpen(true)
-      initializeWebSocket()
-    } else {
-      setError("Username cannot be empty.")
-    }
-  }
-
-  const handleUsernameKeyDown = (e) => {
-    if (e.key === "Enter") {
-      handleUsernameSubmit()
-    }
-  }
-
-  function initializeWebSocket() {
-    const socket = new SockJS(SOCKET_URL)
-    const client = new Client({
-      webSocketFactory: function () {
-        return socket
-      },
-      reconnectDelay: 5000,
-      onConnect: function () {
-        setError("")
-        addUser(username, client)
-        client.subscribe("/topic/public", function (msg) {
-          const receivedMessage = JSON.parse(msg.body)
-          if (!(receivedMessage.type === "CHAT" && receivedMessage.sender === username)) {
-            setMessages(function (prevMessages) {
-              return prevMessages.concat({
-                content: receivedMessage.content,
-                sender: receivedMessage.sender,
-                type: receivedMessage.type
-              })
-            })
-          }
-        })
-      },
-      onStompError: function (frame) {
-        setError("Connection error: " + frame.headers["message"])
-      },
-      onWebSocketClose: function () {
-        setError("Connection to the server lost.")
-      }
-    })
-
-    client.activate()
-    stompClientRef.current = client
-    fetchChatHistory()
-  }
-
-  function disconnectWebSocket() {
-    if (stompClientRef.current) {
-      stompClientRef.current.deactivate()
-      stompClientRef.current = null
-    }
-  }
-
-  function addUser(username, client) {
-    const chatMessage = { sender: username, type: "JOIN" }
-    client.publish({
-      destination: "/app/chat.addUser",
-      body: JSON.stringify(chatMessage)
-    })
-    setIsLoggedIn(true)
-  }
-
-  async function fetchChatHistory() {
-    try {
-      const response = await fetch("http://104.248.140.47/api/chat/history")
-      if (!response.ok) {
-        throw new Error("Error loading chat history")
-      }
-      const data = await response.json()
-      data.sort((a, b) => new Date(a.timestamp) - new Date(b.timestamp))
-      const formattedMessages = data.map(function (msg) {
-        return {
-          content: msg.content,
-          sender: msg.sender,
-          type: msg.type
+    // Helper function to toggle chatbox
+    const toggleChatbox = () => {
+        setIsOpen((prev) => !prev);
+        if (!isOpen) {
+            fetchUsers();
         }
-      })
-      setMessages(formattedMessages)
-    } catch (err) {
-      setError("Error loading chat history")
-    }
-  }
+    };
 
-  function sendMessage(content) {
-    if (stompClientRef.current && isLoggedIn) {
-      const chatMessage = { sender: username, content: content, type: "CHAT" }
-      stompClientRef.current.publish({
-        destination: "/app/chat.sendMessage",
-        body: JSON.stringify(chatMessage)
-      })
-    }
-  }
+    // Helper function to send a message
+    const handleSendMessage = (receiver = null) => {
+        if (newMessage.trim() && isLoggedIn && receiver) {
+            const message = {
+                content: newMessage,
+                sender: username,
+                receiver: receiver,
+                type: "CHAT"
+            };
+            console.log("Sending message:", message);
+            sendMessage(message);
+            setNewMessage("");
+            addPrivateMessage(receiver, message);
+        }
+    };
 
-  useEffect(() => {
-    if (messagesEndRef.current) {
-      messagesEndRef.current.scrollIntoView({ behavior: "smooth" })
-    }
-  }, [messages])
+    // Helper function to handle Enter key press
+    const handleKeyDown = (e, receiver = null) => {
+        if (e.key === "Enter") {
+            handleSendMessage(receiver);
+        }
+    };
 
-  return (
-      <div className={styles.chatContainer}>
-        {!isOpen && (
-            <div className={styles.chatIcon} onClick={toggleChatbox}></div>
-        )}
-        {isOpen && (
-            <div className={styles.chatbox}>
-              <div className={styles.header}>
-                <h4>Chat</h4>
-                <button className={styles.closeButton} onClick={toggleChatbox}></button>
-              </div>
-              <div className={styles.messages}>
-                {!isLoggedIn && (
-                    <div>
-                      <h5>Enter your username</h5>
-                      <input
-                          type="text"
-                          value={username}
-                          onChange={(e) => setUsername(e.target.value)}
-                          onKeyDown={handleUsernameKeyDown}
-                          placeholder="Username"
-                          className={styles.input}
-                      />
-                      <button onClick={handleUsernameSubmit} className={styles.sendButton}>
-                        Enter
-                      </button>
+    // Helper function to select username
+    const handleUsernameSelect = (selectedUsername) => {
+        if (selectedUsername) {
+            console.log(`Username selected: ${selectedUsername}`);
+            setUsername(selectedUsername);
+            setIsLoggedIn(true);
+            initializeWebSocket(selectedUsername);
+        } else {
+            setError("Please choose a valid username.");
+        }
+    };
+
+    // Helper function to select recipient
+    const handleRecipientSelect = (recipientUsername) => {
+        console.log(`Selected recipient: ${recipientUsername}`);
+        setSelectedUser(recipientUsername);
+        if (!privateMessages[recipientUsername]) {
+            fetchPrivateChatHistory(recipientUsername);
+        }
+    };
+
+    // Initialize WebSocket connection
+    const initializeWebSocket = (user) => {
+        const socket = new SockJS(SOCKET_URL);
+        const client = new Client({
+            webSocketFactory: () => socket,
+            reconnectDelay: 5000,
+            onConnect: () => {
+                console.log("WebSocket connected");
+                setError("");
+                addUser(user, client);
+                subscribePrivateMessages(client, user);
+            },
+            onStompError: (frame) => {
+                console.error("STOMP error:", frame.headers["message"]);
+                setError("Connection error: " + frame.headers["message"]);
+            },
+            onWebSocketClose: () => {
+                console.warn("WebSocket connection closed");
+                setError("Connection to the server lost.");
+            }
+        });
+
+        client.activate();
+        stompClientRef.current = client;
+    };
+
+    // Disconnect WebSocket connection
+    const disconnectWebSocket = () => {
+        if (stompClientRef.current) {
+            stompClientRef.current.deactivate();
+            stompClientRef.current = null;
+        }
+    };
+
+    // Add user to chat
+    const addUser = (user, client) => {
+        const chatMessage = { sender: user, type: "JOIN" };
+        console.log(`Adding user: ${user}`);
+        client.publish({
+            destination: "/app/chat.addUser",
+            body: JSON.stringify(chatMessage)
+        });
+    };
+
+    // Fetch private chat history
+    const fetchPrivateChatHistory = async (user) => {
+        try {
+            console.log(`Fetching private chat history for ${user}`);
+            const response = await fetch(
+                `http://104.248.140.47/api/chat/history/private?user1=${encodeURIComponent(username)}&user2=${encodeURIComponent(user)}`
+            );
+            console.log("Response status:", response.status);
+            if (!response.ok) {
+                throw new Error("Error loading private chat history");
+            }
+            const data = await response.json();
+            console.log(`Private messages for ${user}:`, data);
+            setPrivateMessages((prev) => {
+                const updatedMessages = Object.assign({}, prev);
+                updatedMessages[user] = data;
+                return updatedMessages;
+            });
+        } catch (err) {
+            console.error(err);
+            setError("Error loading private chat history");
+        }
+    };
+
+    // Fetch users list
+    const fetchUsers = async () => {
+        try {
+            console.log("Fetching users list");
+            const response = await fetch("http://104.248.140.47/api/users/all");
+            console.log("Response status:", response.status);
+            if (!response.ok) {
+                throw new Error("Error loading users");
+            }
+            const data = await response.json();
+            console.log("Raw user data:", data);
+            const filteredUsers = isLoggedIn
+                ? data.filter((user) => user.username !== username)
+                : data;
+            setUsers(filteredUsers);
+            console.log("Users fetched:", filteredUsers);
+        } catch (err) {
+            console.error(err);
+            setError("Error loading users list");
+        }
+    };
+
+    // Subscribe to private messages
+    const subscribePrivateMessages = (client, user) => {
+        client.subscribe(`/topic/messages/${user}`, (msg) => {
+            const receivedMessage = JSON.parse(msg.body);
+            const sender = receivedMessage.sender;
+            console.log(`Received private message from ${sender}:`, receivedMessage);
+            addPrivateMessage(sender, receivedMessage);
+        });
+    };
+
+    // Send message via WebSocket
+    const sendMessage = (message) => {
+        if (stompClientRef.current && isLoggedIn) {
+            console.log("Sending message via WebSocket:", message);
+            stompClientRef.current.publish({
+                destination: "/app/chat.sendMessage",
+                body: JSON.stringify(message)
+            });
+        }
+    };
+
+    // Helper function to add a private message
+    const addPrivateMessage = (sender, message) => {
+        setPrivateMessages((prev) => {
+            const userMessages = prev[sender] ? prev[sender].concat(message) : [message];
+            const updatedMessages = Object.assign({}, prev);
+            updatedMessages[sender] = userMessages;
+            return updatedMessages;
+        });
+    };
+
+    // Effect to fetch users when chatbox is open and logged in
+    useEffect(() => {
+        if (isOpen && isLoggedIn) {
+            fetchUsers();
+        }
+    }, [isOpen, isLoggedIn]);
+
+    // Effect to scroll to the latest message
+    useEffect(() => {
+        if (messagesEndRef.current) {
+            messagesEndRef.current.scrollIntoView({ behavior: "smooth" });
+        }
+    }, [privateMessages, selectedUser]);
+
+    // Effect to log selected user
+    useEffect(() => {
+        console.log(`Selected User: ${selectedUser}`);
+    }, [selectedUser]);
+
+    // Cleanup WebSocket on component unmount
+    useEffect(() => {
+        return () => {
+            disconnectWebSocket();
+        };
+    }, []);
+
+    return (
+        <div>
+            {!isOpen && (
+                <div className={styles.chatIcon} onClick={toggleChatbox}></div>
+            )}
+            {isOpen && !isLoggedIn && (
+                <div className={styles.userSelection}>
+                    <h4>Select Your Username</h4>
+                    <ul className={styles.userList}>
+                        {users.map((user) => (
+                            <li
+                                key={user.id} // Assuming each user has a unique 'id'
+                                className={styles.userItem}
+                                onClick={() => handleUsernameSelect(user.username)}>
+                                {user.username}
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+            )}
+            {isOpen && isLoggedIn && (
+                <div className={styles.chatContainer}>
+                    <div className={styles.header}>
+                        <h4>Chat</h4>
+                        <button className={styles.closeButton} onClick={toggleChatbox}>
+                            ×
+                        </button>
                     </div>
-                )}
-                {isLoggedIn &&
-                    messages.map(function (message, index) {
-                      let messageClass = styles.otherMessage
-                      if (message.sender === username) {
-                        messageClass = styles.userMessage
-                      } else if (message.type === "JOIN" || message.type === "LEAVE") {
-                        messageClass = styles.systemMessage
-                      }
-                      return (
-                          <div key={index} className={styles.message + " " + messageClass}>
-                            {message.type === "JOIN" && <em>{message.sender} ist dem Chat beigetreten.</em>}
-                            {message.type === "LEAVE" && <em>{message.sender} hat den Chat verlassen.</em>}
-                            {message.type === "CHAT" && (
-                                <span><strong>{message.sender}</strong>: {message.content}</span>
+                    <div className={styles.mainContent}>
+                        <div className={styles.sidebar}>
+                            <h5>Users</h5>
+                            {users.length > 0 && (
+                                <ul>
+                                    {users.map((user) => (
+                                        <li
+                                            key={user.id} // Assuming each user has a unique 'id'
+                                            onClick={() => handleRecipientSelect(user.username)}
+                                            className={
+                                                selectedUser === user.username ? styles.active : ""
+                                            }
+                                        >
+                                            {user.username}
+                                        </li>
+                                    ))}
+                                </ul>
                             )}
-                          </div>
-                      )
-                    })}
-                <div ref={messagesEndRef} />
-              </div>
-              {isLoggedIn && (
-                  <div className={styles.inputContainer}>
-                    <input
-                        type="text"
-                        value={newMessage}
-                        onChange={(e) => setNewMessage(e.target.value)}
-                        onKeyDown={handleKeyDown}
-                        placeholder="Type a message..."
-                        className={styles.input}
-                    />
-                    <button onClick={handleSendMessage} className={styles.sendButton}>Send</button>
-                  </div>
-              )}
-            </div>
-        )}
-      </div>
-  )
-}
+                            {users.length === 0 && <p>No other users available.</p>}
+                        </div>
+                        <div className={styles.messages}>
+                            {!selectedUser && <p>Choose a User to start</p>}
+                            {selectedUser && (
+                                <div className={styles.privateChat}>
+                                    <h5>Chat with {selectedUser}</h5>
+                                    <div className={styles.messagesContent}>
+                                        {privateMessages[selectedUser] &&
+                                            privateMessages[selectedUser].map((msg) => (
+                                                <div
+                                                    key={msg.id}
+                                                    className={
+                                                        msg.sender === username
+                                                            ? styles.userMessage
+                                                            : styles.otherMessage
+                                                    }>
+                                                    <strong>{msg.sender}</strong>: {msg.content}
+                                                </div>
+                                            ))}
+                                        <div ref={messagesEndRef} />
+                                    </div>
+                                </div>
+                            )}
+                        </div>
+                    </div>
+                    {isLoggedIn && selectedUser && (
+                        <div className={styles.inputContainer}>
+                            <input
+                                type="text"
+                                className={styles.input}
+                                value={newMessage}
+                                onChange={(e) => setNewMessage(e.target.value)}
+                                onKeyDown={(e) => handleKeyDown(e, selectedUser)}
+                                placeholder={`Message to ${selectedUser}...`}
+                            />
+                            <button onClick={() => handleSendMessage(selectedUser)} className={styles.sendButton}>
+                                Send
+                            </button>
+                        </div>
+                    )}
+                    {error && <div className={styles.error}>{error}</div>}
+                </div>
+            )}
+        </div>
+    );
+};
 
-export default Chatbox
+export default Chatbox;
