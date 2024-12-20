@@ -18,6 +18,10 @@ const Header = () => {
     navigate("/register");
   }
 
+  const goToCreateListing = () => {
+    navigate("/createListing");
+  }
+
   return (
     <nav className="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
       <div className="container-fluid">
@@ -60,7 +64,7 @@ const Header = () => {
           {/* Icon Section */}
           <div className="d-flex align-items-center me-3">
             <i className="bi bi-flag fs-5 mx-2" onClick={goToAdminDash}></i>
-            <i class="bi bi-plus-circle-fill fs-5 mx-2"></i>      
+            <i class="bi bi-plus-circle-fill fs-5 mx-2" onClick={goToCreateListing}></i>      
             <i className="bi bi-calendar fs-5 mx-2"></i>
             <i className="bi bi-envelope-fill fs-5 mx-2"></i>
             <i className="bi bi-chat-left-text  fs-5 mx-2"></i>

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import './listing.css';
+import './createListing.css';
+import { useNavigate } from "react-router-dom";
 
 function CreateListing() {
   const [formData, setFormData] = useState({
@@ -18,6 +19,8 @@ function CreateListing() {
     isFurnished: false,
   });
 
+  const navigate = useNavigate();
+
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prevData) => ({
@@ -35,6 +38,7 @@ function CreateListing() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    navigate("/");
     // Here you would send the formData to the backend (e.g., via fetch or axios)
     console.log(formData);
   };
