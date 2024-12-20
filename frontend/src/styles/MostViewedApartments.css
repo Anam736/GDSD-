@@ -1,0 +1,45 @@
+.most-viewed-apartments {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.most-viewed-apartments h2 {
+  font-size: 24px;
+  color: #2d2d2d;
+  margin-bottom: 30px;
+  font-weight: bold;
+}
+
+.apartments-container {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.apartment-card {
+  background-color: white;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  width: 250px;
+  text-align: center;
+  padding: 20px;
+}
+
+.apartment-card img {
+  width: 100%;
+  height: auto;
+  border-radius: 5px;
+  margin-bottom: 15px;
+}
+
+.apartment-card h3 {
+  font-size: 18px;
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.apartment-card p {
+  font-size: 14px;
+  color: #555;
+}

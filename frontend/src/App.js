@@ -10,25 +10,26 @@ import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Header from "./header";
 function App() {
   return (
-    <Router>
-      <div className="App">
+    <div className="App">
+      <Chatbox />;
+      <header className="App-header">
+        <img src={logo} className="App-logo" alt="logo" />
+        <p>
+          Edit <code>src/App.js</code> and save to reload.
+        </p>
+        <a
+          className="App-link"
+          href="https://reactjs.org"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Learn React
+        </a>
+      </header>
 
-        <Header/>
-      
-        <Routes>
-          <Route path="/" element={<Dashboard />} />
-          <Route path="/listings" element={<AdminListings />} />
-          <Route path="/students" element={<div>Students Page</div>} />
-          <Route path="/landlords" element={<div>Landlords Page</div>} />
-          <Route path="/dashboard" element={<Dashboard />} /> {/* This is your Dashboard route */}
-        </Routes>
-
+        {/* <Header/> */}
         <Footer/>
-
-      </div>
-
-    </Router>
-    
+    </div>
   );
 }
 
