@@ -5,9 +5,12 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
+import com.auth0.jwt.JWT;
+import com.auth0.jwt.algorithms.Algorithm;
 import com.example.sturent.Entities.User;
 import com.example.sturent.Services.UserService;
 
+import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -62,5 +65,17 @@ public class UserController {
         User newUser = new User(username, "Max", "Musterman", password, email, userType);
         userService.saveUser(newUser);
         return ResponseEntity.ok(true);
+    }
+
+    /*Get token  from frontend
+    JWTVerifier ver = JWT.require(Algorithm.HMAC256("123"));
+    DecodedJWT cleanToken = ver.verify(token);
+    String username = cleanToken.getSubject();*/
+
+
+    @GetMapping("/api/users/getToken")
+    public ResponseEntity<String> getToken(@RequestParam(value = "username") String username) {
+        String token = JWT.create().withSubject(username).withExpiresAt(new Date(System.currentTimeMillis()+3600000)).sign(Algorithm.HMAC256("123"));
+        return ResponseEntity.ok(token);
     }
 }

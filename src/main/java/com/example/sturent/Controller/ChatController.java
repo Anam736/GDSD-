@@ -4,6 +4,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.messaging.handler.annotation.MessageMapping;
 import org.springframework.messaging.handler.annotation.Payload;
 import org.springframework.messaging.handler.annotation.SendTo;
+import org.springframework.messaging.simp.SimpMessagingTemplate;
 import org.springframework.messaging.simp.SimpMessageHeaderAccessor;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
@@ -21,23 +22,28 @@ public class ChatController {
     @Autowired
     private ChatMessageRepository chatMessageRepository;
 
+    @Autowired
+    private SimpMessagingTemplate messagingTemplate;
 
     @MessageMapping("/chat.sendMessage")
-    @SendTo("/topic/public")
-    public ChatMessage sendMessage(@Payload ChatMessage chatMessage){
+    public void sendMessage(@Payload ChatMessage chatMessage) {
         chatMessage.setType(ChatMessage.MessageType.CHAT);
         chatMessageRepository.save(chatMessage);
-        return chatMessage;
+
+        if (chatMessage.getReceiver() == null || chatMessage.getReceiver().isEmpty()) {
+            // Öffentliche Nachricht, falls benötigt
+            messagingTemplate.convertAndSend("/topic/public", chatMessage);
+        } else {
+            // Private Nachricht: Sende an ein spezifisches Thema basierend auf dem Empfängernamen
+            messagingTemplate.convertAndSend("/topic/messages/" + chatMessage.getReceiver(), chatMessage);
+        }
     }
 
-
     @MessageMapping("/chat.addUser")
-    @SendTo("/topic/public")
-    public ChatMessage addUser(@Payload ChatMessage chatMessage, SimpMessageHeaderAccessor headerAccessor){
-        headerAccessor.getSessionAttributes().put("username", chatMessage.getSender());
+    public void addUser(@Payload ChatMessage chatMessage) {
         chatMessage.setType(ChatMessage.MessageType.JOIN);
         chatMessageRepository.save(chatMessage);
-        return chatMessage;
+        messagingTemplate.convertAndSend("/topic/public", chatMessage);
     }
 
     @GetMapping("/history")
@@ -45,5 +51,9 @@ public class ChatController {
         return chatMessageRepository.findTop100ByOrderByTimestampAsc();
     }
 
-
+    @GetMapping("/history/private")
+    public List<ChatMessage> getPrivateChatHistory(@RequestParam String user1, @RequestParam String user2) {
+        return chatMessageRepository.findTop100BySenderAndReceiverOrSenderAndReceiverOrderByTimestampAsc(
+                user1, user2, user2, user1);
+    }
 }
