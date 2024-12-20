@@ -1,5 +1,6 @@
 package com.example.sturent.Controller;
 
+import org.apache.catalina.connector.Response;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -48,10 +49,28 @@ public class ListingController {
         }
     }
 
-    @GetMapping
-    public ResponseEntity<List<Listing>> getAllListings() {
-        List<Listing> listings = listingService.findAllListings();
-        return ResponseEntity.ok(listings);
+    @PostMapping("/approve")
+    public ResponseEntity<?> approveListing(@RequestParam(value = "listingID") Long id) {
+        Optional<Listing> oListing = listingService.findListingById(id);
+        if(!oListing.isPresent()){
+            return ResponseEntity.status(500).body("Error approving listing: Listing ID not found.");
+        }
+        Listing listing = oListing.get();
+        listing.setApproved(true);
+        listingService.saveListing(listing);
+        return ResponseEntity.ok(listing);
+    }
+
+    @PostMapping("reject")
+    public ResponseEntity<?> rejectListing(@RequestParam(value = "listingID") Long id) {
+        Optional<Listing> oListing = listingService.findListingById(id);
+        if(!oListing.isPresent()){
+            return ResponseEntity.status(500).body("Error rejecting listing: Listing ID not found.");
+        }
+        Listing listing = oListing.get();
+        //delete for now, future -> landlord gets notification
+        listingService.deleteListing(listing);
+        return ResponseEntity.ok(listing);
     }
 
     @DeleteMapping("/{id}")
@@ -78,6 +97,12 @@ public class ListingController {
         }
     }
 
+    @GetMapping
+    public ResponseEntity<List<Listing>> getAllListings() {
+        List<Listing> listings = listingService.findAllListings();
+        return ResponseEntity.ok(listings);
+    }
+
     @GetMapping("/search")
     public ResponseEntity<?> searchListings(
             @RequestParam(value = "text", required = false) String text,
@@ -94,6 +119,11 @@ public class ListingController {
             e.printStackTrace();
             return ResponseEntity.status(500).body("Error searching for listings: " + e.getMessage());
         }
+    }
+
+    @GetMapping("/pending")
+    public ResponseEntity<List<Listing>> getPendingListings() {
+        return ResponseEntity.ok(listingService.getPendingListings());
     }
 
 }

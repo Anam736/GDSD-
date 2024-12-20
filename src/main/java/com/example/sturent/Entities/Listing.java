@@ -23,6 +23,8 @@ public class Listing {
 
     private Boolean available;
 
+    private Boolean approved;
+    
     private Float size;
 
     private Float distance;
@@ -86,6 +88,14 @@ public class Listing {
         this.available = available;
     }
 
+    public Boolean getApproved(){
+        return approved;
+    }
+
+    public void setApproved(Boolean approved)  {
+        this.approved = approved;
+    }
+    
     public Float getSize() {
         return size;
     }
