@@ -9,4 +9,5 @@ import java.util.List;
 
 public interface ListingRepository extends JpaRepository<Listing, Long>, JpaSpecificationExecutor<Listing> {
     List<Listing> findByTitleContainingIgnoreCase(String title);
+    List<Listing> findByApprovedFalse();
 }

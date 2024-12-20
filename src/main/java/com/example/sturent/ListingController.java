@@ -1,17 +1,20 @@
 package com.example.sturent;
 
+import org.apache.catalina.connector.Response;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
+import com.example.sturent.Listing;
+import com.example.sturent.Media;
+import com.example.sturent.ListingService;
+import com.example.sturent.MediaService;
 
 import java.util.*;
 
 @RestController
 @RequestMapping("/api/listings")
 public class ListingController {
-
-    @Autowired
-    private ListingRepository listingRepository;
 
     @Autowired
     private MediaService mediaService;
@@ -38,7 +41,7 @@ public class ListingController {
             listing.setMedia(processedMedia);
             listing.setPublishedDate(new Date());
 
-            Listing savedListing = listingRepository.save(listing);
+            Listing savedListing = listingService.saveListing(listing);
             return ResponseEntity.ok(savedListing);
         } catch (Exception e) {
             e.printStackTrace();
@@ -46,16 +49,34 @@ public class ListingController {
         }
     }
 
-    @GetMapping
-    public ResponseEntity<List<Listing>> getAllListings() {
-        List<Listing> listings = listingRepository.findAll();
-        return ResponseEntity.ok(listings);
+    @PostMapping("/approve")
+    public ResponseEntity<?> approveListing(@RequestParam(value = "listingID") Long id) {
+        Optional<Listing> oListing = listingService.findListingById(id);
+        if(!oListing.isPresent()){
+            return ResponseEntity.status(500).body("Error approving listing: Listing ID not found.");
+        }
+        Listing listing = oListing.get();
+        listing.setApproved(true);
+        listingService.saveListing(listing);
+        return ResponseEntity.ok(listing);
+    }
+
+    @PostMapping("reject")
+    public ResponseEntity<?> rejectListing(@RequestParam(value = "listingID") Long id) {
+        Optional<Listing> oListing = listingService.findListingById(id);
+        if(!oListing.isPresent()){
+            return ResponseEntity.status(500).body("Error rejecting listing: Listing ID not found.");
+        }
+        Listing listing = oListing.get();
+        //delete for now, future -> landlord gets notification
+        listingService.deleteListing(listing);
+        return ResponseEntity.ok(listing);
     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<?> deleteListing(@PathVariable Long id) {
         try {
-            Optional<Listing> optionalListing = listingRepository.findById(id);
+            Optional<Listing> optionalListing = listingService.findListingById(id);
             if (optionalListing.isPresent()) {
                 Listing listing = optionalListing.get();
 
@@ -65,7 +86,7 @@ public class ListingController {
                     }
                 }
 
-                listingRepository.delete(listing);
+                listingService.deleteListing(listing);
                 return ResponseEntity.ok("Listing deleted successfully.");
             } else {
                 return ResponseEntity.status(404).body("Listing not found.");
@@ -74,6 +95,12 @@ public class ListingController {
             e.printStackTrace();
             return ResponseEntity.status(500).body("Error deleting listing: " + e.getMessage());
         }
+    }
+
+    @GetMapping
+    public ResponseEntity<List<Listing>> getAllListings() {
+        List<Listing> listings = listingService.findAllListings();
+        return ResponseEntity.ok(listings);
     }
 
     @GetMapping("/search")
@@ -89,6 +116,11 @@ public class ListingController {
             e.printStackTrace();
             return ResponseEntity.status(500).body("Error searching for listings: " + e.getMessage());
         }
+    }
+
+    @GetMapping("/pending")
+    public ResponseEntity<List<Listing>> getPendingListings() {
+        return ResponseEntity.ok(listingService.getPendingListings());
     }
 
 }
