@@ -13,6 +13,8 @@ const Listings = () => {
     maxPrice: 9999,
     distance: '',
     size: '',
+    available: '',
+    furnished: ''
   });
 
   const navigate = useNavigate();
