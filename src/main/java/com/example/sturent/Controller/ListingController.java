@@ -7,7 +7,6 @@ import org.springframework.web.bind.annotation.*;
 
 import com.example.sturent.Entities.Listing;
 import com.example.sturent.Entities.Media;
-import com.example.sturent.Repositories.ListingRepository;
 import com.example.sturent.Services.ListingService;
 import com.example.sturent.Services.MediaService;
 

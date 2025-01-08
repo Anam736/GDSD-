@@ -75,4 +75,10 @@ public class MediaService {
             throw new IOException("Media with ID " + id + " was not found.");
         }
     }
+
+    public void resetDatabase() {
+        mediaRepository.deleteAll();
+
+        //TODO: create media and fill database
+    }
 }
