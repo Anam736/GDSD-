@@ -36,7 +36,6 @@ public class Listing {
 
     @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
     @JoinColumn(name = "listing_id")
-
     private Set<Media> media;
 
 
