@@ -6,6 +6,8 @@ import org.springframework.stereotype.Controller;
 import com.example.sturent.Services.ListingService;
 import com.example.sturent.Services.MediaService;
 import com.example.sturent.Services.UserService;
+import com.example.sturent.Services.ReportService;
+import com.example.sturent.Services.ReviewService;
 
 @Controller
 public class DatabaseController {
@@ -19,12 +21,20 @@ public class DatabaseController {
     @Autowired
     private ListingService listingService;
 
+    @Autowired
+    private ReportService reportService;
+
+    @Autowired
+    private ReviewService reviewService;
+
     @PostMapping("/api/database/reset") 
     public String resetDatabase() {
         userService.resetDatabase();
         mediaService.resetDatabase();
         //TODO
         //listingService.resetDatabase();
+        reportService.resetDatabase();
+        reviewService.resetDatabase();
         return "Empty Database and filled it with new example data";
     }
 }
