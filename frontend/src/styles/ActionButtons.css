@@ -1,0 +1,31 @@
+
+  
+  .back-button {
+    background-color: #6c757d;
+  }
+  
+  .back-button:hover {
+    background-color: #5a6268;
+  }
+  
+  .save-button {
+    background-color: #007bff;
+  }
+  
+  .save-button:hover {
+    background-color: #0056b3;
+  }
+  
+  .publish-button {
+    background-color: #28a745;
+  }
+  
+  .publish-button:hover {
+    background-color: #218838;
+  }
+  
+  .right-buttons {
+    display: flex;
+    gap: 10px;
+  }
+  

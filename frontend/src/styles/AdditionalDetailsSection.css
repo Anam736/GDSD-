@@ -1,0 +1,39 @@
+
+
+/* .form-group input[type="text"],
+.form-group input[type="number"] {
+  flex: 1;
+  padding: 8px;
+  font-size: 14px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-sizing: border-box;
+} */
+
+.availability-options {
+  display: inline-flex; 
+  gap: 20px; 
+  /* border: 1px solid red;  */
+  margin-left: 10px;
+}
+
+.availability-options label {
+  display: flex; 
+  align-items: center; 
+  margin: 0; 
+  cursor: pointer; 
+  background-color: white;
+}
+
+
+.availability-options input[type="radio"] {
+  margin: 0; 
+  cursor: pointer; 
+}
+
+/* Placeholder Text */
+input::placeholder {
+  color: #aaa;
+  font-style: italic;
+}
+

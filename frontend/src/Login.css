@@ -1,0 +1,100 @@
+/* src/Login.css */
+
+/* General Styles */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #f8f9fa;
+  height: 100vh;
+}
+
+.login-container {
+  text-align: center;
+  display: grid;
+  place-items: center;
+}
+
+.logo img {
+  width: 120px;
+  margin-bottom: 20px;
+}
+
+.login-box {
+  background: white;
+  width: 350px;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+  position: absolute;
+  top: 30%;
+}
+
+/* Profile Icon */
+.profile-icon img {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  /* background: #ddd; */
+  margin-bottom: 10px;
+}
+
+/* Login Heading */
+h2 {
+  margin-bottom: 20px;
+  color: #333;
+}
+
+/* Input Fields */
+.input-group {
+  margin-bottom: 15px;
+  text-align: left;
+}
+
+.input-group label {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 5px;
+  color: #666;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 10px;
+  font-size: 14px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  box-sizing: border-box;
+}
+
+/* Extra Options */
+.extra-options {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.extra-options a {
+  text-decoration: none;
+  color: #007bff;
+}
+
+.extra-options a:hover {
+  text-decoration: underline;
+}
+
+/* Login Button */
+.login-btn {
+  width: 100%;
+  padding: 10px;
+  background-color: #007bff;
+  color: white;
+  font-size: 16px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.login-btn:hover {
+  background-color: #0056b3;
+}
