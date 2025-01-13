@@ -1,26 +1,67 @@
-// header.js
-import React from "react";
+import React, { useState, useEffect } from "react";
 import "bootstrap/dist/css/bootstrap.min.css";
 import { useNavigate } from "react-router-dom";
+import './header.css';
+
+
 
 const Header = () => {
   const navigate = useNavigate();
+  const [unreadMessages, setUnreadMessages] = useState(0);
+  const [username, setUsername] = useState("");
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
 
-  const goToAdminDash = () => {
-    navigate("/admin");
-  }
+  const fetchUsers = async () => {
+    try {
+      const response = await fetch("/api/users/all");
+      if (!response.ok) {
+        throw new Error("Error loading users");
+      }
 
-  const goToLogin = () => {
-    navigate("/login");
-  }
+      const data = await response.json();
 
-  const goToRegister = () => {
-    navigate("/register");
-  }
+      const filteredUsers = isLoggedIn
+        ? data.filter((user) => user.username !== username)
+        : data;
 
-  const goToCreateListing = () => {
-    navigate("/createListing");
-  }
+
+      //TODO change this to actual logged in user
+      const currentUser = filteredUsers[1];
+
+      if (currentUser) {
+        setUnreadMessages(currentUser.unreadMessages);
+      }
+    } catch (err) {
+      console.error(err);
+    }
+  };
+
+  const deleteUnreadMessages = async () => {
+    try {
+      // TODO change to real username
+      const response = await fetch("/api/users/resetUnreadMessages?username=test2", {
+        method: "POST",
+      });
+
+      if (!response.ok) {
+        throw new Error("Failed to reset unread messages");
+      }
+
+      setUnreadMessages(0);
+    } catch (err) {
+      console.error("Error resetting unread messages:", err);
+    }
+  };
+
+  useEffect(() => {
+    fetchUsers();
+  }, [isLoggedIn, username]);
+
+  // Navigation
+  const goToAdminDash = () => navigate("/admin");
+  const goToLogin = () => navigate("/login");
+  const goToRegister = () => navigate("/register");
+  const goToCreateListing = () => navigate("/createListing");
 
   return (
     <nav className="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
@@ -64,10 +105,15 @@ const Header = () => {
           {/* Icon Section */}
           <div className="d-flex align-items-center me-3">
             <i className="bi bi-flag fs-5 mx-2" onClick={goToAdminDash}></i>
-            <i class="bi bi-plus-circle-fill fs-5 mx-2" onClick={goToCreateListing}></i>      
+            <i className="bi bi-plus-circle-fill fs-5 mx-2" onClick={goToCreateListing}></i>
             <i className="bi bi-calendar fs-5 mx-2"></i>
             <i className="bi bi-envelope-fill fs-5 mx-2"></i>
-            <i className="bi bi-chat-left-text  fs-5 mx-2"></i>
+            <div className="position-relative mx-2">
+              <a href="#" className="notification">
+                <i className="bi bi-chat-left-text  fs-5 mx-2" onClick={deleteUnreadMessages}></i>
+                {unreadMessages > 0 && <span className="badge">{unreadMessages}</span>}
+              </a>
+            </div>
           </div>
 
           {/* Buttons Section */}

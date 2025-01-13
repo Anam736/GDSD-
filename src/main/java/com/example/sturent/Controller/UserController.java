@@ -4,6 +4,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.http.HttpStatus;
+import com.example.sturent.Repositories.UserRepository;
 
 import com.auth0.jwt.JWT;
 import com.auth0.jwt.algorithms.Algorithm;
@@ -14,12 +16,16 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
 @Controller
 public class UserController {
 
     @Autowired
     private UserService userService;
+
+    @Autowired
+    private UserRepository userRepository;
 
     @PostMapping("/api/users/add")
     public ResponseEntity<Map<String, String>> addUser(@RequestBody User user) {
@@ -42,6 +48,20 @@ public class UserController {
     public ResponseEntity<List<User>> searchUsers(@RequestParam String name) {
         List<User> users = userService.findUsersByName(name);
         return ResponseEntity.ok(users);
+    }
+
+    @PostMapping("/api/users/resetUnreadMessages")
+    public ResponseEntity<?> resetUnreadMessages(@RequestParam String username) {
+        Optional<User> userOptional = userRepository.findByUsername(username);
+
+        if (userOptional.isPresent()) {
+            User user = userOptional.get();
+            user.setUnreadMessages(0); 
+            userRepository.save(user);
+            return ResponseEntity.ok(true);
+        } else {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("User not found.");
+        }
     }
 
     @PostMapping("/api/users/login")
@@ -78,4 +98,5 @@ public class UserController {
         String token = JWT.create().withSubject(username).withExpiresAt(new Date(System.currentTimeMillis()+3600000)).sign(Algorithm.HMAC256("123"));
         return ResponseEntity.ok(token);
     }
+
 }

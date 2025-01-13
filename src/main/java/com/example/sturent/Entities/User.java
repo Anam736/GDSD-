@@ -17,6 +17,7 @@ public class User {
     private String password;
     private String email;
     private String userType;
+    private int unreadMessages;
 
     // Standardkonstruktor
     public User() {}
@@ -29,6 +30,7 @@ public class User {
         this.password = password;
         this.email = email;
         this.userType = userType;
+        this.unreadMessages = unreadMessages;
     }
 
     // Getter und Setter
@@ -88,5 +90,13 @@ public class User {
 
     public void setUserType(String userType) {
         this.userType =  userType;
+    }
+
+    public int getUnreadMessages() {
+        return unreadMessages;
+    }
+
+    public void setUnreadMessages(int unreadMessages) {
+        this.unreadMessages = unreadMessages;
     }
 }
