@@ -16,16 +16,12 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 
 @Controller
 public class UserController {
 
     @Autowired
     private UserService userService;
-
-    @Autowired
-    private UserRepository userRepository;
 
     @PostMapping("/api/users/add")
     public ResponseEntity<Map<String, String>> addUser(@RequestBody User user) {
@@ -52,12 +48,9 @@ public class UserController {
 
     @PostMapping("/api/users/resetUnreadMessages")
     public ResponseEntity<?> resetUnreadMessages(@RequestParam String username) {
-        Optional<User> userOptional = userRepository.findByUsername(username);
+        boolean result = userService.resetUnreadMessages(username);
 
-        if (userOptional.isPresent()) {
-            User user = userOptional.get();
-            user.setUnreadMessages(0); 
-            userRepository.save(user);
+        if (result) {
             return ResponseEntity.ok(true);
         } else {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body("User not found.");
