@@ -10,8 +10,11 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
 import com.example.sturent.Entities.ChatMessage;
+import com.example.sturent.Entities.User;
 import com.example.sturent.Repositories.ChatMessageRepository;
+import com.example.sturent.Services.UserService;
 
+import java.util.Optional;
 import java.util.List;
 
 @Controller
@@ -21,6 +24,9 @@ public class ChatController {
 
     @Autowired
     private ChatMessageRepository chatMessageRepository;
+
+    @Autowired
+    private UserService userService;
 
     @Autowired
     private SimpMessagingTemplate messagingTemplate;
@@ -34,6 +40,11 @@ public class ChatController {
             // Öffentliche Nachricht, falls benötigt
             messagingTemplate.convertAndSend("/topic/public", chatMessage);
         } else {
+            Optional<User> receiverUser = userService.findUserByUsername(chatMessage.getReceiver());
+            receiverUser.ifPresent(user -> {
+                user.setUnreadMessages(user.getUnreadMessages() + 1);
+                userService.saveUser(user);
+            });
             // Private Nachricht: Sende an ein spezifisches Thema basierend auf dem Empfängernamen
             messagingTemplate.convertAndSend("/topic/messages/" + chatMessage.getReceiver(), chatMessage);
         }

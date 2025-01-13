@@ -4,6 +4,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.http.HttpStatus;
+import com.example.sturent.Repositories.UserRepository;
 
 import com.auth0.jwt.JWT;
 import com.auth0.jwt.algorithms.Algorithm;
@@ -44,6 +46,17 @@ public class UserController {
         return ResponseEntity.ok(users);
     }
 
+    @PostMapping("/api/users/resetUnreadMessages")
+    public ResponseEntity<?> resetUnreadMessages(@RequestParam String username) {
+        boolean result = userService.resetUnreadMessages(username);
+
+        if (result) {
+            return ResponseEntity.ok(true);
+        } else {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("User not found.");
+        }
+    }
+
     @PostMapping("/api/users/login")
     public ResponseEntity<Boolean> loginUser(@RequestBody Map<String, Object> request) {
         String username = (String) request.get("username");
@@ -79,4 +92,5 @@ public class UserController {
         String token = JWT.create().withSubject(username).withExpiresAt(new Date(System.currentTimeMillis()+3600000)).sign(Algorithm.HMAC256("123"));
         return ResponseEntity.ok(token);
     }
+
 }
