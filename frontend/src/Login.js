@@ -16,11 +16,20 @@ function Login() {
     event.preventDefault();
     console.log({ username, password, rememberMe });
     try {
-      const response = await fetch('/api/users/login?username=' + username + '&password=' + password, {
+      const encoder = new TextEncoder();
+      const data = encoder.encode(password);
+      const hashBuffer = await crypto.subtle.digest("SHA-256", data);
+      const hashArray = Array.from(new Uint8Array(hashBuffer));
+      const hashPassword = hashArray.map(byte => byte.toString(16).padStart(2, "0")).join("");
+      const response = await fetch('/api/users/login', {
         method: 'POST', // Ensure POST method is specified
         headers: {
-          'Content-Type': 'x-www-form-urlencoded'
+          'Content-Type': 'application/json'
         },
+        body: JSON.stringify({
+          username: username,
+          password: hashPassword,
+        }),
       });
       if (!response.ok) { throw new Error('Network response was not ok'); }
       const result = await response.json();

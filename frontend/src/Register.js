@@ -11,7 +11,7 @@ function Register() {
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [userType, setUserType] = useState({
-    student: false,
+    student: true,
     landlord: false
   });
 
@@ -27,11 +27,22 @@ function Register() {
     const selectedUserType = userType.student ? 'student' : userType.landlord ? 'landlord' : '';
 
     try {
-      const response = await fetch('/api/users/registration?username=' + username + '&email=' + email + '&password=' + password + '&userType=' + selectedUserType, {
+      const encoder = new TextEncoder();
+      const data = encoder.encode(password);
+      const hashBuffer = await crypto.subtle.digest("SHA-256", data);
+      const hashArray = Array.from(new Uint8Array(hashBuffer));
+      const hashPassword = hashArray.map(byte => byte.toString(16).padStart(2, "0")).join("");
+      const response = await fetch('/api/users/registration', {
         method: 'POST', // Ensure POST method is specified
         headers: {
-          'Content-Type': 'x-www-form-urlencoded'
+          'Content-Type': 'application/json',
         },
+        body: JSON.stringify({
+          username: username,
+          email: email,
+          password: hashPassword,
+          userType: userType.student,
+        }),
       });
       if (!response.ok) { throw new Error('Network response was not ok'); }
       const result = await response.json();

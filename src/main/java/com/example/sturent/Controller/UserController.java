@@ -45,20 +45,21 @@ public class UserController {
     }
 
     @PostMapping("/api/users/login")
-    public ResponseEntity<Boolean> loginUser(
-        @RequestParam(value = "username") String username,
-        @RequestParam(value = "password") String password
-    ) {
+    public ResponseEntity<Boolean> loginUser(@RequestBody Map<String, Object> request) {
+        String username = (String) request.get("username");
+        String password = (String) request.get("password");                      
         return ResponseEntity.ok(userService.checkLogin(username, password));
     }
 
     @PostMapping("/api/users/registration")
-    public ResponseEntity<Boolean> registerUser(
-        @RequestParam(value = "username") String username,
-        @RequestParam(value = "password") String password,
-        @RequestParam(value = "email") String email,
-        @RequestParam(value = "userType") String userType
-    ) {
+    public ResponseEntity<Boolean> registerUser(@RequestBody Map<String, Object> request)
+    {
+        String username = (String) request.get("username");
+        String password = (String) request.get("password");
+        String email = (String) request.get("email");
+        Boolean type = (Boolean) request.get("userType");
+        String userType = type? "student" : "landlord";
+
         if(userService.checkUserNameExists(username)) {
             return ResponseEntity.ok(false);
         }
