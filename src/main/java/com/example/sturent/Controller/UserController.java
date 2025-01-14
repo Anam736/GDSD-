@@ -1,5 +1,6 @@
 package com.example.sturent.Controller;
 
+import org.apache.catalina.connector.Response;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
@@ -12,10 +13,7 @@ import com.auth0.jwt.algorithms.Algorithm;
 import com.example.sturent.Entities.User;
 import com.example.sturent.Services.UserService;
 
-import java.util.Date;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 @Controller
 public class UserController {
@@ -58,10 +56,17 @@ public class UserController {
     }
 
     @PostMapping("/api/users/login")
-    public ResponseEntity<Boolean> loginUser(@RequestBody Map<String, Object> request) {
+    public ResponseEntity<String> loginUser(@RequestBody Map<String, Object> request) {
         String username = (String) request.get("username");
-        String password = (String) request.get("password");                      
-        return ResponseEntity.ok(userService.checkLogin(username, password));
+        String password = (String) request.get("password");
+        if(userService.checkLogin(username, password)) {
+            Optional<User> oUser = userService.findUserByUsername(username);
+            if(oUser.isPresent()) {
+                User user = oUser.get();
+                return ResponseEntity.ok(user.getUserType());
+            }
+        }                   
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body("User not found.");
     }
 
     @PostMapping("/api/users/registration")
