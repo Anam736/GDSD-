@@ -12,10 +12,7 @@ import com.auth0.jwt.algorithms.Algorithm;
 import com.example.sturent.Entities.User;
 import com.example.sturent.Services.UserService;
 
-import java.util.Date;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 @Controller
 public class UserController {
@@ -34,10 +31,28 @@ public class UserController {
         return ResponseEntity.ok(response);
     }
 
+    @PostMapping("/api/users/changeUserInfo")
+    public ResponseEntity<?> updateUserInfo(@RequestBody User user) {
+        if(userService.checkUserNameExists(user.getUsername())) {
+            userService.saveUser(user);
+            return ResponseEntity.ok(user);
+        }
+        return ResponseEntity.status(500).body("User not found.");
+    }
+
     @GetMapping("/api/users/all")
     public ResponseEntity<List<User>> getAllUsers() {
         List<User> users = userService.findAllUsers();
         return ResponseEntity.ok(users);
+    }
+
+    @GetMapping("/api/users/get")
+    public ResponseEntity<?> getUser(@RequestParam String username) {
+        Optional<User> oUser = userService.findUserByUsername(username);
+        if(oUser.isPresent()) {
+            return ResponseEntity.ok(oUser.get());
+        }
+        return ResponseEntity.status(500).body("User  not found.");
     }
 
     @GetMapping("/api/users/search")
@@ -70,13 +85,12 @@ public class UserController {
         String username = (String) request.get("username");
         String password = (String) request.get("password");
         String email = (String) request.get("email");
-        Boolean type = (Boolean) request.get("userType");
-        String userType = type? "student" : "landlord";
+        String userType = (String) request.get("userType");
 
         if(userService.checkUserNameExists(username)) {
             return ResponseEntity.ok(false);
         }
-        User newUser = new User(username, "Max", "Musterman", password, email, userType);
+        User newUser = new User(username, "Max", "Musterman", password, email, userType, 0);
         userService.saveUser(newUser);
         return ResponseEntity.ok(true);
     }

@@ -1,5 +1,7 @@
 package com.example.sturent.Entities;
 
+import java.util.Date;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -18,12 +20,24 @@ public class User {
     private String email;
     private String userType;
     private int unreadMessages;
+    private Date doB;
+    private String gender;
+    private Long contactNumber;
+    private String studyProgram;
+    private int semester;
+    private int matNr;
+    private String roomType;
+    private String budget;
+    private Boolean smoking;
+    private String pets;
+    private String roomateGender;
+
 
     // Standardkonstruktor
     public User() {}
 
     // Konstruktor mit Parametern
-    public User(String username, String firstName, String lastName, String password, String email, String userType) {
+    public User(String username, String firstName, String lastName, String password, String email, String userType, int unreadMessages) {
         this.username = username;
         this.firstName = firstName;
         this.lastName = lastName;

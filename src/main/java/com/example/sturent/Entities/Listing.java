@@ -31,6 +31,8 @@ public class Listing {
 
     private Boolean furnished;
 
+    private String landlordUsername;
+
     @Temporal(TemporalType.DATE)
     private Date publishedDate;
 
@@ -118,6 +120,14 @@ public class Listing {
 
     public void setFurnished(Boolean furnished) {
         this.furnished = furnished;
+    }
+
+    public String getLandlordUsername() {
+        return landlordUsername;
+    }
+
+    public void setLandlordUsername(String landlordUsername) {
+        this.landlordUsername = landlordUsername;
     }
 
     public Date getPublishedDate() {

@@ -126,4 +126,15 @@ public class ListingController {
         return ResponseEntity.ok(listingService.getPendingListings());
     }
 
+    @GetMapping("/getLandlordListings")
+    public ResponseEntity<?> getLandlordListings(@RequestParam String username) {
+        try {
+            List<Listing> listings = listingService.findAllByLandlordUsername(username);
+            return ResponseEntity.ok(listings);
+        } catch(Exception e) {
+            e.printStackTrace();
+            return ResponseEntity.status(500).body("Error getting listing: " + e.getMessage());
+        }
+    }
+
 }
