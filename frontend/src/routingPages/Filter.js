@@ -1,7 +1,7 @@
 import './Filter.css';
 import Listings from '../components/Listings';
-import Header from '../components/Header';
-import Footer from '../components/Footer';
+import Header from '../components/Header.jsx';
+import Footer from '../components/Footer.jsx';
 import Disclaimer from '../components/Disclaimer';
 
 function Filter() {
