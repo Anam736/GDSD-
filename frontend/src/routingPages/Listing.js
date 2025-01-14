@@ -1,6 +1,6 @@
 import './Listing.css';
-import Header from '../components/Header';
-import Footer from '../components/Footer';
+import Header from '../components/Header.jsx';
+import Footer from '../components/Footer.jsx';
 import Disclaimer from '../components/Disclaimer';
 import SearchContainer from '../components/SearchContainer';
 import ProfileAndIcons from '../components/ProfileAndIcons';

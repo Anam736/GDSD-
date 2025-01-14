@@ -41,7 +41,7 @@ function Register() {
           username: username,
           email: email,
           password: hashPassword,
-          userType: selectedUserType,
+          userType: userType.student,
         }),
       });
       if (!response.ok) { throw new Error('Network response was not ok'); }
