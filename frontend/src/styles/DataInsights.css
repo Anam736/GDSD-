@@ -1,0 +1,38 @@
+.data-insights {
+  border-top: 3px solid rgb(13, 31, 66);
+  border-bottom: 3px solid rgb(13, 31, 66);
+  padding: 40px 20px;
+}
+
+.content-wrapper {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.text-container {
+  width: 50%;
+  padding-right: 20px;
+}
+
+.text-container h3 {
+  font-size: 24px;
+}
+
+.text-container p {
+  font-size: 16px;
+}
+
+.image-container {
+  width: 40%;
+  display: flex;
+  justify-content: center;
+}
+
+.data-image {
+  width: 500px;
+  height: 300px;
+  object-fit: cover;
+}
