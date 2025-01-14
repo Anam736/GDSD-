@@ -113,4 +113,92 @@ public class User {
     public void setUnreadMessages(int unreadMessages) {
         this.unreadMessages = unreadMessages;
     }
+
+    public Date getDoB() {
+        return doB;
+    }
+
+    public void setDoB(Date doB) {
+        this.doB = doB;
+    }
+    
+    public String getGender() {
+        return gender;
+    }
+
+    public void setGender(String gender) {
+        this.gender = gender;
+    }
+    
+    public Long getContactNumber() {
+        return contactNumber;
+    }
+
+    public void setContactNumber(Long contactNumber) {
+        this.contactNumber = contactNumber;
+    }
+    
+    public String getStudyProgram() {
+        return studyProgram;
+    }
+
+    public void setStudyProgram(String studyProgram) {
+        this.studyProgram = studyProgram;
+    }
+    
+    public int getSemester() {
+        return semester;
+    }
+
+    public void setSemester(int semester) {
+        this.semester = semester;
+    }
+    
+    public int getMatNr() {
+        return matNr;
+    }
+
+    public void setMatNr(int matNr) {
+        this.matNr = matNr;
+    }
+    
+    public String setRoomtype() {
+        return roomType;
+    }
+
+    public void setRoomType(String roomType) {
+        this.roomType = roomType;
+    }
+    
+    public String getBudget() {
+        return budget;
+    }
+
+    public void setBudget(String budget) {
+        this.budget = budget;
+    }
+    
+    public Boolean getSmoking() {
+        return smoking;
+    }
+
+    public void setSmoking(Boolean smoking) {
+        this.smoking = smoking;
+    }
+    
+    public String getPets() {
+        return pets;
+    }
+
+    public void setPets(String pets) {
+        this.pets = pets;
+    }
+    
+    public String getRoomateGender() {
+        return roomateGender;
+    }
+
+    public void setRoomateGender(String roomateGender) {
+        this.roomateGender = roomateGender;
+    }
 }
