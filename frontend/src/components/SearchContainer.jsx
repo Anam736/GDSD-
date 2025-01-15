@@ -10,6 +10,7 @@ const SearchContainer = ({ setFilters }) => {
   const [available, setAvailable] = useState("");
   const [furnished, setFurnished] = useState("");
   const [isPopupOpen, setIsPopupOpen] = useState(false);
+  const [isLoggedIn, setIsLoggedIn] = useState(true);
 
   const handleSearch = (e) => {
     e.preventDefault();
@@ -100,11 +101,16 @@ const SearchContainer = ({ setFilters }) => {
               />
             </div>
           </div>
-          <div class="filter-btn-row">
-            <button class="apply-filters" onClick={() => setIsPopupOpen(true)}>
-              Apply more filters
-            </button>
-          </div>
+          {isLoggedIn && (
+            <div className="filter-btn-row">
+              <button
+                className="apply-filters"
+                onClick={() => setIsPopupOpen(true)}
+              >
+                Apply more filters
+              </button>
+            </div>
+          )}
           {(available !== "" || furnished !== "") && (
             <div className="selectedAdvancedFilters">
               <h3>Selected advanced filters:</h3>

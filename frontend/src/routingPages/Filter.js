@@ -1,16 +1,16 @@
 import './Filter.css';
 import Listings from '../components/Listings';
-import Header from '../components/Header.jsx';
-import Footer from '../components/Footer.jsx';
+import Header from "../header";
+import Footer from "../footer";
 import Disclaimer from '../components/Disclaimer';
 
 function Filter() {
   return (
     <div className="Filter">
       <Disclaimer/>
-      <Header/>
+      <Header />
       <Listings/>
-      <Footer/>
+      <Footer />
     </div>
   );
 }
