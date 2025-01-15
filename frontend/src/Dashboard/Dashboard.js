@@ -1,7 +1,7 @@
 import React from "react";
 import "./Listings/AdminListings.css";
-import Header from '../components/Header';
-import Footer from '../components/Footer';
+import Header from '../components/Header.jsx';
+import Footer from '../components/Footer.jsx';
 import Disclaimer from '../components/Disclaimer';
 import Chatbox from "../chatbox/chatbox";
 import { useNavigate } from "react-router-dom";
