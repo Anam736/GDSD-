@@ -17,3 +17,21 @@
   font-size: 12px;
   font-style: italic;
 }
+
+
+/* Smartphones */
+@media (max-width: 576px) {
+  .amenities .icons {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); 
+    gap: 6px; 
+  }
+
+  .icon i {
+    font-size: 20px; 
+  }
+
+  .icon p {
+    font-size: 8px; 
+  }
+}
