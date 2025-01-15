@@ -1,12 +1,13 @@
 .most-viewed-apartments {
   text-align: center;
   padding: 40px 20px;
+  background-color: #f9f9f9;
 }
 
 .most-viewed-apartments h2 {
   font-size: 24px;
   color: #2d2d2d;
-  margin-bottom: 30px;
+  margin-bottom: 20px;
   font-weight: bold;
 }
 
@@ -19,17 +20,24 @@
 
 .apartment-card {
   background-color: white;
-  border: 1px solid #ddd;
+  border: 1px solid #ccc;
   border-radius: 10px;
   width: 250px;
   text-align: center;
-  padding: 20px;
+  padding: 10px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: transform 0.5s, box-shadow 0.5s;
+}
+
+.apartment-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
 }
 
 .apartment-card img {
   width: 100%;
   height: auto;
-  border-radius: 5px;
+  border-radius: 10px;
   margin-bottom: 15px;
 }
 
@@ -42,4 +50,52 @@
 .apartment-card p {
   font-size: 14px;
   color: #555;
+}
+
+/* Tablets */
+@media (max-width: 768px) {
+  .most-viewed-apartments {
+    padding: 30px 15px;
+  }
+
+  .most-viewed-apartments h2 {
+    font-size: 20px;
+  }
+
+  .apartment-card {
+    width: 220px;
+  }
+
+  .apartment-card h3 {
+    font-size: 14px;
+  }
+
+  .apartment-card p {
+    font-size: 12px;
+  }
+}
+
+/* Smartphones */
+@media (max-width: 576px) {
+  .most-viewed-apartments {
+    padding: 15px 10px;
+  }
+
+  .most-viewed-apartments h2 {
+    font-size: 18px;
+    margin-bottom: 10px;
+  }
+
+  .apartment-card {
+    width: 100%;
+    max-width: 350px;
+  }
+
+  .apartment-card h3 {
+    font-size: 12px;
+  }
+
+  .apartment-card p {
+    font-size: 10px;
+  }
 }
