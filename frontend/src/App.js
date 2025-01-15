@@ -1,7 +1,13 @@
-import logo from "./logo.svg";
 import "./App.css";
-import Chatbox from "./chatbox/chatbox";
+import React from "react";
+import "bootstrap/dist/css/bootstrap.min.css";
+import "bootstrap-icons/font/bootstrap-icons.css";
+import Footer from "./footer";
+import Dashboard from "./Dashboard/Dashboard";
+import AdminListings from "./Dashboard/Listings/AdminListings";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 
+import Header from "./header";
 function App() {
   return (
     <div className="App">
@@ -20,6 +26,9 @@ function App() {
           Learn React
         </a>
       </header>
+
+        {/* <Header/> */}
+        <Footer/>
     </div>
   );
 }

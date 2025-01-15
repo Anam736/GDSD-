@@ -3,7 +3,7 @@ import styles from "./Chatbox.module.css";
 import SockJS from "sockjs-client";
 import { Client } from "@stomp/stompjs";
 
-const SOCKET_URL = "http://104.248.140.47/wss";
+const SOCKET_URL = "/wss";
 
 const Chatbox = () => {
     const [isOpen, setIsOpen] = useState(false);
@@ -119,14 +119,14 @@ const Chatbox = () => {
         try {
             console.log(`Fetching private chat history for ${user}`);
             const response = await fetch(
-                `http://104.248.140.47/api/chat/history/private?user1=${encodeURIComponent(username)}&user2=${encodeURIComponent(user)}`
+                `/api/chat/history/private?user1=${encodeURIComponent(username)}&user2=${encodeURIComponent(user)}`
             );
             console.log("Response status:", response.status);
             if (!response.ok) {
                 throw new Error("Error loading private chat history");
             }
             const data = await response.json();
-            console.log(`Private messages for ${user}:`, data);
+            console.log("Private messages for ${user}:", data);
             setPrivateMessages((prev) => {
                 const updatedMessages = Object.assign({}, prev);
                 updatedMessages[user] = data;
@@ -142,7 +142,7 @@ const Chatbox = () => {
     const fetchUsers = async () => {
         try {
             console.log("Fetching users list");
-            const response = await fetch("http://104.248.140.47/api/users/all");
+            const response = await fetch("/api/users/all");
             console.log("Response status:", response.status);
             if (!response.ok) {
                 throw new Error("Error loading users");
@@ -228,7 +228,7 @@ const Chatbox = () => {
                     <ul className={styles.userList}>
                         {users.map((user) => (
                             <li
-                                key={user.id} // Assuming each user has a unique 'id'
+                                key={user.id}
                                 className={styles.userItem}
                                 onClick={() => handleUsernameSelect(user.username)}>
                                 {user.username}
@@ -242,7 +242,6 @@ const Chatbox = () => {
                     <div className={styles.header}>
                         <h4>Chat</h4>
                         <button className={styles.closeButton} onClick={toggleChatbox}>
-                            ×
                         </button>
                     </div>
                     <div className={styles.mainContent}>
@@ -252,12 +251,11 @@ const Chatbox = () => {
                                 <ul>
                                     {users.map((user) => (
                                         <li
-                                            key={user.id} // Assuming each user has a unique 'id'
+                                            key={user.id}
                                             onClick={() => handleRecipientSelect(user.username)}
                                             className={
                                                 selectedUser === user.username ? styles.active : ""
-                                            }
-                                        >
+                                            }>
                                             {user.username}
                                         </li>
                                     ))}

@@ -1,13 +1,32 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import './index.css';
-import App from './App';
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import Home from './routingPages/Home';
+import Filter from './routingPages/Filter';
+import Listing from './routingPages/Listing';
 import reportWebVitals from './reportWebVitals';
+import Dashboard from './Dashboard/Dashboard.js';
+import AdminListings from './Dashboard/Listings/AdminListings.js';
+import Login from './Login.js';
+import Register from './Register.js';
+import 'bootstrap/dist/css/bootstrap.min.css';
+import "bootstrap-icons/font/bootstrap-icons.css";
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
   <React.StrictMode>
-    <App />
+    <Router>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/filter" element={<Filter />} />
+        <Route path="/listing" element={<Listing />} />
+        <Route path="/admin" element={< Dashboard/>} />
+        <Route path="/adminListings" element={< AdminListings/>} />
+        <Route path="/login" element={< Login/>} />
+        <Route path="/register" element={< Register/>} />
+      </Routes>
+    </Router>
   </React.StrictMode>
 );
 

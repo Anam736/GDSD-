@@ -4,15 +4,15 @@
   position: fixed;
   bottom: 20px;
   right: 20px;
-  width: 800px; /* Breite der Chatbox */
-  height: 500px; /* Höhe der Chatbox */
+  width: 800px;
+  height: 500px;
   display: flex;
   flex-direction: column;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
   border-radius: 10px;
   background-color: white;
   overflow: hidden;
-  z-index: 1000; /* Sicherstellen, dass die Box über anderen Elementen liegt */
+  z-index: 1000;
 }
 
 /* Header der Chatbox */
@@ -42,9 +42,9 @@
 
 /* Sidebar für die Benutzerliste */
 .sidebar {
-  width: 200px; /* Breite der Benutzerliste */
+  width: 200px;
   background-color: #f1f1f1;
-  overflow-y: auto; /* Scrollbar, wenn die Liste zu lang ist */
+  overflow-y: auto;
   border-right: 1px solid #ccc;
   display: flex;
   flex-direction: column;
@@ -75,11 +75,11 @@
 
 /* Nachrichtenbereich */
 .messages {
-  flex: 1; /* Nachrichtenbereich füllt den restlichen Platz */
+  flex: 1;
   display: flex;
   flex-direction: column;
   padding: 15px;
-  overflow-y: auto; /* Scrollbar für Nachrichten */
+  overflow-y: auto;
 }
 
 .messages p {

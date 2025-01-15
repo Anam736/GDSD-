@@ -1,0 +1,38 @@
+.property-card-detail {
+  background-color: #f1f1f1;
+  border: 1.5px solid black;
+  padding: 15px;
+  border-radius: 5px;
+  margin-bottom: 20px;
+}
+
+.property-header-detail h3 {
+  margin: 0;
+}
+
+.property-header-detail p {
+  color: #777;
+  margin: 5px 0;
+}
+
+.rating-detail-detail {
+  font-style: italic;
+  color: #444;
+}
+
+.property-image-detail .image-placeholder-detail {
+  background-color: #d3d3d3;
+  height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #555;
+  margin: 10px 0;
+}
+
+.property-details-detail {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  color: #444;
+}
