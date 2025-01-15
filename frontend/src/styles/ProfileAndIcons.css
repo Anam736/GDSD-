@@ -50,10 +50,15 @@
   color: #000;
 }
 
-.bottom-buttons {
+.bottom-buttons,
+.admin-buttons {
   display: flex;
   flex-direction: column;
   gap: 10px;
+}
+
+.admin-buttons button {
+  background-color: #433636a2;
 }
 
 .button {
@@ -66,3 +71,33 @@
   cursor: pointer;
 }
 
+/* Tablets */
+@media (max-width: 768px) {
+  .action-buttons {
+    flex-direction: column;
+    justify-content: center;
+    margin: 15px 0;
+  }
+
+  .icon-button {
+    font-size: 12px;
+  }
+}
+
+/* Smartphones */
+@media (max-width: 576px) {
+  .user-icon img {
+    width: 35px;
+    height: 35px;
+    margin-bottom: 10px;
+  }
+
+  .bottom-buttons,
+  .admin-buttons {
+    gap: 6px;
+  }
+
+  .button {
+    font-size: 10px;
+  }
+}

@@ -1,6 +1,7 @@
+import React, { useState } from 'react';
 import './Listing.css';
-import Header from '../components/Header.jsx';
-import Footer from '../components/Footer.jsx';
+import Footer from "../footer";
+import Header from "../header";
 import Disclaimer from '../components/Disclaimer';
 import SearchContainer from '../components/SearchContainer';
 import ProfileAndIcons from '../components/ProfileAndIcons';
@@ -11,11 +12,14 @@ import Details from "../components/Details";
 
 
 function Listing() {
+  const [isAdmin, setIsAdmin] = useState(false);
   return (
     <div className="Filter">
       <Disclaimer />
       <Header />
-      <SearchContainer />
+      {isAdmin === false && (
+        <SearchContainer />
+      )}
       <div className="container-listing">
         <div className="left-section">
           <ProfileAndIcons />
