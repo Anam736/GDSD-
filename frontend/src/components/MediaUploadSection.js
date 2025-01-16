@@ -3,14 +3,15 @@ import "../styles/MediaUploadSection.css";
 import "bootstrap/dist/css/bootstrap.min.css";
 
 
-function MediaUploadSection({ handleFileChange }) {
+function MediaUploadSection({ handleFileChange ,files}) {
+  const imageCount = files.filter((file) => file.type.startsWith("image/")).length;
+  const videoCount = files.filter((file) => file.type.startsWith("video/")).length;
+
   return (
     <div className="section">
       <h2 className="section-title">Add some Pictures</h2>
       <div className="upload-status text-start mb-1">
-        <p className="status-text">
-          0 of 25 Pictures added plus 0 Videos
-        </p>
+      <p>{imageCount} of 25 Pictures added plus {videoCount} Videos</p>
         <p className="instruction-text">
           <i>You may add up to 25 pictures and one Video</i>
         </p>
@@ -57,6 +58,17 @@ function MediaUploadSection({ handleFileChange }) {
           </div>
         </div>
       </div>
+       {/* Display Selected File Names */}
+       {files.length > 0 && (
+        <div className="selected-files">
+          <div class="heading">Selected Files:</div>
+          <ul>
+            {files.map((file, index) => (
+              <li key={index}>{file.name}</li>
+            ))}
+          </ul>
+        </div>
+      )}
       <a href="#home" className="help-link mt-3 d-block text-right">
         Help
       </a>

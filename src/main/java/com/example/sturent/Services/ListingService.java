@@ -24,6 +24,10 @@ public class ListingService {
         return listingRepository.findAll();
     }
 
+    public List<Listing> findAllByLandlordUsername(String username) {
+        return listingRepository.findAllByLandlordUsername(username);
+    }
+
     public Optional<Listing> findListingById(Long id) {
         return listingRepository.findById(id);
     }
