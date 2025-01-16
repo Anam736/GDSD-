@@ -12,7 +12,7 @@ import Details from "../components/Details";
 
 
 function Listing() {
-  const [isAdmin, setIsAdmin] = useState(false);
+  const [isAdmin, setIsAdmin] = useState((sessionStorage.getItem("userType") === "admin"));
   return (
     <div className="Filter">
       <Disclaimer />
