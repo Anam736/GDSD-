@@ -103,6 +103,16 @@ public class ListingController {
         return ResponseEntity.ok(listings);
     }
 
+    @GetMapping("/getListing")
+    public ResponseEntity<?> getListing(@RequestParam long id) {
+        try {
+            return ResponseEntity.ok(listingService.findListingById(id));
+        } catch (Exception e) {
+            e.printStackTrace();
+            return ResponseEntity.status(500).body("Error trying to find listing: " + e.getMessage());
+        }
+    }
+
     @GetMapping("/search")
     public ResponseEntity<?> searchListings(
             @RequestParam(value = "text", required = false) String text,
