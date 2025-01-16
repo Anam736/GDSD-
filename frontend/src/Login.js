@@ -43,6 +43,7 @@ function Login() {
       console.log("Got token: " + token);
       sessionStorage.setItem("authToken", token);
       sessionStorage.setItem("userType", userType);
+      sessionStorage.setItem("username", username);
       navigate("/");
     } catch (error) {
       console.error('Error:', error);  // Log error to console

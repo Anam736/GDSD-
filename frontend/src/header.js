@@ -8,7 +8,7 @@ import './header.css';
 const Header = () => {
   const navigate = useNavigate();
   const [unreadMessages, setUnreadMessages] = useState(0);
-  const [username, setUsername] = useState("");
+  const [username, setUsername] = useState(sessionStorage.getItem("username"));
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [userType, setUserType] = useState(sessionStorage.getItem("userType") || null);
   
@@ -19,20 +19,14 @@ const Header = () => {
 
   const fetchUsers = async () => {
     try {
-      const response = await fetch("/api/users/all");
+      const response = await fetch("/api/users/get?username=" +  username);
       if (!response.ok) {
         throw new Error("Error loading users");
       }
 
-      const data = await response.json();
+      const currentUser = await response.json();
 
-      const filteredUsers = isLoggedIn
-        ? data.filter((user) => user.username !== username)
-        : data;
-
-
-      //TODO change this to actual logged in user
-      const currentUser = filteredUsers[1];
+      
 
       if (currentUser) {
         setUnreadMessages(currentUser.unreadMessages);
@@ -45,7 +39,7 @@ const Header = () => {
   const deleteUnreadMessages = async () => {
     try {
       // TODO change to real username
-      const response = await fetch("/api/users/resetUnreadMessages?username=test2", {
+      const response = await fetch("/api/users/resetUnreadMessages?username=" + username, {
         method: "POST",
       });
 
@@ -68,8 +62,8 @@ const Header = () => {
   const goToLogin = () => navigate("/login");
   const goToRegister = () => navigate("/register");
   const goToCreateListing = () => navigate("/createListing");
-  const goToUserProfile = () => navigate("/Profile");
-  const goToLandlordProfile = () => navigate("/Profile");
+  const goToUserProfile = () => navigate("/studentProfile");
+  const goToLandlordProfile = () => navigate("/landlordProfile");
   // Logout function
   const handleLogout = () => {
     sessionStorage.removeItem("userType");
@@ -122,7 +116,7 @@ const Header = () => {
            {/* Icon Section (Admin has no icons, Student has no Plus button) */}
            {isLoggedIn && userType !== "admin" && (
             <div className="d-flex align-items-center me-3">
-              <i className="bi bi-flag fs-5 mx-2" onClick={goToAdminDash}></i>
+              <i className="bi bi-flag fs-5 mx-2"></i>
               {userType !== "student" && ( // Remove Plus Button for Students
                 <i className="bi bi-plus-circle-fill fs-5 mx-2" onClick={goToCreateListing}></i>
               )}
@@ -130,7 +124,7 @@ const Header = () => {
               <i className="bi bi-envelope-fill fs-5 mx-2"></i>
               <div className="position-relative mx-2">
                 <a href="#" className="notification">
-                  <i className="bi bi-chat-left-text fs-5 mx-2"></i>
+                  <i className="bi bi-chat-left-text fs-5 mx-2" onclick={deleteUnreadMessages}></i>
                   {unreadMessages > 0 && <span className="badge">{unreadMessages}</span>}
                 </a>
               </div>
