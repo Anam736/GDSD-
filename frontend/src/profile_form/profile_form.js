@@ -17,16 +17,12 @@ function ProfileForm() {
     pets: "",
     roommateGenderPreference: "",
     budgetRange: "",
-    emergencyContactName: "",
-    emergencyContactRelationship: "",
-    emergencyContactNumber: "",
-    emergencyContactEmail: "",
     documents: null,
     termsAgreed: false,
     privacyPolicyAgreed: false,
   });
 
-  const [errors, setErrors] = useState({});
+  const [setErrors] = useState({});
 
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
@@ -219,47 +215,7 @@ function ProfileForm() {
           </section>
 
           <section>
-            <h2>IV. Emergency Contact</h2>
-            <label>
-              Contact Name:
-              <input
-                type="text"
-                name="emergencyContactName"
-                value={formData.emergencyContactName}
-                onChange={handleChange}
-              />
-            </label>
-            <label>
-              Relationship:
-              <input
-                type="text"
-                name="emergencyContactRelationship"
-                value={formData.emergencyContactRelationship}
-                onChange={handleChange}
-              />
-            </label>
-            <label>
-              Contact Number:
-              <input
-                type="text"
-                name="emergencyContactNumber"
-                value={formData.emergencyContactNumber}
-                onChange={handleChange}
-              />
-            </label>
-            <label>
-              Email Address:
-              <input
-                type="email"
-                name="emergencyContactEmail"
-                value={formData.emergencyContactEmail}
-                onChange={handleChange}
-              />
-            </label>
-          </section>
-
-          <section>
-            <h2>V. Upload Documents</h2>
+            <h2>IV. Upload Documents</h2>
             <label>
               Upload Documents:
               <input type="file" name="documents" onChange={handleFileUpload} />
