@@ -21,7 +21,7 @@ root.render(
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/filter" element={<Filter />} />
-        <Route path="/listing" element={<Listing />} />
+        <Route path="/listing/:id" element={<Listing />} />
         <Route path="/admin" element={< Dashboard/>} />
         <Route path="/adminListings" element={< AdminListings/>} />
         <Route path="/login" element={< Login/>} />

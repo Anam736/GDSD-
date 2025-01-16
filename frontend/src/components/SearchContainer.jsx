@@ -10,7 +10,7 @@ const SearchContainer = ({ setFilters }) => {
   const [available, setAvailable] = useState("");
   const [furnished, setFurnished] = useState("");
   const [isPopupOpen, setIsPopupOpen] = useState(false);
-  const [isLoggedIn, setIsLoggedIn] = useState(true);
+  const [isLoggedIn, setIsLoggedIn] = useState(sessionStorage.getItem("userType") !== null);
 
   const handleSearch = (e) => {
     e.preventDefault();

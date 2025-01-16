@@ -77,6 +77,7 @@ const Header = () => {
     setIsLoggedIn(false);
     window.location.reload();
   };
+
   return (
     <nav className="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
       <div className="container-fluid">
