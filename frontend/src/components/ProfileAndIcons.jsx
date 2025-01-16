@@ -2,9 +2,9 @@ import React, { useState } from "react";
 import "../styles/ProfileAndIcons.css";
 
 const ProfileAndIcons = () => {
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [isLoggedIn, setIsLoggedIn] = useState(sessionStorage.getItem("userType") !== null);
   const [hasWaitlist, setHasWaitlist] = useState(false);
-  const [isAdmin, setIsAdmin] = useState(false);
+  const [isAdmin, setIsAdmin] = useState(sessionStorage.getItem("userType") === "admin");
 
   return (
     <div className="profile-icons">
