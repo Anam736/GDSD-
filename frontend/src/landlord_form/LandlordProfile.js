@@ -45,13 +45,6 @@ const LandlordProfile = () => {
         </div>
 
         <div className="landlord-box">
-          <h3>Academic Information</h3>
-          <p>Program of Study:</p>
-          <p>Semester of Study:</p>
-          <p>Matriculation Number:</p>
-        </div>
-
-        <div className="landlord-box">
           <h3>Documents Uploaded</h3>
           <p>Apartment_1.jpg</p>
           <p>Certificate.pdf</p>

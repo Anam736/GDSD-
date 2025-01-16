@@ -95,22 +95,6 @@ const StudentProfile = () => {
         </div>
 
         <div className="profile-box">
-          <h3>Emergency Contact</h3>
-          <p>
-            <strong>Contact Name:</strong>{" "}
-          </p>
-          <p>
-            <strong>Relationship:</strong>{" "}
-          </p>
-          <p>
-            <strong>Contact Number:</strong>{" "}
-          </p>
-          <p>
-            <strong>E-Mail Address:</strong>{" "}
-          </p>
-        </div>
-
-        <div className="profile-box">
           <h3>Documents Uploaded</h3>
           <p>StudentID.jpg</p>
           <p>EnrollmentCertificate.pdf</p>
