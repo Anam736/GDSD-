@@ -63,6 +63,10 @@ const Header = () => {
   const goToRegister = () => navigate("/register");
   const goToCreateListing = () => navigate("/createListing");
 
+  const goToCreateListing = () => {
+    navigate("/createListing");
+  }
+
   return (
     <nav className="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
       <div className="container-fluid">

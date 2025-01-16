@@ -63,5 +63,22 @@
     margin-bottom: 1px;
   }
   .icon-60{
-    font-size: 60px;
+    font-size: 60px!important ;
   }
+  .selected-files {
+    margin-top: 10px;
+   
+  }
+  .heading{
+    background-color: #f4f4f4;
+  }
+  .selected-files ul {
+    list-style-type: none;
+    padding: 0;
+  }
+  
+  .selected-files li {
+    margin-bottom: 5px;
+    font-size: 10px;
+  }
+  
