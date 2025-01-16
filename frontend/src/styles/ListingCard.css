@@ -1,8 +1,8 @@
 .property-list {
-  max-width: 1200px;
   margin: 20px auto;
   display: grid;
   gap: 20px;
+  padding: 5px 30px;
 }
 
 .property-card {
@@ -31,12 +31,10 @@
 }
 
 .heart-icon {
-  position: absolute;
-  top: -20px;
-  left: 1140px;
+  align-self: start;
+  padding-left: 25px;
   background-color: rgba(255, 255, 255, 0.8);
   border-radius: 50%;
-  padding: 5px;
   font-size: 18px;
   cursor: pointer;
 }
@@ -83,5 +81,44 @@
   color: black;
   font-size: 14px;
   margin-left: 20px;
+}
 
+/* Smartphones */
+@media (max-width: 576px) {
+  .property-list {
+    padding: 5px 10px;
+  }
+
+  .property-card {
+    padding: 10px; 
+    gap: 5px; 
+    flex-direction: column; 
+  }
+
+  .property-card img {
+    width: 85%; 
+    height: auto; 
+  }
+
+  .heart-icon {
+    padding-left: 20px; 
+  }
+
+  .property-info h4 {
+    font-size: 16px; 
+  }
+
+  .property-info p {
+    font-size: 12px; 
+  }
+
+  .property-actions {
+    text-align: center; 
+    margin-top: 10px; 
+  }
+
+  .property-actions a {
+    font-size: 12px; 
+    margin-left: 10px; 
+  }
 }

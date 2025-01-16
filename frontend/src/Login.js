@@ -16,20 +16,34 @@ function Login() {
     event.preventDefault();
     console.log({ username, password, rememberMe });
     try {
-      const response = await fetch('/api/users/login?username=' + username + '&password=' + password, {
+      const encoder = new TextEncoder();
+      const data = encoder.encode(password);
+      const hashBuffer = await crypto.subtle.digest("SHA-256", data);
+      const hashArray = Array.from(new Uint8Array(hashBuffer));
+      const hashPassword = hashArray.map(byte => byte.toString(16).padStart(2, "0")).join("");
+      const response = await fetch('/api/users/login', {
         method: 'POST', // Ensure POST method is specified
         headers: {
-          'Content-Type': 'x-www-form-urlencoded'
+          'Content-Type': 'application/json'
         },
+        body: JSON.stringify({
+          username: username,
+          password: hashPassword,
+        }),
       });
       if (!response.ok) { throw new Error('Network response was not ok'); }
-      const result = await response.json();
-
-      if (result) {
-        navigate("/");
-      } else {
-        alert("Login failed. Username or password might be wrong.");
-      }
+      const userType = await response.text();
+      const response2 = await fetch('/api/users/getToken?username=' + username, {
+          method: 'GET', // Ensure POST method is specified
+          headers: {
+            'Content-Type': 'application/json'
+          },
+      });
+      const token = await response2.text();
+      console.log("Got token: " + token);
+      sessionStorage.setItem("authToken", token);
+      sessionStorage.setItem("userType", userType);
+      navigate("/");
     } catch (error) {
       console.error('Error:', error);  // Log error to console
       alert("An error occurred. Please try again.");

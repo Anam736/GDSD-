@@ -2,11 +2,15 @@ import React, { useState } from "react";
 import "../styles/SearchContainer.css";
 
 const SearchContainer = ({ setFilters }) => {
-  const [text, setText] = useState('');
+  const [text, setText] = useState("");
   const [minPrice, setMinPrice] = useState(0);
   const [maxPrice, setMaxPrice] = useState(9999);
-  const [distance, setDistance] = useState('');
-  const [size, setSize] = useState('');
+  const [distance, setDistance] = useState("");
+  const [size, setSize] = useState("");
+  const [available, setAvailable] = useState("");
+  const [furnished, setFurnished] = useState("");
+  const [isPopupOpen, setIsPopupOpen] = useState(false);
+  const [isLoggedIn, setIsLoggedIn] = useState(true);
 
   const handleSearch = (e) => {
     e.preventDefault();
@@ -16,9 +20,11 @@ const SearchContainer = ({ setFilters }) => {
       text,
       distance,
       size,
+      available,
+      furnished,
     });
   };
-  
+
   return (
     <div>
       <div class="search-container">
@@ -35,7 +41,9 @@ const SearchContainer = ({ setFilters }) => {
               onChange={(e) => setText(e.target.value)}
             />
             {/* TODO when pressing enter, also do search */}
-            <button class="search-btn" onClick={handleSearch}>Search</button>
+            <button class="search-btn" onClick={handleSearch}>
+              Search
+            </button>
           </div>
           <div className="dropdown-container">
             <div className="dropdown-container">
@@ -93,11 +101,87 @@ const SearchContainer = ({ setFilters }) => {
               />
             </div>
           </div>
-          <div class="filter-btn-row">
-            <button class="apply-filters">Apply more filters</button>
-          </div>
+          {isLoggedIn && (
+            <div className="filter-btn-row">
+              <button
+                className="apply-filters"
+                onClick={() => setIsPopupOpen(true)}
+              >
+                Apply more filters
+              </button>
+            </div>
+          )}
+          {(available !== "" || furnished !== "") && (
+            <div className="selectedAdvancedFilters">
+              <h3>Selected advanced filters:</h3>
+              {available !== "" && (
+                <div className="selectedAdvancedFilters">
+                  <strong>Available: </strong> {available ? "Yes" : "No"}
+                </div>
+              )}
+              {furnished !== "" && (
+                <div className="selectedAdvancedFilters">
+                  <strong>Furnished: </strong> {furnished ? "Yes" : "No"}
+                </div>
+              )}
+            </div>
+          )}
         </div>
       </div>
+      {isPopupOpen && (
+        <div className="popupOverlay">
+          <div className="popupContent">
+            <h2>Advanced Filters</h2>
+            <div>
+              <label>Available?</label>
+              <select
+                value={available === "" ? "" : available ? "Yes" : "No"}
+                onChange={(e) =>
+                  setAvailable(
+                    e.target.value === "Yes"
+                      ? true
+                      : e.target.value === "No"
+                      ? false
+                      : null
+                  )
+                }
+              >
+                <option value="" disabled>
+                  Choose an option
+                </option>
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+              </select>
+              <br />
+              <label>Furnished?</label>
+              <select
+                value={furnished === "" ? "" : furnished ? "Yes" : "No"}
+                onChange={(e) =>
+                  setFurnished(
+                    e.target.value === "Yes"
+                      ? true
+                      : e.target.value === "No"
+                      ? false
+                      : null
+                  )
+                }
+              >
+                <option value="" disabled>
+                  Choose an option
+                </option>
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+              </select>
+            </div>
+            <button
+              className="close-btn-popup"
+              onClick={() => setIsPopupOpen(false)}
+            >
+              Close
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
