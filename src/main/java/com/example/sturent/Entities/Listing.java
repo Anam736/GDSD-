@@ -172,7 +172,7 @@ public class Listing {
         return typeHeating;
     }
 
-    private void setTypeHeating(String typeHeating) {
+    public void setTypeHeating(String typeHeating) {
         this.typeHeating = typeHeating;
     }
 }

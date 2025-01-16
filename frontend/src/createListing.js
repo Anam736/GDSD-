@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import './listing.css';
+import './createListing.css';
 import TitleSection from './components/TitleSection';
 import MediaUploadSection from './components/MediaUploadSection';
 import AdditionalDetailsSection from './components/AdditionalDetailsSection';

@@ -8,6 +8,7 @@ import Listing from './routingPages/Listing';
 import reportWebVitals from './reportWebVitals';
 import Dashboard from './Dashboard/Dashboard.js';
 import AdminListings from './Dashboard/Listings/AdminListings.js';
+import CreateListing from './createListing.js';
 import Login from './Login.js';
 import Register from './Register.js';
 import 'bootstrap/dist/css/bootstrap.min.css';
@@ -25,6 +26,7 @@ root.render(
         <Route path="/adminListings" element={< AdminListings/>} />
         <Route path="/login" element={< Login/>} />
         <Route path="/register" element={< Register/>} />
+        <Route path="/createListing" element={< CreateListing/>} />
       </Routes>
     </Router>
   </React.StrictMode>
