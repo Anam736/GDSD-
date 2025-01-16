@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import "bootstrap/dist/css/bootstrap.min.css";
 import { useNavigate } from "react-router-dom";
 import './header.css';
+import Chatbox from "./chatbox/chatbox";
 
 
 
@@ -11,6 +12,7 @@ const Header = () => {
   const [username, setUsername] = useState(sessionStorage.getItem("username"));
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [userType, setUserType] = useState(sessionStorage.getItem("userType") || null);
+  const [isOpen, setIsOpen] = useState(false);
   
   useEffect(() => {
     setUserType(sessionStorage.getItem("userType"));
@@ -26,8 +28,6 @@ const Header = () => {
 
       const currentUser = await response.json();
 
-      
-
       if (currentUser) {
         setUnreadMessages(currentUser.unreadMessages);
       }
@@ -36,9 +36,13 @@ const Header = () => {
     }
   };
 
+  const handleMessages = async () => {
+    setIsOpen((prev) => !prev);
+    deleteUnreadMessages();
+  }
+
   const deleteUnreadMessages = async () => {
     try {
-      // TODO change to real username
       const response = await fetch("/api/users/resetUnreadMessages?username=" + username, {
         method: "POST",
       });
@@ -124,7 +128,7 @@ const Header = () => {
               <i className="bi bi-envelope-fill fs-5 mx-2"></i>
               <div className="position-relative mx-2">
                 <a href="#" className="notification">
-                  <i className="bi bi-chat-left-text fs-5 mx-2" onclick={deleteUnreadMessages}></i>
+                  <i className="bi bi-chat-left-text fs-5 mx-2" onClick={handleMessages}></i>
                   {unreadMessages > 0 && <span className="badge">{unreadMessages}</span>}
                 </a>
               </div>
@@ -160,6 +164,7 @@ const Header = () => {
             )}
           </div>
         </div>
+        {isOpen && <Chatbox loggedInUsername={username} />}
       </div>
     </nav>
   );
