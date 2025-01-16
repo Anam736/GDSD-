@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import './Listing.css';
 import Footer from "../footer";
@@ -17,13 +17,14 @@ function Listing() {
   const [isLoading, setLoading] = useState(true);
   const [listing, setListing] = useState(null);
 
+  const {id} = useParams();
+
   useEffect(() => {
     const getListing = async () => {
       try {
-        const id = useParams();
         const response = await fetch('http://localhost:8080/api/listings/getListing?id=' + id);
         if (response.ok) {
-          const listing = await response.json();
+          const data = await response.json();
           setListing(data);
         } else {
           console.error("Failed to get listing:", response.statusText);
@@ -36,9 +37,9 @@ function Listing() {
     };
 
     getListing();
-  }); 
+  }, [id]); 
 
-  if (loading) return <p>Loading listing...</p>;
+  if (isLoading) return <p>Loading listing...</p>;
 
   return (
     <div className="Filter">

@@ -5,7 +5,7 @@ const ListingCard = ({ listing, onClick }) => {
   return (
     <section className="property-list">
       <div
-        onClick={onClick}
+        onClick={() => onClick(listing)}
         style={{
           cursor: "pointer",
         }}

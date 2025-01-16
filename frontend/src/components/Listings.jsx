@@ -20,7 +20,7 @@ const Listings = () => {
   const navigate = useNavigate();
 
   const goToListing = (listing) => {
-    navigate("/listing/" + listing.id);
+    navigate("/listing/" + listing.listingID);
   };
 
   //fetch listings
@@ -71,7 +71,7 @@ const Listings = () => {
             <ListingCard
               key={listing.id}
               listing={listing}
-              onClick={goToListing(listing)}
+              onClick={() => goToListing(listing)}
             />
           ))
         )}
