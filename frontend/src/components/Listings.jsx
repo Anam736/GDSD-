@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
-import ListingCard from './ListingCard'; 
-import SearchContainer from './SearchContainer'; 
+import ListingCard from "./ListingCard";
+import SearchContainer from "./SearchContainer";
 import { getAllListings, searchListings } from "../listings";
 import { useNavigate } from "react-router-dom";
 
@@ -8,17 +8,19 @@ const Listings = () => {
   const [listings, setListings] = useState([]);
   const [loading, setLoading] = useState(true);
   const [filters, setFilters] = useState({
-    text: '',
+    text: "",
     minPrice: 0,
     maxPrice: 9999,
-    distance: '',
-    size: '',
+    distance: "",
+    size: "",
+    available: "",
+    furnished: "",
   });
 
   const navigate = useNavigate();
 
-  const goToListing = () => {
-    navigate("/listing");
+  const goToListing = (listing) => {
+    navigate("/listing/" + listing.listingID);
   };
 
   //fetch listings
@@ -61,10 +63,16 @@ const Listings = () => {
       <SearchContainer setFilters={setFilters} />
       <div>
         {listings.length === 0 ? (
-          <p style={{ textAlign: "center" }}>No results found. Start a new search!!!</p>
+          <p style={{ textAlign: "center" }}>
+            No results found. Start a new search!!!
+          </p>
         ) : (
           listings.map((listing) => (
-            <ListingCard key={listing.id} listing={listing} onClick={goToListing} />
+            <ListingCard
+              key={listing.id}
+              listing={listing}
+              onClick={() => goToListing(listing)}
+            />
           ))
         )}
       </div>

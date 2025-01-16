@@ -4,9 +4,11 @@ import org.apache.catalina.connector.Response;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
 import com.example.sturent.Entities.Listing;
 import com.example.sturent.Entities.Media;
+import com.example.sturent.Entities.MediaType;
 import com.example.sturent.Repositories.ListingRepository;
 import com.example.sturent.Services.ListingService;
 import com.example.sturent.Services.MediaService;
@@ -23,26 +25,47 @@ public class ListingController {
     @Autowired
     private ListingService listingService;
 
-
-    @PostMapping
-    public ResponseEntity<?> createListing(@RequestBody Listing listing) {
+    //TODO: rework to make it less clunky (create Listingobject in frontend)
+    @PostMapping(consumes = "multipart/form-data")
+    public ResponseEntity<?> createListing(
+        @RequestParam("mainTitle") String mainTitle,
+        @RequestParam("subTitle") String subTitle,
+        @RequestParam("description") String description,
+        @RequestParam("price") Float price,
+        @RequestParam("isAvailable") String isAvailable,
+        @RequestParam("roomSize") Float roomSize,
+        @RequestParam("distance") Float distance,
+        @RequestParam("isFurnished") String isFurnished,
+        @RequestParam("buildYear") int buildYear,
+        @RequestParam("furtherFeatures") String furtherFeatures,
+        @RequestParam("numberRooms") int numberRooms,
+        @RequestParam("typeHeating") String typeHeating,
+        @RequestParam("files") MultipartFile[] files) {
         try {
-            Set<Media> processedMedia = new HashSet<>();
-            if (listing.getMedia() != null) {
-                for (Media media : listing.getMedia()) {
-                    Media fullMedia = mediaService.getMediaById(media.getId());
-                    if (fullMedia != null) {
-                        processedMedia.add(fullMedia);
-                    } else {
-                        return ResponseEntity.badRequest().body("Media with ID " + media.getId() + " not found.");
-                    }
-                }
+            Set<Media> medias = new HashSet<>();
+            for(MultipartFile file : files) {
+                Media media = mediaService.saveMedia(file, MediaType.IMAGE);
+                medias.add(media);
             }
-
-            listing.setMedia(processedMedia);
-            listing.setPublishedDate(new Date());
-            Listing savedListing = listingService.saveListing(listing);
-            return ResponseEntity.ok(savedListing);
+            Listing newListing = new Listing();
+            newListing.setTitle(mainTitle);
+            newListing.setSubtitle(subTitle);
+            newListing.setDescription(description);
+            newListing.setPrice(price);
+            newListing.setApproved(false);
+            Boolean available = isAvailable.equals("yes");
+            newListing.setAvailable(available);
+            newListing.setSize(roomSize);
+            newListing.setDistance(distance);
+            Boolean furnished = isFurnished.equals("yes");
+            newListing.setFurnished(furnished);
+            newListing.setBuildYear(buildYear);
+            newListing.setFurtherFeatures(furtherFeatures);
+            newListing.setNumberRooms(numberRooms);
+            newListing.setTypeHeating(typeHeating);
+            newListing.setMedia(medias);
+            Listing createdListing = listingService.saveListing(newListing);
+            return ResponseEntity.ok(createdListing);
         } catch (Exception e) {
             e.printStackTrace();
             return ResponseEntity.status(500).body("Error creating listing: " + e.getMessage());
@@ -103,6 +126,16 @@ public class ListingController {
         return ResponseEntity.ok(listings);
     }
 
+    @GetMapping("/getListing")
+    public ResponseEntity<?> getListing(@RequestParam long id) {
+        try {
+            return ResponseEntity.ok(listingService.findListingById(id));
+        } catch (Exception e) {
+            e.printStackTrace();
+            return ResponseEntity.status(500).body("Error trying to find listing: " + e.getMessage());
+        }
+    }
+
     @GetMapping("/search")
     public ResponseEntity<?> searchListings(
             @RequestParam(value = "text", required = false) String text,
@@ -124,6 +157,17 @@ public class ListingController {
     @GetMapping("/pending")
     public ResponseEntity<List<Listing>> getPendingListings() {
         return ResponseEntity.ok(listingService.getPendingListings());
+    }
+
+    @GetMapping("/getLandlordListings")
+    public ResponseEntity<?> getLandlordListings(@RequestParam String username) {
+        try {
+            List<Listing> listings = listingService.findAllByLandlordUsername(username);
+            return ResponseEntity.ok(listings);
+        } catch(Exception e) {
+            e.printStackTrace();
+            return ResponseEntity.status(500).body("Error getting listing: " + e.getMessage());
+        }
     }
 
 }

@@ -1,4 +1,206 @@
-.add-listing {
+/* General Styles */
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #f9f9f9;
+  color: #333;
+}
+
+h1 {
+  font-size: 24px;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.section {
+  margin: 20px auto;
+  max-width: 800px;
+  background-color: #ffffff;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 20px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Section Header */
+.section h2 {
+  font-size: 18px;
+  font-weight: bold;
+  background-color: #D9D9D9;
+  padding: 10px;
+  margin: -20px -20px 20px -20px;
+  border-bottom: 1px solid #ccc;
+}
+
+/* Form Group */
+.form-group {
+  margin-bottom: 15px;
+  text-align: left;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 14px;
+  font-weight: bold;
+  color: #555;
+  background-color: #efefef;
+}
+
+.form-group input[type="number"],
+.form-group input[type="text"],
+.form-group textarea {
+  width: 100%;
+  padding: 10px;
+  font-size: 14px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+
+.form-group textarea {
+  resize: vertical;
+  height: 100px;
+}
+
+/* Help Link */
+.help-link {
+  font-size: 12px;
+  color: #007bff;
+  text-decoration: none;
+  float: right;
+}
+
+.help-link:hover {
+  text-decoration: underline;
+}
+
+/* Upload Section */
+.upload-section {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.upload-box {
+  /* flex: 1; */
+  text-align: center;
+  padding: 40px 20px;
+  border: 2px dashed #ccc;
+  border-radius: 6px;
+  background-color: #f4f4f4;
+  transition: background-color 0.3s ease;
+  height: 200px;
+  cursor: pointer;
+}
+
+.upload-box:hover {
+  background-color: #efefef;
+}
+
+.upload-box img {
+  width: 50px;
+  margin-bottom: 10px;
+}
+
+.upload-box p {
+  margin: 5px 0;
+  font-size: 14px;
+  color: #666;
+}
+
+/* Button to Add More Details */
+.add-details-button {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 8px 12px;
+  font-size: 14px;
+  color: #000000;
+  background-color: #e6e6e6;
+  border: 1px solid #000000;
+  border-radius: 4px;
+  cursor: pointer;
+  text-align: center;
+}
+
+.add-details-button:hover {
+  background-color: #d9d9d9;
+}
+
+/* Description Section */
+.description-box textarea {
+  width: 100%;
+  padding: 10px;
+  font-size: 14px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background-color: #efefef;
+  font-style: italic;
+}
+
+/* Facts Section */
+.facts-section input {
+  width: 100%;
+  margin-top: 5px;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+/* Action Buttons */
+.action-buttons {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 30px;
+  margin-bottom: 10px;
+}
+
+.action-buttons button {
+  padding: 10px 20px;
+  font-size: 14px;
+  color: #ffffff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.back-button {
+  background-color: #6c757d;
+}
+
+.back-button:hover {
+  background-color: #5a6268;
+}
+
+.save-button {
+  background-color: #007bff;
+}
+
+.save-button:hover {
+  background-color: #0056b3;
+}
+
+.publish-button {
+  background-color: #28a745;
+}
+
+.publish-button:hover {
+  background-color: #218838;
+}
+.tag-align{
+    text-align: center;
+    /* padding-left: 65px; */
+    margin-top: 15px;
+    font-size: 29px;
+    font-weight: 550;
+}
+
+/* .add-listing {
     font-size: 20px;
     color: #007bff;
     font-weight: bold;
@@ -44,7 +246,7 @@
 }
 
 .form-group input {
-    flex: 1; /* Ensures the label takes up equal space */
+    flex: 1; 
 
     width: 100%;
     padding: 10px;
@@ -146,7 +348,7 @@
     color: #007bff;
     font-weight: bold;
 }
-/* Price Section */
+// Price Section 
 .price-input-section {
 display: flex;
 align-items: center;
@@ -198,7 +400,7 @@ font-weight: bold;
 color: #333;
 }
 
-/* Document Upload Section */
+// Document Upload Section 
 .upload-box {
 text-align: center;
 padding: 20px;
@@ -239,7 +441,7 @@ font-size: 12px;
 color: #999;
 }
 
-/* Action Buttons Section */
+// Action Buttons Section 
 .action-buttons {
 display: flex;
 justify-content: space-between;
@@ -285,13 +487,13 @@ background-color: #28a745;
 .publish-button:hover {
 background-color: #218838;
 }
-/* Additional Fields Styling */
+// Additional Fields Styling 
 .form-group input[type="checkbox"] {
     width: auto;
     margin-right: 10px;
   }
   
-  /* Price Section */
+  // Price Section 
   .price-input input {
     width: 100%;
     padding: 10px;
@@ -306,7 +508,7 @@ background-color: #218838;
     color: #333;
   }
   
-  /* Action Buttons Section */
+  // Action Buttons Section 
   .action-buttons {
     display: flex;
     justify-content: space-between;
@@ -354,19 +556,19 @@ background-color: #218838;
   }
   .form-group {
     display: flex;
-    align-items: center; /* Vertically aligns the label and radio buttons */
-    gap: 10px; /* Adds space between label and options */
+    align-items: center; 
+    gap: 10px; 
   }
   
   .availability-options {
     display: flex;
-    gap: 10px; /* Space between Yes and No */
-    flex: 1; /* Ensures the label takes up equal space */
+    gap: 10px; 
+    flex: 1; 
 
   }
   .availability-options label {
     display: flex;
-    align-items: center; /* Ensures the radio buttons are vertically aligned */
+    align-items: center; 
   }
   
   .form-group label {
@@ -374,4 +576,4 @@ background-color: #218838;
     color: #333;
     margin: 0;
   }
-  
+   */

@@ -25,7 +25,7 @@ const Chatbox = () => {
 
     const translateMessage = async (originalText) => {
         try {
-            const response = await fetch("http://127.0.0.1:5000/translate", {
+            const response = await fetch("/translate", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
@@ -365,7 +365,7 @@ const Chatbox = () => {
                             {users.length === 0 && <p>No other users available.</p>}
 
                             <button onClick={toggleTranslation} style={{ marginTop: "1rem" }}>
-                                {translateEnabled ? "Activate Translation" : "Deactivate Translation"}
+                                {translateEnabled ? "Deactivate Translation" : "Activate Translation"}
                             </button>
                         </div>
                         <div className={styles.messages}>

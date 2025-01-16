@@ -12,6 +12,7 @@ function App() {
   return (
     <div className="App">
       <Chatbox />;
+      <ProfileForm />;
       <header className="App-header">
         <img src={logo} className="App-logo" alt="logo" />
         <p>
@@ -26,9 +27,6 @@ function App() {
           Learn React
         </a>
       </header>
-
-        {/* <Header/> */}
-        <Footer/>
     </div>
   );
 }

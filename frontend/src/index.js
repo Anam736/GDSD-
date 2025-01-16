@@ -10,6 +10,7 @@ import Dashboard from './Dashboard/Dashboard.js';
 import AdminListings from './Dashboard/Listings/AdminListings.js';
 import Login from './Login.js';
 import Register from './Register.js';
+import CreateListing from './createListing.js';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import "bootstrap-icons/font/bootstrap-icons.css";
 
@@ -20,11 +21,12 @@ root.render(
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/filter" element={<Filter />} />
-        <Route path="/listing" element={<Listing />} />
+        <Route path="/listing/:id" element={<Listing />} />
         <Route path="/admin" element={< Dashboard/>} />
         <Route path="/adminListings" element={< AdminListings/>} />
         <Route path="/login" element={< Login/>} />
         <Route path="/register" element={< Register/>} />
+        <Route path="/createListing" element={< CreateListing/>} />
       </Routes>
     </Router>
   </React.StrictMode>

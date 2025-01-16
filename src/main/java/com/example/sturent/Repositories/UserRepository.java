@@ -7,6 +7,7 @@ import org.springframework.stereotype.Repository;
 import com.example.sturent.Entities.User;
 
 import java.util.List;
+import java.util.Optional;
 
 @Repository
 public interface UserRepository extends JpaRepository<User, Long> {
@@ -15,4 +16,6 @@ public interface UserRepository extends JpaRepository<User, Long> {
     Boolean existsByUsernameAndPassword(String username, String password);
 
     Boolean existsByUsername(String username);
+
+    Optional<User> findByUsername(String username);
 }
