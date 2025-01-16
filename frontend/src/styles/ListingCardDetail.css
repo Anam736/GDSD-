@@ -36,3 +36,36 @@
   font-size: 14px;
   color: #444;
 }
+
+/* Tablets */
+@media (max-width: 768px) {
+  .property-card-detail {
+    padding: 10px;
+    font-size: 14px;
+  }
+
+  .property-image-detail .image-placeholder-detail {
+    height: 160px;
+  }
+
+  .property-details-detail {
+    flex-direction: column;
+    gap: 10px;
+    font-size: 12px;
+  }
+}
+
+/* Smartphones */
+@media (max-width: 576px) {
+  .property-card-detail {
+    font-size: 12px;
+  }
+
+  .property-image-detail .image-placeholder-detail {
+    height: 140px;
+  }
+
+  .property-details-detail {
+    font-size: 10px;
+  }
+}

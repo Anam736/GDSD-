@@ -32,13 +32,18 @@ function Login() {
         }),
       });
       if (!response.ok) { throw new Error('Network response was not ok'); }
-      const result = await response.json();
-
-      if (result) {
-        navigate("/");
-      } else {
-        alert("Login failed. Username or password might be wrong.");
-      }
+      const userType = await response.text();
+      const response2 = await fetch('/api/users/getToken?username=' + username, {
+          method: 'GET', // Ensure POST method is specified
+          headers: {
+            'Content-Type': 'application/json'
+          },
+      });
+      const token = await response2.text();
+      console.log("Got token: " + token);
+      sessionStorage.setItem("authToken", token);
+      sessionStorage.setItem("userType", userType);
+      navigate("/");
     } catch (error) {
       console.error('Error:', error);  // Log error to console
       alert("An error occurred. Please try again.");

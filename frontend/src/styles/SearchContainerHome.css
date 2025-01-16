@@ -2,15 +2,16 @@
   background-color: #f1f1f1;
   position: relative;
   top: -40px;
-  width: 60%;
   margin: auto;
-  padding: 20px;
+  padding: 30px;
+  width: 70%;
   text-align: center;
-  border: 3px solid rgb(13, 31, 66);
+  border: 2px solid #ccc;
+  border-radius: 10px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
 .search-container-home p {
-  margin-bottom: 10px;
   font-size: 16px;
   text-align: left;
 }
@@ -30,7 +31,7 @@
   font-size: 16px;
 }
 
-.search-btn-home{
+.search-btn-home {
   background-color: black;
   color: white;
   border: none;
@@ -38,18 +39,24 @@
   border-radius: 50px;
   font-size: 16px;
   cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.search-btn-home:hover {
+  background-color: #2f2f2f;
 }
 
 .dropdown-container-home {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   align-items: center;
-  gap: 15px;
-  margin-top: 15px;
+  gap: 10px;
+  margin-top: 10px;
 }
 
 .dropdown-home {
-  padding: 10px 15px;
+  padding: 8px 10px;
   font-size: 16px;
   border: 1px solid #ccc;
   border-radius: 10px;
@@ -59,32 +66,30 @@
 }
 
 .dropdown-input-home {
-  width: 100%;
   height: 30px;
   padding: 10px;
   border: 1px solid #ccc;
-  border-radius: 5px;
+  border-radius: 10px;
   font-size: 16px;
 }
 
 .dropdown-home label {
   display: block;
-  font-size: 14px;
+  font-size: 16px;
   margin-bottom: 8px;
 }
 
 .slider-container-home label {
   display: block;
-  font-size: 14px;
+  font-size: 16px;
   margin-bottom: 5px;
 }
 
 .price-slider-home {
-  width: 100%;
   -webkit-appearance: none;
   appearance: none;
   height: 5px;
-  border-radius: 5px;
+  border-radius: 10px;
   background: #ddd;
   outline: none;
   cursor: pointer;
@@ -98,4 +103,95 @@
   background: #000000;
   border-radius: 50%;
   cursor: pointer;
+}
+
+.popupOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.75);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1;
+}
+
+.popupContent {
+  background: white;
+  padding: 30px;
+  border-radius: 10px;
+  width: 500px;
+  text-align: center;
+}
+
+.close-btn-popup {
+  margin-top: 10px;
+  background: black;
+  color: white;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.selectedAdvancedFilters {
+  margin-top: 15px;
+  padding: 10px;
+  background-color: white;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+}
+
+/*Tablets */
+@media (max-width: 768px) {
+  .search-container-home {
+    width: 90%;
+    padding: 10px;
+  }
+
+  .search-bar-home {
+    font-size: 14px;
+    padding: 5px;
+  }
+
+  .search-btn-home {
+    padding: 5px 10px;
+    font-size: 14px;
+  }
+
+  .dropdown-home {
+    font-size: 14px;
+  }
+}
+
+/* Smartphones */
+@media (max-width: 576px) {
+  .search-container-home {
+    width: 90%;
+    top: -10px;
+    padding: 15px;
+  }
+
+  .search-bar-container-home {
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .search-bar-home {
+    width: 70%;
+    font-size: 12px;
+    padding: 10px;
+  }
+
+  .search-btn-home {
+    width: 60%;
+    font-size: 12px;
+  }
+
+  .dropdown-container-home {
+    flex-direction: column;
+    gap: 10px;
+  }
 }

@@ -11,3 +11,19 @@
 .details li {
   margin-bottom: 5px;
 }
+
+/* Smartphones */
+@media (max-width: 576px) {
+  .details h4 {
+    font-size: 14px; 
+  }
+
+  .details ul {
+    padding-left: 10px;
+  }
+
+  .details li {
+    font-size: 10px; 
+    margin-bottom: 4px; 
+  }
+}

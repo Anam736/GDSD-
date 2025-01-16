@@ -50,12 +50,12 @@ function AdditionalDetailsSection({ formData, handleChange }) {
         />
       </div>
       <div className="form-group">
-        <label htmlFor="distance-from-university">Distance from University (km)</label>
+        <label htmlFor="distance">Distance from University (km)</label>
         <input
           type="number"
-          id="distance-from-university"
-          name="distanceFromUniversity"
-          value={formData.distanceFromUniversity}
+          id="distance"
+          name="distance"
+          value={formData.distance}
           onChange={handleChange}
           placeholder="Enter distance from university in km"
         />

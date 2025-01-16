@@ -4,6 +4,12 @@ import "../styles/SearchContainerHome.css";
 const SearchContainerHome = ({ onGoToFilter }) => {
   const [minPrice, setMinPrice] = useState(0);
   const [maxPrice, setMaxPrice] = useState(9999);
+  const [distance, setDistance] = useState("");
+  const [size, setSize] = useState("");
+  const [available, setAvailable] = useState("");
+  const [furnished, setFurnished] = useState("");
+  const [isPopupOpen, setIsPopupOpen] = useState(false);
+  const [isLoggedIn, setIsLoggedIn] = useState(true);
   return (
     <div className="search-container-home">
       <p>
@@ -15,7 +21,9 @@ const SearchContainerHome = ({ onGoToFilter }) => {
           className="search-bar-home"
           placeholder="Start your own search..."
         />
-        <button className="search-btn-home" onClick={onGoToFilter}>Search</button>
+        <button className="search-btn-home" onClick={onGoToFilter}>
+          Search
+        </button>
       </div>
       <div className="dropdown-container-home">
         <div className="dropdown-container-home">
@@ -69,6 +77,85 @@ const SearchContainerHome = ({ onGoToFilter }) => {
           />
         </div>
       </div>
+      {isLoggedIn && (
+        <div className="filter-btn-row">
+          <button
+            className="apply-filters"
+            onClick={() => setIsPopupOpen(true)}
+          >
+            Apply more filters
+          </button>
+        </div>
+      )}
+      {(available !== "" || furnished !== "") && (
+        <div className="selectedAdvancedFilters">
+          <p>Selected advanced filters:</p>
+          {available !== "" && (
+            <div className="selectedAdvancedFilters">
+              <strong>Available: </strong> {available ? "Yes" : "No"}
+            </div>
+          )}
+          {furnished !== "" && (
+            <div className="selectedAdvancedFilters">
+              <strong>Furnished: </strong> {furnished ? "Yes" : "No"}
+            </div>
+          )}
+        </div>
+      )}
+      {isPopupOpen && (
+        <div className="popupOverlay">
+          <div className="popupContent">
+            <h2>Advanced Filters</h2>
+            <div>
+              <label>Available?</label>
+              <select
+                value={available === "" ? "" : available ? "Yes" : "No"}
+                onChange={(e) =>
+                  setAvailable(
+                    e.target.value === "Yes"
+                      ? true
+                      : e.target.value === "No"
+                      ? false
+                      : null
+                  )
+                }
+              >
+                <option value="" disabled>
+                  Choose an option
+                </option>
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+              </select>
+              <br />
+              <label>Furnished?</label>
+              <select
+                value={furnished === "" ? "" : furnished ? "Yes" : "No"}
+                onChange={(e) =>
+                  setFurnished(
+                    e.target.value === "Yes"
+                      ? true
+                      : e.target.value === "No"
+                      ? false
+                      : null
+                  )
+                }
+              >
+                <option value="" disabled>
+                  Choose an option
+                </option>
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+              </select>
+            </div>
+            <button
+              className="close-btn-popup"
+              onClick={() => setIsPopupOpen(false)}
+            >
+              Close
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
