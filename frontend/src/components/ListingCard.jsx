@@ -5,14 +5,14 @@ const ListingCard = ({ listing, onClick }) => {
   return (
     <section className="property-list">
       <div
-        onClick={onClick}
+        onClick={() => onClick(listing)}
         style={{
           cursor: "pointer",
         }}
       >
         <div className="property-card">
           <div className="property-img">
-            <img src="images/apartment1.jpeg" />
+            <img src={listing.media?.[0]?.path} />
             <div className="heart-icon">
               <svg
                 xmlns="http://www.w3.org/2000/svg"

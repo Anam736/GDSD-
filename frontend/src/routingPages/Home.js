@@ -27,8 +27,7 @@ function Home() {
       <DataInsights />
       <Testimonials />
       <ContactSection />
-      <Footer />
-      <Chatbox />;
+      <Footer />;
     </div>
   );
 }
