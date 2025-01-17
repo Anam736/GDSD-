@@ -22,13 +22,13 @@ public class User {
     private int unreadMessages;
     private Date doB;
     private String gender;
-    private Long contactNumber;
+    private String contactNumber;
     private String studyProgram;
     private int semester;
     private int matNr;
     private String roomType;
     private String budget;
-    private Boolean smoking;
+    private String smoking;
     private String pets;
     private String roomateGender;
 
@@ -130,11 +130,11 @@ public class User {
         this.gender = gender;
     }
     
-    public Long getContactNumber() {
+    public String getContactNumber() {
         return contactNumber;
     }
 
-    public void setContactNumber(Long contactNumber) {
+    public void setContactNumber(String contactNumber) {
         this.contactNumber = contactNumber;
     }
     
@@ -178,11 +178,11 @@ public class User {
         this.budget = budget;
     }
     
-    public Boolean getSmoking() {
+    public String getSmoking() {
         return smoking;
     }
 
-    public void setSmoking(Boolean smoking) {
+    public void setSmoking(String smoking) {
         this.smoking = smoking;
     }
     
