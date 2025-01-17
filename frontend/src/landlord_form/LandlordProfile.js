@@ -1,55 +1,65 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import "./LandlordProfile.css";
+import Footer from "../footer";
+import Header from "../header";
+import { useNavigate } from "react-router-dom";
 
 const LandlordProfile = () => {
-  const handleProfilePictureClick = () => {
-    document.getElementById("fileInput").click();
+  const [user, setUser] = useState("");
+
+  const fetchUser = async () => {
+    const response = await fetch("/api/users/get?username=" + sessionStorage.getItem("username"));
+    if(!response.ok) {
+      throw new Error("Error loading user");
+    }
+    const data = await response.json();
+    setUser(data);
   };
 
+  useEffect(() => {
+    fetchUser();
+  }, [])
+
+  const navigate = useNavigate();
+
+  const goToLandlordForm = () => navigate("/landlordForm");
+
   return (
-    <div className="landlord-container">
+    <div>
+      <Header />
+      <div className="landlord-container">
+      
       <div className="landlord-header">
-        <div className="landlord-avatar" onClick={handleProfilePictureClick}>
+        <div className="landlord-avatar">
           <img src="" alt="Profile" />
         </div>
-        <input
-          type="file"
-          id="fileInput"
-          style={{ display: "none" }}
-          accept="image/*"
-        />
         <div className="landlord-details">
-          <h2>Last name, First name</h2>
+          <h2>{user.lastName}, {user.firstName}</h2>
           <p>Landlord</p>
-          <p>Member since May 2024</p>
+          <p>Member since January 2025</p>
           <div className="landlord-review">
             ★★★★☆ <span>(4.6 / 5 from 77 Reviews)</span>
           </div>
         </div>
+        <button className="edit-button" onClick={goToLandlordForm}>Edit</button>
       </div>
 
-      <div className="landlord-buttons">
-        <button className="favorites-button">Posted Apartments</button>
-        <button className="compare-button">Review</button>
-        <button className="report-button">Report</button>
-      </div>
+        <div className="landlord-content">
+          <div className="landlord-box">
+            <h3>Personal Information</h3>
+            <p>Date of Birth: {user.doB}</p>
+            <p>Gender: {user.gender}</p>
+            <p>Contact Number: {user.contactNumber}</p>
+            <p>E-Mail Address: {user.email}</p>
+          </div>
 
-      <div className="landlord-content">
-        <div className="landlord-box">
-          <h3>Personal Information</h3>
-          <p>Name: Last name, First name</p>
-          <p>Date of Birth:</p>
-          <p>Gender:</p>
-          <p>Contact Number:</p>
-          <p>E-Mail Address:</p>
-        </div>
-
-        <div className="landlord-box">
-          <h3>Documents Uploaded</h3>
-          <p>Apartment_1.jpg</p>
-          <p>Certificate.pdf</p>
+          <div className="landlord-box">
+            <h3>Documents Uploaded</h3>
+            <p>Certificate.pdf</p>
+          </div>
         </div>
       </div>
+      <Footer />
     </div>
   );
 };
