@@ -3,6 +3,7 @@ import "./StudentProfile.css";
 import Footer from "../footer";
 import Header from "../header";
 import { useNavigate } from "react-router-dom";
+import Disclaimer from '../components/Disclaimer';
 
 const StudentProfile = () => {
 
@@ -27,6 +28,7 @@ const StudentProfile = () => {
 
   return (
     <div>
+      <Disclaimer />
       <Header />
       <div className="profile-container">
         <div className="profile-header">

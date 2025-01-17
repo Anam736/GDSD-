@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import "./profile_form.css";
 import Footer from "../footer";
 import Header from "../header";
+import Disclaimer from '../components/Disclaimer';
 import { useNavigate } from "react-router-dom";
 
 function ProfileForm() {
@@ -133,6 +134,7 @@ function ProfileForm() {
 
   return (
     <div>
+      <Disclaimer />
       <Header />
       <div className="profile-form-container">
         <div className="profile-sidebar">

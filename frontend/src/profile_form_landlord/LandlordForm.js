@@ -3,6 +3,7 @@ import "./LandlordForm.css";
 import Footer from "../footer";
 import Header from "../header";
 import { useNavigate } from "react-router-dom";
+import Disclaimer from '../components/Disclaimer';
 
 function LandlordForm() {
 
@@ -111,6 +112,7 @@ function LandlordForm() {
 
   return (
     <div>
+      <Disclaimer />
       <Header />
       <div className="landlord-profile-form-container">
         <div className="landlord-sidebar">
