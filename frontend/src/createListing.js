@@ -8,6 +8,7 @@ import DescriptionSection from './components/DescriptionSection';
 import PriceSection from './components/PriceSection';
 import DocumentUploadSection from './components/DocumentUploadSection';
 import ActionButtons from './components/ActionButtons';
+import Disclaimer from './components/Disclaimer';
 import Footer from "./footer";
 import Header from "./header";
 
@@ -86,6 +87,7 @@ function CreateListing() {
 
   return (
     <main>
+      <Disclaimer />
       <Header />
       <form onSubmit={handleSubmit} className="container">
         <div className="scrollable-container">
