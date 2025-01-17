@@ -62,10 +62,8 @@ const Header = () => {
   const goToLogin = () => navigate("/login");
   const goToRegister = () => navigate("/register");
   const goToCreateListing = () => navigate("/createListing");
-
-  const goToCreateListing = () => {
-    navigate("/createListing");
-  }
+  const goToLandlordProfile = () => navigate("/landlordProfile");
+  const goToStudentProfile = () => navigate("/studentProfile");
 
   return (
     <nav className="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
@@ -108,8 +106,8 @@ const Header = () => {
 
           {/* Icon Section */}
           <div className="d-flex align-items-center me-3">
-            <i className="bi bi-flag fs-5 mx-2" onClick={goToAdminDash}></i>
-            <i className="bi bi-plus-circle-fill fs-5 mx-2" onClick={goToCreateListing}></i>
+            <i className="bi bi-flag fs-5 mx-2"></i>
+            <i className="bi bi-plus-circle-fill fs-5 mx-2"></i>
             <i className="bi bi-calendar fs-5 mx-2"></i>
             <i className="bi bi-envelope-fill fs-5 mx-2"></i>
             <div className="position-relative mx-2">
