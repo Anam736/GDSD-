@@ -122,7 +122,7 @@ public class ListingController {
 
     @GetMapping
     public ResponseEntity<List<Listing>> getAllListings() {
-        List<Listing> listings = listingService.findAllListings();
+        List<Listing> listings = listingService.getApprovedListings();
         return ResponseEntity.ok(listings);
     }
 

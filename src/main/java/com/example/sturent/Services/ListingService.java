@@ -67,4 +67,8 @@ public class ListingService {
         return listingRepository.findByApprovedFalse();
     }
 
+    public List<Listing> getApprovedListings() {
+        return listingRepository.findByApprovedTrue();
+    }
+
 }
