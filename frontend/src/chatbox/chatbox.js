@@ -22,7 +22,13 @@ const Chatbox = () => {
     const toggleTranslation = () => {
         setTranslateEnabled((prev) => !prev);
     };
-
+    const chatBackgroundStyle = {
+        backgroundImage: "url('/images/chat_2.png')",
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+        backgroundRepeat: "no-repeat",
+      
+      };
     const translateMessage = async (originalText) => {
         try {
             const response = await fetch("/translate", {
@@ -341,13 +347,17 @@ const Chatbox = () => {
             {isOpen && isLoggedIn && (
                 <div className={styles.chatContainer}>
                     <div className={styles.header}>
-                        <h4>Chat</h4>
-                        <button className={styles.closeButton} onClick={toggleChatbox}>
+                        <div>Chat</div>
+                        <button className={styles.closeButton} onClick={toggleChatbox}>X
                         </button>
                     </div>
                     <div className={styles.mainContent}>
                         <div className={styles.sidebar}>
-                            <h5>Users</h5>
+                            {/* <h5>Users</h5> */}
+                            <div className={styles.chatHeader}>
+                                Users
+                            </div>
+
                             {users.length > 0 && (
                                 <ul>
                                     {users.map((user) => (
@@ -356,7 +366,7 @@ const Chatbox = () => {
                                             onClick={() => handleRecipientSelect(user.username)}
                                             className={
                                                 selectedUser === user.username ? styles.active : ""
-                                        }>
+                                            }>
                                             {user.username}
                                         </li>
                                     ))}
@@ -368,11 +378,13 @@ const Chatbox = () => {
                                 {translateEnabled ? "Deactivate Translation" : "Activate Translation"}
                             </button>
                         </div>
-                        <div className={styles.messages}>
+                        <div className={styles.messages} style={chatBackgroundStyle}>
                             {!selectedUser && <p>Choose a User to start</p>}
                             {selectedUser && (
                                 <div className={styles.privateChat}>
-                                    <h5>Chat with {selectedUser}</h5>
+                                    <div className={styles.chatHeader}>
+                                        Chat with {selectedUser}
+                                    </div>
                                     <div className={styles.messagesContent}>
                                         {privateMessages[selectedUser] &&
                                             privateMessages[selectedUser].map((msg) => (
@@ -383,11 +395,17 @@ const Chatbox = () => {
                                                             ? styles.userMessage
                                                             : styles.otherMessage
                                                     }>
-                                                    <strong>{msg.sender}</strong>: {
-                                                    (translateEnabled && msg.translatedContent)
-                                                        ? msg.translatedContent
-                                                        : msg.content
-                                                }
+                                                    <div className={styles.messageContent}>
+                                                        {/* <strong>{msg.sender}</strong>: */}
+                                                        {
+                                                            (translateEnabled && msg.translatedContent)
+                                                                ? msg.translatedContent
+                                                                : msg.content
+                                                        }
+                                                    </div>
+                                                    <div className={styles.timestamp}>
+                                                        {new Date(msg.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                                                    </div>
                                                 </div>
                                             ))
                                         }
