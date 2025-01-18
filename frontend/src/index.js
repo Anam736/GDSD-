@@ -11,7 +11,6 @@ import AdminListings from './Dashboard/Listings/AdminListings.js';
 import CreateListing from './createListing.js';
 import Login from './Login.js';
 import Register from './Register.js';
-import CreateListing from './createListing.js';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import "bootstrap-icons/font/bootstrap-icons.css";
 

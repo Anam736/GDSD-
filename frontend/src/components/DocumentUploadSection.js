@@ -1,7 +1,21 @@
-import React from "react";
+import React, { useState } from "react";
 import "../styles/DocumentUploadSection.css";
 
-function DocumentUploadSection({ handleFileChange, files }) {
+function DocumentUploadSection({ handleFileChange, files, handleRemoveFile }) {
+  const [previewSrc, setPreviewSrc] = useState(null);
+  const [previewType, setPreviewType] = useState(null);
+
+  const handlePreview = (file) => {
+    const fileUrl = URL.createObjectURL(file);
+    setPreviewSrc(fileUrl);
+    setPreviewType(file.type === "application/pdf" ? "pdf" : "docx");
+  };
+
+  const closePreview = () => {
+    setPreviewSrc(null);
+    setPreviewType(null);
+  };
+
   return (
     <div className="section document-upload-section">
       <h2 className="section-title">Upload Documents</h2>
@@ -9,7 +23,6 @@ function DocumentUploadSection({ handleFileChange, files }) {
       {/* Upload Box */}
       <label htmlFor="document-upload" className="upload-label">
         <div className="upload-box">
-          {/* File Input Hidden */}
           <input
             type="file"
             id="document-upload"
@@ -19,7 +32,6 @@ function DocumentUploadSection({ handleFileChange, files }) {
             multiple
           />
 
-          {/* Upload Icon and Text */}
           <div className="upload-icon">
             <i className="bi bi-upload"></i>
           </div>
@@ -33,13 +45,31 @@ function DocumentUploadSection({ handleFileChange, files }) {
 
       {/* Display Selected Files */}
       {files.length > 0 && (
-        <div className="selected-files ">
-          <div class="heading">Selected Files:</div>
-          <ul>
+        <div className="selected-files">
+          <div className="heading">Selected Files:</div>
+          <div className="preview-container">
             {files.map((file, index) => (
-              <li key={index}>{file.name}</li>
+              <div key={index} className="preview-item">
+                <span className="remove-btn" onClick={() => handleRemoveFile(index)}>&times;</span>
+                <div className="file-preview" onClick={() => handlePreview(file)}>
+                  <i className="bi bi-file-earmark-text"></i>
+                  <p>{file.name}</p>
+                </div>
+              </div>
             ))}
-          </ul>
+          </div>
+        </div>
+      )}
+
+      {/* Fullscreen Preview Modal */}
+      {previewSrc && (
+        <div className="preview-modal" onClick={closePreview}>
+          <span className="close-btn">&times; Close</span>
+          {previewType === "pdf" ? (
+            <iframe src={previewSrc} className="fullscreen-preview" title="PDF Preview" style={{ width: "90%", height: "90%", display: "block", margin: "auto" }}></iframe>
+          ) : (
+            <p className="fullscreen-preview">Document preview is not available. Download to view.</p>
+          )}
         </div>
       )}
     </div>
@@ -47,3 +77,55 @@ function DocumentUploadSection({ handleFileChange, files }) {
 }
 
 export default DocumentUploadSection;
+
+
+
+// import React from "react";
+// import "../styles/DocumentUploadSection.css";
+
+// function DocumentUploadSection({ handleFileChange, files }) {
+//   return (
+//     <div className="section document-upload-section">
+//       <h2 className="section-title">Upload Documents</h2>
+
+//       {/* Upload Box */}
+//       <label htmlFor="document-upload" className="upload-label">
+//         <div className="upload-box">
+//           {/* File Input Hidden */}
+//           <input
+//             type="file"
+//             id="document-upload"
+//             accept=".pdf, .docx"
+//             style={{ display: "none" }}
+//             onChange={handleFileChange}
+//             multiple
+//           />
+
+//           {/* Upload Icon and Text */}
+//           <div className="upload-icon">
+//             <i className="bi bi-upload"></i>
+//           </div>
+//           <p>Choose Files</p>
+//           <p>(Or Drag and Drop)</p>
+//         </div>
+//       </label>
+
+//       {/* Allowed File Types */}
+//       <p className="file-types">Allowed file types: .pdf, .docx</p>
+
+//       {/* Display Selected Files */}
+//       {files.length > 0 && (
+//         <div className="selected-files ">
+//           <div class="heading">Selected Files:</div>
+//           <ul>
+//             {files.map((file, index) => (
+//               <li key={index}>{file.name}</li>
+//             ))}
+//           </ul>
+//         </div>
+//       )}
+//     </div>
+//   );
+// }
+
+// export default DocumentUploadSection;

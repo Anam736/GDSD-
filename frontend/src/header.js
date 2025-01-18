@@ -61,7 +61,7 @@ const Header = () => {
   const goToAdminDash = () => navigate("/admin");
   const goToLogin = () => navigate("/login");
   const goToRegister = () => navigate("/register");
-  const goToCreateListing = () => navigate("/createListing");
+  // const goToCreateListing = () => navigate("/createListing");
 
   const goToCreateListing = () => {
     navigate("/createListing");
