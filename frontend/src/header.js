@@ -148,12 +148,12 @@ const Header = () => {
                 </>
               ) : userType === "student" ? (
                 <>
-                  <button className="btn btn-primary btn-sm me-2" onClick={goToUserProfile}>Profile</button>
+                  <button className="btn btn-primary btn-sm me-2" onClick={goToUserProfile}>{username}</button>
                   <button className="btn btn-outline-secondary btn-sm" onClick={handleLogout}>Logout</button>
                 </>
               ) : userType === "landlord" ? (
                 <>
-                  <button className="btn btn-primary btn-sm me-2" onClick={goToLandlordProfile}>Profile</button>
+                  <button className="btn btn-primary btn-sm me-2" onClick={goToLandlordProfile}>{username}</button>
                   <button className="btn btn-outline-secondary btn-sm" onClick={handleLogout}>Logout</button>
                 </>
               ): null

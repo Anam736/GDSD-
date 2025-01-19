@@ -48,6 +48,30 @@ public class Listing {
     @JoinColumn(name = "listing_id")
     private Set<Media> media;
 
+    public Listing() {
+        
+    }
+
+    public Listing(String title, String subtitle, String description, Float price, Boolean available, Boolean approved,
+                   Float size, Float distance, Boolean furnished, String landlordUsername, int buildYear, 
+                   String furtherFeatures, int numberRooms, String typeHeating, Date publishedDate) {
+        this.title = title;
+        this.subtitle = subtitle;
+        this.description = description;
+        this.price = price;
+        this.available = available;
+        this.approved = approved;
+        this.size = size;
+        this.distance = distance;
+        this.furnished = furnished;
+        this.landlordUsername = landlordUsername;
+        this.buildYear = buildYear;
+        this.furtherFeatures = furtherFeatures;
+        this.numberRooms = numberRooms;
+        this.typeHeating = typeHeating;
+        this.publishedDate = publishedDate;
+    }
+
 
     public Long getListingID() {
         return listingID;
