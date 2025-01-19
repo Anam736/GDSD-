@@ -27,6 +27,10 @@ function Register() {
     const selectedUserType = userType.student ? 'student' : userType.landlord ? 'landlord' : '';
 
     try {
+      if(userType.student && !email.endsWith(".hs-fulda.de")) {
+        alert("Only Students from the Hochschule Fulda are allowed to register. Please enter a valid Hochschule Email.");
+        return;
+      }
       const encoder = new TextEncoder();
       const data = encoder.encode(password);
       const hashBuffer = await crypto.subtle.digest("SHA-256", data);
