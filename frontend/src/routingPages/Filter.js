@@ -1,6 +1,6 @@
 import './Filter.css';
 import Listings from '../components/Listings';
-import Header from '../components/Header';
+import Header from '../header.js';
 import Footer from '../components/Footer';
 import Disclaimer from '../components/Disclaimer';
 

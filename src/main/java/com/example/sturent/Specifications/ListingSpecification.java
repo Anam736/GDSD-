@@ -73,4 +73,8 @@ public class ListingSpecification {
     public static Specification<Listing> isFurnished(Boolean furnished) {
         return (root, query, criteriaBuilder) -> criteriaBuilder.equal(root.get("furnished"), furnished);
     }
+
+    public static Specification<Listing> isApproved() {
+        return (root, query, criteriaBuilder) -> criteriaBuilder.equal(root.get("approved"), true);
+    }
 }
