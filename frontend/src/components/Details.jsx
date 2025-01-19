@@ -1,25 +1,29 @@
 import React from "react";
 import "../styles/Details.css";
 
-const Details = () => {
+const Details = (listing) => {
   return (
     <div className="details">
-      <h4>WG-Details</h4>
+      <h4>Details</h4>
       <p>
-        <strong>The WG:</strong>
         <ul>
-          <li>31m² Zimmer in 4er WG</li>
-          <li>4-person shared flat (1 woman and 2 men)</li>
-          <li>Resident age: 22 to 28 years</li>
-          <li>Smoking allowed on the balcony</li>
-          <li>Student shared apartment, mixed shared apartment</li>
-          <li>Language(s): German, English, Spanish</li>
+          <li>Is currently available: {listing.available}</li>
+          <li>Distance to the Hochschule: {listing.distance}</li>
+          <li>Number of rooms: {listing.numberRooms}</li>
+          <li>Type of heating: {listing.typeHeating}</li>
+          <li>Build in the year: {listing.buildyear}</li>
         </ul>
       </p>
       <p>
-        <strong>We are looking for:</strong>
+        <strong>Description:</strong>
         <ul>
-          <li>Gender irrelevant between 22 and 38 years</li>
+          <li>{listing.description}</li>
+        </ul>
+      </p>
+      <p>
+        <strong>Additional Details:</strong>
+        <ul>
+          <li>{listing.furtherFeatures}</li>
         </ul>
       </p>
     </div>

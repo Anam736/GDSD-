@@ -1,5 +1,10 @@
 .footer {
-  border-top: 1px solid #ddd;
+  position: fixed;   
+  left: 0;          
+  bottom: 0;         
+  width: 100%;       
+  border-top: 1px solid #ddd; 
+ 
 }
 
 .footer-link {
@@ -13,6 +18,7 @@
 .footer-link:hover {
   color: #007bff;
 }
+
 .col-auto {
   padding-left: 30px;
   padding-right: 30px;

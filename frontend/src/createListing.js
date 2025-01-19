@@ -8,7 +8,9 @@ import DescriptionSection from './components/DescriptionSection';
 import PriceSection from './components/PriceSection';
 import DocumentUploadSection from './components/DocumentUploadSection';
 import ActionButtons from './components/ActionButtons';
-import { useNavigate } from "react-router-dom";
+import Disclaimer from './components/Disclaimer';
+import Footer from "./footer";
+import Header from "./header";
 
 function CreateListing() {
   const [formData, setFormData] = useState({
@@ -23,11 +25,9 @@ function CreateListing() {
     files: [],
     isAvailable: false,
     roomSize: '',
-    distanceFromUniversity: '',
+    distance: '',
     isFurnished: false,
   });
-
-  const navigate = useNavigate();
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -45,18 +45,50 @@ function CreateListing() {
     }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async(e) => {
     e.preventDefault();
-    navigate("/");
-    // Here you would send the formData to the backend (e.g., via fetch or axios)
     console.log(formData);
-  };
+    const formDataToSend = new FormData();
 
+    // Append text fields
+    for (const key in formData) {
+      if (key !== "files") {
+        formDataToSend.append(key, formData[key]);
+      }
+    }
+  
+    // Append files
+    formData.files.forEach((file) => {
+      formDataToSend.append("files", file);
+    });
+  
+    try {
+      // Send to Backend
+      const response = await fetch("http://localhost:8080/api/listings", {
+        method: "POST",
+        body: formDataToSend,
+      });
+  
+      if (response.ok) {
+        const result = await response.json();
+        console.log("Listing created successfully:", result);
+        alert("Listing created successfully!");
+      } else {
+        console.error("Failed to create listing:", response.statusText);
+        alert("Failed to create listing. Please try again.");
+      }
+    } catch (error) {
+      console.error("Error connecting to backend:", error);
+      alert("An error occurred while creating the listing.");
+    }
+  };
  
   
 
   return (
     <main>
+      <Disclaimer />
+      <Header />
       <form onSubmit={handleSubmit} className="container">
         <div className="scrollable-container">
           <div className="create-new-listing">
@@ -66,7 +98,8 @@ function CreateListing() {
             <TitleSection formData={formData} handleChange={handleChange} />
 
             {/* Media Upload Section */}
-            <MediaUploadSection handleFileChange={handleFileChange} />
+            <MediaUploadSection
+            handleFileChange={handleFileChange} files={formData.files}/>
 
             {/* Additional Listing Details */}
             <AdditionalDetailsSection formData={formData} setFormData={setFormData} handleChange={handleChange} />
@@ -81,13 +114,16 @@ function CreateListing() {
             <PriceSection formData={formData} handleChange={handleChange} />
 
             {/* Document Upload Section */}
-            <DocumentUploadSection handleFileChange={handleFileChange} />
-
+            <DocumentUploadSection
+  handleFileChange={handleFileChange}
+  files={formData.files}
+/>
             {/* Action Buttons */}
             <ActionButtons />
           </div>
         </div>
       </form>
+      <Footer />
     </main>
   );
 }

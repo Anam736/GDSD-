@@ -3,16 +3,18 @@ package com.example.sturent.Controller;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.messaging.handler.annotation.MessageMapping;
 import org.springframework.messaging.handler.annotation.Payload;
-import org.springframework.messaging.handler.annotation.SendTo;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
-import org.springframework.messaging.simp.SimpMessageHeaderAccessor;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
 import com.example.sturent.Entities.ChatMessage;
+import com.example.sturent.Entities.User;
 import com.example.sturent.Repositories.ChatMessageRepository;
+import com.example.sturent.Services.UserService;
 
+import java.util.Optional;
 import java.util.List;
+
 
 @Controller
 @RestController
@@ -21,6 +23,9 @@ public class ChatController {
 
     @Autowired
     private ChatMessageRepository chatMessageRepository;
+
+    @Autowired
+    private UserService userService;
 
     @Autowired
     private SimpMessagingTemplate messagingTemplate;
@@ -34,6 +39,11 @@ public class ChatController {
             // Öffentliche Nachricht, falls benötigt
             messagingTemplate.convertAndSend("/topic/public", chatMessage);
         } else {
+            Optional<User> receiverUser = userService.findUserByUsername(chatMessage.getReceiver());
+            receiverUser.ifPresent(user -> {
+                user.setUnreadMessages(user.getUnreadMessages() + 1);
+                userService.saveUser(user);
+            });
             // Private Nachricht: Sende an ein spezifisches Thema basierend auf dem Empfängernamen
             messagingTemplate.convertAndSend("/topic/messages/" + chatMessage.getReceiver(), chatMessage);
         }
@@ -53,7 +63,8 @@ public class ChatController {
 
     @GetMapping("/history/private")
     public List<ChatMessage> getPrivateChatHistory(@RequestParam String user1, @RequestParam String user2) {
-        return chatMessageRepository.findTop100BySenderAndReceiverOrSenderAndReceiverOrderByTimestampAsc(
+        List<ChatMessage> privateHistory = chatMessageRepository.findTop100BySenderAndReceiverOrSenderAndReceiverOrderByTimestampAsc(
                 user1, user2, user2, user1);
+        return privateHistory;
     }
 }

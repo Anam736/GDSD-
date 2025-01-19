@@ -43,11 +43,24 @@
 }
 
 /* File Type Information */
-
-
-/* Selected File Display */
-.selected-file {
-  margin-top: 10px;
+.file-types{
   font-size: 14px;
-  color: #555;
+}
+
+
+.selected-files {
+  margin-top: 10px;
+ 
+}
+.heading{
+  background-color: #f4f4f4;
+}
+.selected-files ul {
+  list-style-type: none;
+  padding: 0;
+}
+
+.selected-files li {
+  margin-bottom: 5px;
+  font-size: 10px;
 }

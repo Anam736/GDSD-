@@ -7,6 +7,7 @@ import com.example.sturent.Entities.User;
 import com.example.sturent.Repositories.UserRepository;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class UserService {
@@ -50,4 +51,19 @@ public class UserService {
         userRepository.save(user4);
     }
 
+    public Optional<User> findUserByUsername(String username) {
+        return userRepository.findByUsername(username);
+    }
+    
+    public boolean resetUnreadMessages(String username) {
+        Optional<User> userOptional = userRepository.findByUsername(username);
+
+        if (userOptional.isPresent()) {
+            User user = userOptional.get();
+            user.setUnreadMessages(0);
+            userRepository.save(user);
+            return true;
+        }
+        return false;
+    }
 }

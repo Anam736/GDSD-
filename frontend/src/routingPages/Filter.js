@@ -8,9 +8,9 @@ function Filter() {
   return (
     <div className="Filter">
       <Disclaimer/>
-      <Header/>
+      <Header />
       <Listings/>
-      <Footer/>
+      <Footer />
     </div>
   );
 }

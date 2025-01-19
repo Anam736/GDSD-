@@ -1,0 +1,95 @@
+.profile-container {
+  width: 80%;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  background-color: #f9f9f9;
+  border-radius: 8px;
+  padding-bottom: 50px;
+}
+
+.profile-header {
+  text-align: center;
+  position: relative;
+}
+
+.profile-avatar {
+  display: inline-block;
+  cursor: pointer;
+  margin-bottom: 10px;
+}
+
+.profile-avatar img {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  background-color: #ccc;
+}
+
+.profile-details {
+  margin-top: 10px;
+}
+
+.profile-details h2 {
+  margin: 5px 0;
+  font-size: 1.5rem;
+}
+
+.profile-details p {
+  margin: 2px 0;
+  color: #555;
+}
+
+.profile-review {
+  margin-top: 5px;
+  font-size: 1rem;
+  color: #333;
+}
+
+.edit-button {
+  position: absolute;
+  top: 140px;
+  right: 20px;
+  padding: 8px 16px;
+  border: 1px solid #ccc;
+  background-color: transparent;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.profile-buttons {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-top: 20px;
+}
+
+.favorites-button,
+.compare-button {
+  width: 150px;
+  margin-bottom: 10px;
+  padding: 10px;
+  font-size: 1rem;
+  border: none;
+  background-color: #d3d3d3; /* Grey color */
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.profile-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start; /* Align content closer to the left */
+  margin-top: 20px;
+}
+
+.profile-box {
+  width: 70%; /* Wider box to move closer to buttons */
+  border: 1px solid #ddd;
+  padding: 20px;
+  margin-bottom: 20px;
+  background-color: #d3d3d3; /* Grey color */
+  border-radius: 8px;
+  margin-left: 170px; /* Position boxes closer to buttons */
+}

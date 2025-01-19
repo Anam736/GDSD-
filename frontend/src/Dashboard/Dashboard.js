@@ -1,10 +1,10 @@
 import React from "react";
-import "./Listings/AdminListings.css";
-import Header from '../components/Header';
-import Footer from '../components/Footer';
+import Header from '../components/Header.jsx';
+import Footer from '../components/Footer.jsx';
 import Disclaimer from '../components/Disclaimer';
 import Chatbox from "../chatbox/chatbox";
 import { useNavigate } from "react-router-dom";
+import "./Listings/AdminListings.css";
 
 const Dashboard = () => {
   const navigate = useNavigate();
@@ -14,20 +14,27 @@ const Dashboard = () => {
   };
 
   return (
-    <div className="admin-listings">
+    <div>
       <Disclaimer />
       <Header />
-      <div className="tabs">
-        <button className="tab">Students</button>
-        <button className="tab">Landlords</button>
-        <button className="tab" onClick={goToAdminListings}>Listings</button>
-      </div>
-      <div className="search-bar">
-        <input type="text" placeholder="Search Entry..." />
-        <button>Search</button>
+      <div className="container my-4">
+        <div className="nav nav-tabs mb-3">
+          <button className="tab">Students</button>
+          <button className="tab">Landlords</button>
+          <button className="tab" onClick={goToAdminListings}>Listings</button>
+        </div>
+
+        <div className="input-group mb-4">
+          <input
+            type="text"
+            className="form-control"
+            placeholder="Search Entry..."
+          />
+          <button className="btn btn-secondary">Search</button>
+        </div>
+        
       </div>
       <Footer />
-      <Chatbox />;
     </div>
   );
 };

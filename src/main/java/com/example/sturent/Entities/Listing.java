@@ -31,6 +31,16 @@ public class Listing {
 
     private Boolean furnished;
 
+    private String landlordUsername;
+  
+    private int buildYear;
+
+    private String furtherFeatures;
+
+    private int numberRooms;
+
+    private String typeHeating;
+
     @Temporal(TemporalType.DATE)
     private Date publishedDate;
 
@@ -119,6 +129,14 @@ public class Listing {
         this.furnished = furnished;
     }
 
+    public String getLandlordUsername() {
+        return landlordUsername;
+    }
+
+    public void setLandlordUsername(String landlordUsername) {
+        this.landlordUsername = landlordUsername;
+    }
+
     public Date getPublishedDate() {
         return publishedDate;
     }
@@ -133,5 +151,37 @@ public class Listing {
 
     public void setMedia(Set<Media> media) {
         this.media = media;
+    }
+
+    public int getBuildYear() {
+        return buildYear;
+    }
+
+    public void setBuildYear(int buildYear) {
+        this.buildYear = buildYear;
+    }
+    
+    public String getFurtherFeatures() {
+        return furtherFeatures;
+    }
+
+    public void setFurtherFeatures(String furtherFeatures) {
+        this.furtherFeatures = furtherFeatures;
+    }
+
+    public int getNumberRooms() {
+        return numberRooms;
+    }
+
+    public void setNumberRooms(int numberRooms) {
+        this.numberRooms = numberRooms;
+    }
+
+    public String getTypeHeating() {
+        return typeHeating;
+    }
+
+    public void setTypeHeating(String typeHeating) {
+        this.typeHeating = typeHeating;
     }
 }
