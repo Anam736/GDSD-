@@ -31,6 +31,23 @@ function Register() {
         alert("Only Students from the Hochschule Fulda are allowed to register. Please enter a valid Hochschule Email.");
         return;
       }
+      const pwLength = password.length >= 12;
+      const pwLowerCase = /[a-z]/.test(password);
+      const pwUpperCase = /[A-Z]/.test(password);
+      const pwSpecialChar = /[!@#$%^&*(),.?":{}|<>]/.test(password);
+      if(!(pwLength && pwLowerCase && pwUpperCase && pwSpecialChar)) {
+        var alertText = "Please use a save password. Your chosen password:\n";
+        if(!pwLength) 
+          alertText = alertText + "- Isnt at least 12 characters long.\n"; 
+        if(!pwLowerCase)
+          alertText = alertText + "- Doesnt contain a lowercase character.\n";
+        if(!pwUpperCase)
+          alertText = alertText + "- Doesnt contain an uppercase character.\n";
+        if(!pwSpecialChar)
+          alertText = alertText + "- Doesnt contain a special character.\n";
+        alert(alertText);
+        return;
+      }
       const encoder = new TextEncoder();
       const data = encoder.encode(password);
       const hashBuffer = await crypto.subtle.digest("SHA-256", data);

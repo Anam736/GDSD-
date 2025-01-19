@@ -20,6 +20,8 @@ const Header = () => {
   }, [userType]);
 
   const fetchUsers = async () => {
+    if(sessionStorage.getItem("userType") === null)
+      return;
     try {
       const response = await fetch("/api/users/get?username=" +  username);
       if (!response.ok) {
