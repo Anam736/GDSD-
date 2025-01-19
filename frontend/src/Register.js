@@ -60,11 +60,11 @@ function Register() {
   };
 
   const handleUserTypeChange = (event) => {
-    const { name, checked } = event.target;
-    setUserType((prevState) => ({
-      ...prevState,
-      [name]: checked
-    }));
+    const { name } = event.target;
+    setUserType({
+      student: name  === "student",
+      landlord: name === "landlord",
+    });
   };
 
   return (
