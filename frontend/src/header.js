@@ -20,6 +20,8 @@ const Header = () => {
   }, [userType]);
 
   const fetchUsers = async () => {
+    if(sessionStorage.getItem("userType") === null)
+      return;
     try {
       const response = await fetch("/api/users/get?username=" +  username);
       if (!response.ok) {
@@ -68,6 +70,7 @@ const Header = () => {
   const goToCreateListing = () => navigate("/createListing");
   const goToUserProfile = () => navigate("/studentProfile");
   const goToLandlordProfile = () => navigate("/landlordProfile");
+  const goToHome = () => navigate("/");
   // Logout function
   const handleLogout = () => {
     sessionStorage.removeItem("userType");
@@ -76,6 +79,7 @@ const Header = () => {
     setUserType(null);
     setIsLoggedIn(false);
     window.location.reload();
+    goToHome();
   };
 
   return (
@@ -104,7 +108,7 @@ const Header = () => {
         <div className="collapse navbar-collapse" id="navbarNav">
           <ul className="navbar-nav me-auto mb-2 mb-lg-0">
             <li className="nav-item">
-              <a className="nav-link active" aria-current="page" href="#home">Home</a>
+              <a className="nav-link active" aria-current="page" href="#home" onClick={goToHome}>Home</a>
             </li>
             <li className="nav-item">
               <a className="nav-link" href="#about">About</a>
