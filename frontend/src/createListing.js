@@ -11,8 +11,14 @@ import ActionButtons from './components/ActionButtons';
 import Disclaimer from './components/Disclaimer';
 import Footer from "./footer";
 import Header from "./header";
+import { useNavigate } from "react-router-dom";
 
 function CreateListing() {
+
+  const navigate = useNavigate();
+
+  const goToHome = () => navigate("/");
+
   const [formData, setFormData] = useState({
     mainTitle: '',
     subTitle: '',
@@ -72,7 +78,7 @@ function CreateListing() {
       if (response.ok) {
         const result = await response.json();
         console.log("Listing created successfully:", result);
-        alert("Listing created successfully!");
+        goToHome();
       } else {
         console.error("Failed to create listing:", response.statusText);
         alert("Failed to create listing. Please try again.");

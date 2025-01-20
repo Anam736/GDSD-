@@ -47,6 +47,29 @@ public class User {
         this.unreadMessages = unreadMessages;
     }
 
+    public User(String username, String firstName, String lastName, String password, String email, String userType,
+                int unreadMessages, Date doB, String gender, String contactNumber, String studyProgram, int semester,
+                int matNr, String roomType, String budget, String smoking, String pets, String roomateGender) {
+        this.username = username;
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.password = password;
+        this.email = email;
+        this.userType = userType;
+        this.unreadMessages = unreadMessages;
+        this.doB = doB;
+        this.gender = gender;
+        this.contactNumber = contactNumber;
+        this.studyProgram = studyProgram;
+        this.semester = semester;
+        this.matNr = matNr;
+        this.roomType = roomType;
+        this.budget = budget;
+        this.smoking = smoking;
+        this.pets = pets;
+        this.roomateGender = roomateGender;
+    }
+
     // Getter und Setter
 
     public Long getId() {
