@@ -20,6 +20,16 @@ public class Media {
     @Enumerated(EnumType.STRING)
     private MediaType mediaType;
 
+    public Media() {
+        
+    }
+
+    public Media(String name, String path, MediaType mediaType) {
+        this.name = name;
+        this.path = path;
+        this.mediaType = mediaType;
+    }
+
     // Getter und Setter
     public Long getId() {
         return id;
