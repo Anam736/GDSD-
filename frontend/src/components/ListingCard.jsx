@@ -12,7 +12,7 @@ const ListingCard = ({ listing, onClick }) => {
       >
         <div className="property-card">
           <div className="property-img">
-            <img src={listing.media?.[0]?.path} />
+          <img src={listing.media?.[0]?.path} />
             <div className="heart-icon">
               <svg
                 xmlns="http://www.w3.org/2000/svg"

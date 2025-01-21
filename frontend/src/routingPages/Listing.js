@@ -22,7 +22,7 @@ function Listing() {
   useEffect(() => {
     const getListing = async () => {
       try {
-        const response = await fetch('http://localhost:8080/api/listings/getListing?id=' + id);
+        const response = await fetch('/api/listings/getListing?id=' + id);
         if (response.ok) {
           const data = await response.json();
           setListing(data);
