@@ -19,7 +19,8 @@ function CreateListing() {
     furtherFeatures: '',
     description: '',
     price: '',
-    files: [],
+    mediaFiles: [], // Store images/videos separately
+    documentFiles: [], // Store documents separately
     isAvailable: false,
     roomSize: '',
     distance: '',
@@ -34,40 +35,60 @@ function CreateListing() {
     }));
   };
 
-  const handleFileChange = (e) => {
-    const newFiles = Array.from(e.target.files); // Convert FileList to array
+  const handleMediaFileChange = (e) => {
+    const newFiles = Array.from(e.target.files).filter(
+      (file) => file.type.startsWith("image/") || file.type.startsWith("video/")
+    );
     setFormData((prevData) => ({
       ...prevData,
-      files: [...prevData.files, ...newFiles], // Merge with existing files
-    }));
-  };
-  const handleRemoveFile = (index) => {
-    setFormData((prevData) => ({
-      ...prevData,
-      files: prevData.files.filter((_, i) => i !== index), // Remove selected file
+      mediaFiles: [...prevData.mediaFiles, ...newFiles],
     }));
   };
 
+  const handleDocumentFileChange = (e) => {
+    const newFiles = Array.from(e.target.files).filter(
+      (file) =>
+        file.type === "application/pdf" ||
+        file.type === "application/msword" ||
+        file.type === "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+    );
+    setFormData((prevData) => ({
+      ...prevData,
+      documentFiles: [...prevData.documentFiles, ...newFiles],
+    }));
+  };
+
+  const handleRemoveMediaFile = (index) => {
+    setFormData((prevData) => ({
+      ...prevData,
+      mediaFiles: prevData.mediaFiles.filter((_, i) => i !== index),
+    }));
+  };
+
+  const handleRemoveDocumentFile = (index) => {
+    setFormData((prevData) => ({
+      ...prevData,
+      documentFiles: prevData.documentFiles.filter((_, i) => i !== index),
+    }));
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     console.log(formData);
     const formDataToSend = new FormData();
 
-    // Append text fields
     for (const key in formData) {
-      if (key !== "files") {
+      if (key !== "mediaFiles" && key !== "documentFiles") {
         formDataToSend.append(key, formData[key]);
       }
     }
 
-    // Append files
-    formData.files.forEach((file) => {
+    const allFiles = [...formData.mediaFiles, ...formData.documentFiles];
+    allFiles.forEach((file) => {
       formDataToSend.append("files", file);
     });
 
     try {
-      // Send to Backend
       const response = await fetch("http://localhost:8080/api/listings", {
         method: "POST",
         body: formDataToSend,
@@ -87,44 +108,35 @@ function CreateListing() {
     }
   };
 
-
-
   return (
     <main>
       <form onSubmit={handleSubmit} className="container">
         <div className="scrollable-container">
           <div className="create-new-listing">
-            <h2 class="tag-align">Create your new Listing</h2>
+            <h2 className="tag-align">Create your new Listing</h2>
 
-            {/* Title Section */}
             <TitleSection formData={formData} handleChange={handleChange} />
-
-            {/* Media Upload Section */}
+            
             <MediaUploadSection
-              handleFileChange={handleFileChange}
-              files={formData.files}
-              handleRemoveFile={handleRemoveFile}
+              handleFileChange={handleMediaFileChange}
+              files={formData.mediaFiles}
+              handleRemoveFile={handleRemoveMediaFile}
             />
 
-
-            {/* Additional Listing Details */}
             <AdditionalDetailsSection formData={formData} setFormData={setFormData} handleChange={handleChange} />
 
-            {/* Facts Section */}
             <FactsSection formData={formData} handleChange={handleChange} />
 
-            {/* Description Section */}
             <DescriptionSection formData={formData} handleChange={handleChange} />
 
-            {/* Price Section */}
             <PriceSection formData={formData} handleChange={handleChange} />
 
-            {/* Document Upload Section */}
             <DocumentUploadSection
-              handleFileChange={handleFileChange}
-              files={formData.files}
+              handleFileChange={handleDocumentFileChange}
+              files={formData.documentFiles}
+              handleRemoveFile={handleRemoveDocumentFile}
             />
-            {/* Action Buttons */}
+            
             <ActionButtons />
           </div>
         </div>
@@ -134,18 +146,3 @@ function CreateListing() {
 }
 
 export default CreateListing;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
