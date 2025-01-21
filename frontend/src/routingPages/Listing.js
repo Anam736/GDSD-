@@ -45,9 +45,6 @@ function Listing() {
     <div className="Filter">
       <Disclaimer />
       <Header />
-      {isAdmin === false && (
-        <SearchContainer />
-      )}
       <div className="container-listing">
         <div className="left-section">
           <ProfileAndIcons />
