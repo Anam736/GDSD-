@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import './Login.css';  // Import the CSS file for styling
 import { useNavigate } from "react-router-dom";
 import Disclaimer from './components/Disclaimer';
+import CryptoJS from 'crypto-js';
 
 function Login() {
   const [username, setUsername] = useState('');
@@ -16,11 +17,7 @@ function Login() {
     event.preventDefault();
     console.log({ username, password, rememberMe });
     try {
-      const encoder = new TextEncoder();
-      const data = encoder.encode(password);
-      const hashBuffer = await crypto.subtle.digest("SHA-256", data);
-      const hashArray = Array.from(new Uint8Array(hashBuffer));
-      const hashPassword = hashArray.map(byte => byte.toString(16).padStart(2, "0")).join("");
+      const hashPassword = CryptoJS.SHA256(password).toString(CryptoJS.enc.Hex);
       const response = await fetch('/api/users/login', {
         method: 'POST', // Ensure POST method is specified
         headers: {
@@ -43,6 +40,7 @@ function Login() {
       console.log("Got token: " + token);
       sessionStorage.setItem("authToken", token);
       sessionStorage.setItem("userType", userType);
+      sessionStorage.setItem("username", username);
       navigate("/");
     } catch (error) {
       console.error('Error:', error);  // Log error to console

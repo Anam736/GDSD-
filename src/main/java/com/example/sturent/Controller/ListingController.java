@@ -9,7 +9,6 @@ import org.springframework.web.multipart.MultipartFile;
 import com.example.sturent.Entities.Listing;
 import com.example.sturent.Entities.Media;
 import com.example.sturent.Entities.MediaType;
-import com.example.sturent.Repositories.ListingRepository;
 import com.example.sturent.Services.ListingService;
 import com.example.sturent.Services.MediaService;
 
@@ -122,8 +121,18 @@ public class ListingController {
 
     @GetMapping
     public ResponseEntity<List<Listing>> getAllListings() {
-        List<Listing> listings = listingService.findAllListings();
+        List<Listing> listings = listingService.getApprovedListings();
         return ResponseEntity.ok(listings);
+    }
+
+    @GetMapping("/getListing")
+    public ResponseEntity<?> getListing(@RequestParam long id) {
+        try {
+            return ResponseEntity.ok(listingService.findListingById(id));
+        } catch (Exception e) {
+            e.printStackTrace();
+            return ResponseEntity.status(500).body("Error trying to find listing: " + e.getMessage());
+        }
     }
 
     @GetMapping("/search")
@@ -147,6 +156,17 @@ public class ListingController {
     @GetMapping("/pending")
     public ResponseEntity<List<Listing>> getPendingListings() {
         return ResponseEntity.ok(listingService.getPendingListings());
+    }
+
+    @GetMapping("/getLandlordListings")
+    public ResponseEntity<?> getLandlordListings(@RequestParam String username) {
+        try {
+            List<Listing> listings = listingService.findAllByLandlordUsername(username);
+            return ResponseEntity.ok(listings);
+        } catch(Exception e) {
+            e.printStackTrace();
+            return ResponseEntity.status(500).body("Error getting listing: " + e.getMessage());
+        }
     }
 
 }

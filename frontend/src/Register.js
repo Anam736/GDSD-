@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import './Register.css';  // Import the CSS for styling
 import { useNavigate } from "react-router-dom";
 import Disclaimer from './components/Disclaimer';
+import CryptoJS from 'crypto-js';
 
 function Register() {
   const [username, setUsername] = useState('');
@@ -27,11 +28,28 @@ function Register() {
     const selectedUserType = userType.student ? 'student' : userType.landlord ? 'landlord' : '';
 
     try {
-      const encoder = new TextEncoder();
-      const data = encoder.encode(password);
-      const hashBuffer = await crypto.subtle.digest("SHA-256", data);
-      const hashArray = Array.from(new Uint8Array(hashBuffer));
-      const hashPassword = hashArray.map(byte => byte.toString(16).padStart(2, "0")).join("");
+      if(userType.student && !email.endsWith(".hs-fulda.de")) {
+        alert("Only Students from the Hochschule Fulda are allowed to register. Please enter a valid Hochschule Email.");
+        return;
+      }
+      const pwLength = password.length >= 12;
+      const pwLowerCase = /[a-z]/.test(password);
+      const pwUpperCase = /[A-Z]/.test(password);
+      const pwSpecialChar = /[!@#$%^&*(),.?":{}|<>]/.test(password);
+      if(!(pwLength && pwLowerCase && pwUpperCase && pwSpecialChar)) {
+        var alertText = "Please use a save password. Your chosen password:\n";
+        if(!pwLength) 
+          alertText = alertText + "- Isnt at least 12 characters long.\n"; 
+        if(!pwLowerCase)
+          alertText = alertText + "- Doesnt contain a lowercase character.\n";
+        if(!pwUpperCase)
+          alertText = alertText + "- Doesnt contain an uppercase character.\n";
+        if(!pwSpecialChar)
+          alertText = alertText + "- Doesnt contain a special character.\n";
+        alert(alertText);
+        return;
+      }
+      const hashPassword = CryptoJS.SHA256(password).toString(CryptoJS.enc.Hex);
       const response = await fetch('/api/users/registration', {
         method: 'POST', // Ensure POST method is specified
         headers: {
@@ -41,7 +59,7 @@ function Register() {
           username: username,
           email: email,
           password: hashPassword,
-          userType: userType.student,
+          userType: selectedUserType,
         }),
       });
       if (!response.ok) { throw new Error('Network response was not ok'); }
@@ -60,11 +78,11 @@ function Register() {
   };
 
   const handleUserTypeChange = (event) => {
-    const { name, checked } = event.target;
-    setUserType((prevState) => ({
-      ...prevState,
-      [name]: checked
-    }));
+    const { name } = event.target;
+    setUserType({
+      student: name  === "student",
+      landlord: name === "landlord",
+    });
   };
 
   return (

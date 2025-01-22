@@ -9,7 +9,7 @@ const SearchContainerHome = ({ onGoToFilter }) => {
   const [available, setAvailable] = useState("");
   const [furnished, setFurnished] = useState("");
   const [isPopupOpen, setIsPopupOpen] = useState(false);
-  const [isLoggedIn, setIsLoggedIn] = useState(true);
+  const [isLoggedIn, setIsLoggedIn] = useState(sessionStorage.getItem("userType") !== null);
   return (
     <div className="search-container-home">
       <p>

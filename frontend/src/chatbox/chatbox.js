@@ -5,11 +5,9 @@ import { Client } from "@stomp/stompjs";
 
 const SOCKET_URL = "/wss";
 
-const Chatbox = () => {
-    const [isOpen, setIsOpen] = useState(false);
+const Chatbox = ({ loggedInUsername }) => {
     const [newMessage, setNewMessage] = useState("");
-    const [username, setUsername] = useState("");
-    const [isLoggedIn, setIsLoggedIn] = useState(false);
+    const [username, setUsername] = useState(loggedInUsername);
     const [error, setError] = useState("");
     const [users, setUsers] = useState([]);
     const [selectedUser, setSelectedUser] = useState(null);
@@ -18,17 +16,9 @@ const Chatbox = () => {
     const messagesEndRef = useRef(null);
     const stompClientRef = useRef(null);
 
-    // Helper function to toggle chatbox
-    const toggleChatbox = () => {
-        setIsOpen((prev) => !prev);
-        if (!isOpen) {
-            fetchUsers();
-        }
-    };
-
     // Helper function to send a message
     const handleSendMessage = (receiver = null) => {
-        if (newMessage.trim() && isLoggedIn && receiver) {
+        if (newMessage.trim() && receiver) {
             const message = {
                 content: newMessage,
                 sender: username,
@@ -46,18 +36,6 @@ const Chatbox = () => {
     const handleKeyDown = (e, receiver = null) => {
         if (e.key === "Enter") {
             handleSendMessage(receiver);
-        }
-    };
-
-    // Helper function to select username
-    const handleUsernameSelect = (selectedUsername) => {
-        if (selectedUsername) {
-            console.log(`Username selected: ${selectedUsername}`);
-            setUsername(selectedUsername);
-            setIsLoggedIn(true);
-            initializeWebSocket(selectedUsername);
-        } else {
-            setError("Please choose a valid username.");
         }
     };
 
@@ -149,9 +127,7 @@ const Chatbox = () => {
             }
             const data = await response.json();
             console.log("Raw user data:", data);
-            const filteredUsers = isLoggedIn
-                ? data.filter((user) => user.username !== username)
-                : data;
+            const filteredUsers = data.filter((user) => user.username !== username)
             setUsers(filteredUsers);
             console.log("Users fetched:", filteredUsers);
         } catch (err) {
@@ -172,7 +148,7 @@ const Chatbox = () => {
 
     // Send message via WebSocket
     const sendMessage = (message) => {
-        if (stompClientRef.current && isLoggedIn) {
+        if (stompClientRef.current) {
             console.log("Sending message via WebSocket:", message);
             stompClientRef.current.publish({
                 destination: "/app/chat.sendMessage",
@@ -191,13 +167,6 @@ const Chatbox = () => {
         });
     };
 
-    // Effect to fetch users when chatbox is open and logged in
-    useEffect(() => {
-        if (isOpen && isLoggedIn) {
-            fetchUsers();
-        }
-    }, [isOpen, isLoggedIn]);
-
     // Effect to scroll to the latest message
     useEffect(() => {
         if (messagesEndRef.current) {
@@ -212,6 +181,8 @@ const Chatbox = () => {
 
     // Cleanup WebSocket on component unmount
     useEffect(() => {
+        fetchUsers();
+        initializeWebSocket(username);
         return () => {
             disconnectWebSocket();
         };
@@ -219,92 +190,73 @@ const Chatbox = () => {
 
     return (
         <div>
-            {!isOpen && (
-                <div className={styles.chatIcon} onClick={toggleChatbox}></div>
-            )}
-            {isOpen && !isLoggedIn && (
-                <div className={styles.userSelection}>
-                    <h4>Select Your Username</h4>
-                    <ul className={styles.userList}>
-                        {users.map((user) => (
-                            <li
-                                key={user.id}
-                                className={styles.userItem}
-                                onClick={() => handleUsernameSelect(user.username)}>
-                                {user.username}
-                            </li>
-                        ))}
-                    </ul>
+            <div className={styles.chatContainer}>
+                <div className={styles.header}>
+                    <h4>Chat</h4>
+                    <button className={styles.closeButton}>
+                    </button>
                 </div>
-            )}
-            {isOpen && isLoggedIn && (
-                <div className={styles.chatContainer}>
-                    <div className={styles.header}>
-                        <h4>Chat</h4>
-                        <button className={styles.closeButton} onClick={toggleChatbox}>
-                        </button>
-                    </div>
-                    <div className={styles.mainContent}>
-                        <div className={styles.sidebar}>
-                            <h5>Users</h5>
-                            {users.length > 0 && (
-                                <ul>
-                                    {users.map((user) => (
+                <div className={styles.mainContent}>
+                    <div className={styles.sidebar}>
+                        <h5>Users</h5>
+                        {users.length > 0 && (
+                            <ul>
+                                {users
+                                    .filter((user) => user.username !== username)
+                                    .map((user) => (
                                         <li
                                             key={user.id}
                                             onClick={() => handleRecipientSelect(user.username)}
-                                            className={
-                                                selectedUser === user.username ? styles.active : ""
-                                            }>
+                                            className={selectedUser === user.username ? styles.active : ""}
+                                        >
                                             {user.username}
                                         </li>
                                     ))}
-                                </ul>
-                            )}
-                            {users.length === 0 && <p>No other users available.</p>}
-                        </div>
-                        <div className={styles.messages}>
-                            {!selectedUser && <p>Choose a User to start</p>}
-                            {selectedUser && (
-                                <div className={styles.privateChat}>
-                                    <h5>Chat with {selectedUser}</h5>
-                                    <div className={styles.messagesContent}>
-                                        {privateMessages[selectedUser] &&
-                                            privateMessages[selectedUser].map((msg) => (
-                                                <div
-                                                    key={msg.id}
-                                                    className={
-                                                        msg.sender === username
-                                                            ? styles.userMessage
-                                                            : styles.otherMessage
-                                                    }>
-                                                    <strong>{msg.sender}</strong>: {msg.content}
-                                                </div>
-                                            ))}
-                                        <div ref={messagesEndRef} />
-                                    </div>
-                                </div>
-                            )}
-                        </div>
+                            </ul>
+                        )}
+                        {users.length === 0 && <p>No other users available.</p>}
                     </div>
-                    {isLoggedIn && selectedUser && (
-                        <div className={styles.inputContainer}>
-                            <input
-                                type="text"
-                                className={styles.input}
-                                value={newMessage}
-                                onChange={(e) => setNewMessage(e.target.value)}
-                                onKeyDown={(e) => handleKeyDown(e, selectedUser)}
-                                placeholder={`Message to ${selectedUser}...`}
-                            />
-                            <button onClick={() => handleSendMessage(selectedUser)} className={styles.sendButton}>
-                                Send
-                            </button>
-                        </div>
-                    )}
-                    {error && <div className={styles.error}>{error}</div>}
+                    <div className={styles.messages}>
+                        {!selectedUser && <p>Choose a User to start</p>}
+                        {selectedUser && (
+                            <div className={styles.privateChat}>
+                                <h5>Chat with {selectedUser}</h5>
+                                <div className={styles.messagesContent}>
+                                    {privateMessages[selectedUser] &&
+                                        privateMessages[selectedUser].map((msg) => (
+                                            <div
+                                                key={msg.id}
+                                                className={
+                                                    msg.sender === username
+                                                        ? styles.userMessage
+                                                        : styles.otherMessage
+                                                }>
+                                                <strong>{msg.sender}</strong>: {msg.content}
+                                            </div>
+                                        ))}
+                                    <div ref={messagesEndRef} />
+                                </div>
+                            </div>
+                        )}
+                    </div>
                 </div>
-            )}
+                {selectedUser && (
+                    <div className={styles.inputContainer}>
+                        <input
+                            type="text"
+                            className={styles.input}
+                            value={newMessage}
+                            onChange={(e) => setNewMessage(e.target.value)}
+                            onKeyDown={(e) => handleKeyDown(e, selectedUser)}
+                            placeholder={`Message to ${selectedUser}...`}
+                        />
+                        <button onClick={() => handleSendMessage(selectedUser)} className={styles.sendButton}>
+                            Send
+                        </button>
+                    </div>
+                )}
+                {error && <div className={styles.error}>{error}</div>}
+            </div>
         </div>
     );
 };

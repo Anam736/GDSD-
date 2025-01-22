@@ -24,6 +24,10 @@ public class ListingService {
         return listingRepository.findAll();
     }
 
+    public List<Listing> findAllByLandlordUsername(String username) {
+        return listingRepository.findAllByLandlordUsername(username);
+    }
+
     public Optional<Listing> findListingById(Long id) {
         return listingRepository.findById(id);
     }
@@ -56,11 +60,16 @@ public class ListingService {
         if (furnished != null) {
             spec = spec.and(ListingSpecification.isFurnished(furnished));
         }
+        spec = spec.and(ListingSpecification.isApproved());
         return listingRepository.findAll(spec);
     }
 
     public List<Listing> getPendingListings() {
         return listingRepository.findByApprovedFalse();
+    }
+
+    public List<Listing> getApprovedListings() {
+        return listingRepository.findByApprovedTrue();
     }
 
 }
