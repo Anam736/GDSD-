@@ -1,90 +1,3 @@
-// import React, { useState } from "react";
-// import { Link } from "react-router-dom";
-// import "bootstrap/dist/css/bootstrap.min.css";
-// import "./AdminListings.css";
-
-// const AdminListings = () => {
-//   const [listings, setListings] = useState([
-//     { id: 1, name: "Pending Listing 1" },
-//     { id: 2, name: "Pending Listing 2" },
-//     { id: 3, name: "Pending Listing 3" },
-//     { id: 4, name: "Pending Listing 4" },
-//   ]);
-
-//   const handleAction = (id, action) => {
-//     console.log(`Listing ID: ${id}, Action: ${action}`);
-//     alert(`Listing ${id} has been ${action}`);
-//     if (action !== "view") {
-//       setListings(listings.filter((listing) => listing.id !== id));
-//     }
-//   };
-
-//   return (
-//     <div className="container my-4">
-//       <div className="d-flex justify-content-between mb-3">
-//         <div className="nav nav-tabs">
-//           <Link to="/students" className="nav-link">
-//             Students
-//           </Link>
-//           <Link to="/landlords" className="nav-link">
-//             Landlords
-//           </Link>
-//           <Link to="/listings" className="nav-link active">
-//             Listings
-//           </Link>
-//           <Link to="/dashboard" className="nav-link ms-auto">
-//             Dashboard
-//           </Link>
-//         </div>
-//       </div>
-
-//       <div className="input-group mb-4">
-//         <input
-//           type="text"
-//           className="form-control"
-//           placeholder="Search Entry..."
-//         />
-//         <button className="btn btn-secondary">Search</button>
-//       </div>
-
-//       <div className="row">
-//         {listings.map((listing) => (
-//           <div key={listing.id} className="col-md-6 col-lg-4 mb-4">
-//             <div className="card">
-//               <div className="card-body">
-//                 <h5 className="card-title">{listing.name}</h5>
-//                 <div className="d-flex justify-content-between">
-//                   <button
-//                     className="btn btn-outline-secondary"
-//                     onClick={() => handleAction(listing.id, "view")}
-//                   >
-//                     View
-//                   </button>
-//                   <button
-//                     className="btn btn-success"
-//                     onClick={() => handleAction(listing.id, "approved")}
-//                   >
-//                     Approve
-//                   </button>
-//                   <button
-//                     className="btn btn-danger"
-//                     onClick={() => handleAction(listing.id, "rejected")}
-//                   >
-//                     Reject
-//                   </button>
-//                 </div>
-//               </div>
-//             </div>
-//           </div>
-//         ))}
-//       </div>
-//     </div>
-//   );
-// };
-
-// export default AdminListings;
-
-
 import React, { useState, useEffect } from "react";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "./AdminListings.css";
@@ -92,7 +5,32 @@ import Footer from "../../footer";
 import Header from "../../header";
 import Disclaimer from '../../components/Disclaimer';
 import { useNavigate } from "react-router-dom";
-
+const listing_data = [{
+  id: 1,
+  title: 'a',
+  img: '/images/apartment1.jpeg'
+},
+{
+  id: 2,
+  title: 'b',
+  img: '/images/apartment2.jpeg'
+},
+{
+  id: 3,
+  title: 'c',
+  img: '/images/apartment3.jpg'
+},
+{
+  id: 4,
+  title: 'd',
+  img: '/images/apartment4.jpg'
+},
+{
+  id: 5,
+  title: 'e',
+  img: '/images/apartment1.jpeg'
+}
+]
 const AdminListings = () => {
 
   const navigate = useNavigate();
@@ -163,7 +101,7 @@ const AdminListings = () => {
             <div className="tabs">
               <button className="tab">Students</button>
               <button className="tab">Landlords</button>
-              <button className="tab" onClick={goToAdminListings}>Listings</button>
+              {/* <button className="tab" onClick={goToAdminListings}>Listings</button> */}
               <button className="tab dashboard-tab" onClick={goToAdminDash}>Listings</button>
             </div>
           </div>
@@ -172,40 +110,44 @@ const AdminListings = () => {
         <div className="input-group mb-4">
           <input
             type="text"
-            className="form-control"
+            className="form-control m-0"
             placeholder="Search Entry..."
           />
           <button className="btn btn-secondary">Search</button>
         </div>
 
         <div className="row">
-          {listings.length === 0 ? (
+          {listing_data.length === 0 ? (
             <div className="text-center">No pending listings found.</div>
           ) : (
-            listings.map((listing) => (
-              <div key={listing.listingID} className="col-md-6 col-lg-4 mb-4">
+            listing_data.map((listing) => (
+              <div key={listing.id} className="col-md-6 col-lg-4 mb-4"> 
                 <div className="card">
                   <div className="card-body">
                     <h5 className="card-title">{listing.title}</h5>
-                    <div className="d-flex justify-content-between">
+                    <div className="justify-content-between">
+                      <div class="img"> <img src = {listing.img} class="img-fluid" alt="image"/> </div>
+                      <div class="btns"> 
                       <button
-                        className="btn btn-outline-secondary"
-                        onClick={() => goToListing(listing.listingID)}
+                        className="btn btn-outline-secondary m-2"
+                        onClick={() => goToListing(listing.id)}
                       >
                         View
                       </button>
                       <button
-                        className="btn btn-success"
-                        onClick={() => handleAction(listing.listingID, "approved")}
+                        className="btn btn-success m-2"
+                        onClick={() => handleAction(listing.id, "approved")}
                       >
                         Approve
                       </button>
                       <button
-                        className="btn btn-danger"
-                        onClick={() => handleAction(listing.listingID, "rejected")}
+                        className="btn btn-danger m-2"
+                        onClick={() => handleAction(listing.id, "rejected")}
                       >
                         Reject
                       </button>
+                      </div>
+                      
                     </div>
                   </div>
                 </div>
