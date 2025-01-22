@@ -76,7 +76,7 @@ const AdminListings = () => {
             <div className="tabs">
               <button className="tab">Students</button>
               <button className="tab">Landlords</button>
-              <button className="tab" onClick={goToAdminListings}>Listings</button>
+              {/* <button className="tab" onClick={goToAdminListings}>Listings</button> */}
               <button className="tab dashboard-tab" onClick={goToAdminDash}>Listings</button>
             </div>
           </div>
@@ -85,7 +85,7 @@ const AdminListings = () => {
         <div className="input-group mb-4">
           <input
             type="text"
-            className="form-control"
+            className="form-control m-0"
             placeholder="Search Entry..."
           />
           <button className="btn btn-secondary">Search</button>
@@ -96,29 +96,33 @@ const AdminListings = () => {
             <div className="text-center">No pending listings found.</div>
           ) : (
             listings.map((listing) => (
-              <div key={listing.listingID} className="col-md-6 col-lg-4 mb-4">
+              <div key={listing.listingID} className="col-md-6 col-lg-4 mb-4"> 
                 <div className="card">
                   <div className="card-body">
                     <h5 className="card-title">{listing.title}</h5>
-                    <div className="d-flex justify-content-between">
+                    <div className="justify-content-between">
+                      <div class="img"> <img src = {listing.img} class="img-fluid" alt="image"/> </div>
+                      <div class="btns"> 
                       <button
-                        className="btn btn-outline-secondary"
+                        className="btn btn-outline-secondary m-2"
                         onClick={() => goToListing(listing.listingID)}
                       >
                         View
                       </button>
                       <button
-                        className="btn btn-success"
+                        className="btn btn-success m-2"
                         onClick={() => handleAction(listing.listingID, "approved")}
                       >
                         Approve
                       </button>
                       <button
-                        className="btn btn-danger"
+                        className="btn btn-danger m-2"
                         onClick={() => handleAction(listing.listingID, "rejected")}
                       >
                         Reject
                       </button>
+                      </div>
+                      
                     </div>
                   </div>
                 </div>
