@@ -20,10 +20,12 @@ const Chatbox = ({ loggedInUsername }) => {
     // Helper function to send a message
     const handleSendMessage = (receiver = null) => {
         if (newMessage.trim() && receiver) {
+            const date = new Date();
             const message = {
                 content: newMessage,
                 sender: username,
                 receiver: receiver,
+                timestamp: date,
                 type: "CHAT"
             };
             console.log("Sending message:", message);

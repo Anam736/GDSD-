@@ -98,7 +98,7 @@ function CreateListing() {
     });
 
     try {
-      const response = await fetch("http://localhost:8080/api/listings", {
+      const response = await fetch("/api/listings", {
         method: "POST",
         body: formDataToSend,
       });
