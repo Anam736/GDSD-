@@ -6,6 +6,12 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.Temporal;  
+import jakarta.persistence.TemporalType; 
+
+import com.fasterxml.jackson.annotation.JsonFormat; 
+
+
 
 @Entity
 public class User {
@@ -20,15 +26,19 @@ public class User {
     private String email;
     private String userType;
     private int unreadMessages;
+
+    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd") 
+    @Temporal(TemporalType.DATE) 
     private Date doB;
+
     private String gender;
-    private Long contactNumber;
+    private String contactNumber;
     private String studyProgram;
     private int semester;
     private int matNr;
     private String roomType;
     private String budget;
-    private Boolean smoking;
+    private String smoking;
     private String pets;
     private String roomateGender;
 
@@ -45,6 +55,29 @@ public class User {
         this.email = email;
         this.userType = userType;
         this.unreadMessages = unreadMessages;
+    }
+
+    public User(String username, String firstName, String lastName, String password, String email, String userType,
+                int unreadMessages, Date doB, String gender, String contactNumber, String studyProgram, int semester,
+                int matNr, String roomType, String budget, String smoking, String pets, String roomateGender) {
+        this.username = username;
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.password = password;
+        this.email = email;
+        this.userType = userType;
+        this.unreadMessages = unreadMessages;
+        this.doB = doB;
+        this.gender = gender;
+        this.contactNumber = contactNumber;
+        this.studyProgram = studyProgram;
+        this.semester = semester;
+        this.matNr = matNr;
+        this.roomType = roomType;
+        this.budget = budget;
+        this.smoking = smoking;
+        this.pets = pets;
+        this.roomateGender = roomateGender;
     }
 
     // Getter und Setter
@@ -130,11 +163,11 @@ public class User {
         this.gender = gender;
     }
     
-    public Long getContactNumber() {
+    public String getContactNumber() {
         return contactNumber;
     }
 
-    public void setContactNumber(Long contactNumber) {
+    public void setContactNumber(String contactNumber) {
         this.contactNumber = contactNumber;
     }
     
@@ -178,11 +211,11 @@ public class User {
         this.budget = budget;
     }
     
-    public Boolean getSmoking() {
+    public String getSmoking() {
         return smoking;
     }
 
-    public void setSmoking(Boolean smoking) {
+    public void setSmoking(String smoking) {
         this.smoking = smoking;
     }
     

@@ -11,8 +11,7 @@ import com.example.sturent.Repositories.MediaRepository;
 
 import java.io.IOException;
 import java.nio.file.*;
-import java.util.List;
-import java.util.Optional;
+import java.util.*;
 
 @Service
 public class MediaService {
@@ -74,5 +73,5 @@ public class MediaService {
         } else {
             throw new IOException("Media with ID " + id + " was not found.");
         }
-    }
+    } 
 }

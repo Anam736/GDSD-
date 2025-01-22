@@ -9,7 +9,6 @@ import org.springframework.web.multipart.MultipartFile;
 import com.example.sturent.Entities.Listing;
 import com.example.sturent.Entities.Media;
 import com.example.sturent.Entities.MediaType;
-import com.example.sturent.Repositories.ListingRepository;
 import com.example.sturent.Services.ListingService;
 import com.example.sturent.Services.MediaService;
 
@@ -122,7 +121,7 @@ public class ListingController {
 
     @GetMapping
     public ResponseEntity<List<Listing>> getAllListings() {
-        List<Listing> listings = listingService.findAllListings();
+        List<Listing> listings = listingService.getApprovedListings();
         return ResponseEntity.ok(listings);
     }
 
