@@ -14,7 +14,7 @@ const ListingCardDetail = (listing) => {
         </span>
       </div>
       <div className="property-image-detail">
-      <img src={pictureURL} />
+      <img src={listing.listing.media?.[0]?.path.includes("exampleBuilding.jpg")? pictureURL : window.location.origin + "/api/media?id=" + listing.listing.media?.[0]?.id} />
       </div>
       <div className="property-details-detail">
         <span>Size: {JSON.stringify(listing.listing.size)} sq ft</span>

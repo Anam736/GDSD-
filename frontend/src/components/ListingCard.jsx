@@ -2,6 +2,7 @@ import React from "react";
 import "../styles/ListingCard.css";
 
 const ListingCard = ({ listing, onClick }) => {
+  const pictureURL = window.location.origin + "/" + listing.media?.[0]?.path;
   return (
     <section className="property-list">
       <div
@@ -12,7 +13,7 @@ const ListingCard = ({ listing, onClick }) => {
       >
         <div className="property-card">
           <div className="property-img">
-          <img src={listing.media?.[0]?.path} />
+          <img src={listing.media?.[0]?.path.includes("exampleBuilding.jpg")? pictureURL : window.location.origin + "/api/media?id=" + listing.media?.[0]?.id} />
             <div className="heart-icon">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
