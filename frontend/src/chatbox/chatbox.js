@@ -12,20 +12,27 @@ const Chatbox = ({ loggedInUsername }) => {
     const [users, setUsers] = useState([]);
     const [selectedUser, setSelectedUser] = useState(null);
     const [privateMessages, setPrivateMessages] = useState({});
+    const [translateEnabled, setTranslateEnabled] = useState(false);
 
     const messagesEndRef = useRef(null);
     const stompClientRef = useRef(null);
 
-    const toggleTranslation = () => {
-        setTranslateEnabled((prev) => !prev);
+    // Helper function to send a message
+    const handleSendMessage = (receiver = null) => {
+        if (newMessage.trim() && receiver) {
+            const message = {
+                content: newMessage,
+                sender: username,
+                receiver: receiver,
+                type: "CHAT"
+            };
+            console.log("Sending message:", message);
+            sendMessage(message);
+            setNewMessage("");
+            addPrivateMessage(receiver, message);
+        }
     };
-    const chatBackgroundStyle = {
-        backgroundImage: "url('/images/chat_2.png')",
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-        backgroundRepeat: "no-repeat",
-      
-      };
+
     const translateMessage = async (originalText) => {
         try {
             const response = await fetch("/translate", {
@@ -43,30 +50,6 @@ const Chatbox = ({ loggedInUsername }) => {
         } catch (error) {
             console.error("Error:", error);
             return originalText;
-        }
-    };
-
-    // Helper function to toggle chatbox
-    const toggleChatbox = () => {
-        setIsOpen((prev) => !prev);
-        if (!isOpen) {
-            fetchUsers();
-        }
-    };
-
-    // Helper function to send a message
-    const handleSendMessage = (receiver = null) => {
-        if (newMessage.trim() && receiver) {
-            const message = {
-                content: newMessage,
-                sender: username,
-                receiver: receiver,
-                type: "CHAT"
-            };
-            console.log("Sending message:", message);
-            sendMessage(message);
-            setNewMessage("");
-            addPrivateMessage(receiver, message);
         }
     };
 
@@ -130,29 +113,47 @@ const Chatbox = ({ loggedInUsername }) => {
         });
     };
 
-    // Fetch private chat history
-    const fetchPrivateChatHistory = async (user) => {
-        try {
-            console.log(`Fetching private chat history for ${user}`);
-            const response = await fetch(
-                `/api/chat/history/private?user1=${encodeURIComponent(username)}&user2=${encodeURIComponent(user)}`
-            );
-            console.log("Response status:", response.status);
-            if (!response.ok) {
-                throw new Error("Error loading private chat history");
+        // Fetch private chat history
+        const fetchPrivateChatHistory = async (user) => {
+            try {
+                console.log(`Fetching private chat history for ${user}`);
+                const response = await fetch(
+                    `/api/chat/history/private?user1=${encodeURIComponent(username)}&user2=${encodeURIComponent(user)}`
+                );
+                console.log("Response status:", response.status);
+                if (!response.ok) {
+                    throw new Error("Error loading private chat history");
+                }
+                const data = await response.json();
+                console.log("Private messages for ${user}:", data);
+                let updatedData = data;
+                if (translateEnabled) {
+                    updatedData = await Promise.all(
+                        data.map(async (msg) => {
+                            // Optional: Originaltext merken
+                            msg.originalContent = msg.content;
+                            const translatedText = await translateMessage(msg.content);
+                            msg.translatedContent = translatedText;
+                            return msg;
+                        })
+                    );
+                } else {
+                    data.forEach((msg) => {
+                        msg.originalContent = msg.content;
+                    });
+                }
+                setPrivateMessages((prev) => {
+                    const updatedMessages = Object.assign({}, prev);
+                    updatedMessages[user] = updatedData;
+                    updatedMessages[user] = data;
+                    return updatedMessages;
+                });
+            } catch (err) {
+                console.error(err);
+                setError("Error loading private chat history");
             }
-            const data = await response.json();
-            console.log("Private messages for ${user}:", data);
-            setPrivateMessages((prev) => {
-                const updatedMessages = Object.assign({}, prev);
-                updatedMessages[user] = data;
-                return updatedMessages;
-            });
-        } catch (err) {
-            console.error(err);
-            setError("Error loading private chat history");
-        }
-    };
+        };
+    
 
     // Fetch users list
     const fetchUsers = async () => {
@@ -174,15 +175,38 @@ const Chatbox = ({ loggedInUsername }) => {
         }
     };
 
-    // Subscribe to private messages
-    const subscribePrivateMessages = (client, user) => {
-        client.subscribe(`/topic/messages/${user}`, (msg) => {
-            const receivedMessage = JSON.parse(msg.body);
-            const sender = receivedMessage.sender;
-            console.log(`Received private message from ${sender}:`, receivedMessage);
-            addPrivateMessage(sender, receivedMessage);
-        });
-    };
+        // Subscribe to private messages
+        const subscribePrivateMessages = (client, user) => {
+            client.subscribe(`/topic/messages/${user}`, (msg) => {
+                const receivedMessage = JSON.parse(msg.body);
+                const sender = receivedMessage.sender;
+                console.log(`Received private message from ${sender}:`, receivedMessage);
+                receivedMessage.originalContent = receivedMessage.content;
+                addPrivateMessage(sender, receivedMessage);
+                if (translateEnabled) {
+                    translateMessage(receivedMessage.content)
+                        .then((translatedText) => {
+                            setPrivateMessages((prev) => {
+                                const userMessages = prev[sender] || [];
+                                if (userMessages.length === 0) {
+                                    return prev;
+                                }
+                                const idx = userMessages.lastIndexOf(receivedMessage);
+                                if (idx !== -1) {
+                                    userMessages[idx].translatedContent = translatedText;
+                                }
+                                return {
+                                    ...prev,
+                                    [sender]: [...userMessages]
+                                };
+                            });
+                        })
+                        .catch((err) => {
+                            console.error("Error:", err);
+                        });
+                }
+            });
+        };
 
     // Send message via WebSocket
     const sendMessage = (message) => {
@@ -217,6 +241,43 @@ const Chatbox = ({ loggedInUsername }) => {
         console.log(`Selected User: ${selectedUser}`);
     }, [selectedUser]);
 
+    const toggleTranslation = () => {
+        setTranslateEnabled((prev) => !prev);
+    };
+
+    const chatBackgroundStyle = {
+        backgroundImage: "url('/images/chat_2.png')",
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+        backgroundRepeat: "no-repeat",
+      
+    };
+
+    useEffect(() => {
+        const translateAllCurrentMessages = async () => {
+            if (!selectedUser) return;
+            const messages = privateMessages[selectedUser] || [];
+            if (translateEnabled) {
+                for (let msg of messages) {
+                    if (!msg.translatedContent) {
+                        // Originaltext ggf. merken
+                        if (!msg.originalContent) {
+                            msg.originalContent = msg.content;
+                        }
+                        msg.translatedContent = await translateMessage(msg.content);
+                    }
+                }
+                setPrivateMessages((prev) => ({
+                    ...prev,
+                    [selectedUser]: [...messages]
+                }));
+            }
+        };
+        if (translateEnabled) {
+            translateAllCurrentMessages();
+        }
+    }, [translateEnabled, selectedUser, privateMessages]);
+
     // Cleanup WebSocket on component unmount
     useEffect(() => {
         fetchUsers();
@@ -231,77 +292,63 @@ const Chatbox = ({ loggedInUsername }) => {
             <div className={styles.chatContainer}>
                 <div className={styles.header}>
                     <h4>Chat</h4>
-                    <button className={styles.closeButton}>
-                    </button>
                 </div>
-            )}
-            {isOpen && isLoggedIn && (
-                <div className={styles.chatContainer}>
-                    <div className={styles.header}>
-                        <div>Chat</div>
-                        <button className={styles.closeButton} onClick={toggleChatbox}>X
-                        </button>
-                    </div>
-                    <div className={styles.mainContent}>
-                        <div className={styles.sidebar}>
-                            {/* <h5>Users</h5> */}
-                            <div className={styles.chatHeader}>
-                                Users
-                            </div>
-
-                            {users.length > 0 && (
-                                <ul>
-                                    {users.map((user) => (
+                <div className={styles.mainContent}>
+                    <div className={styles.sidebar}>
+                        <h5>Users</h5>
+                        {users.length > 0 && (
+                            <ul>
+                                {users
+                                    .filter((user) => user.username !== username)
+                                    .map((user) => (
                                         <li
                                             key={user.id}
                                             onClick={() => handleRecipientSelect(user.username)}
-                                            className={
-                                                selectedUser === user.username ? styles.active : ""
-                                            }>
+                                            className={selectedUser === user.username ? styles.active : ""}
+                                        >
                                             {user.username}
                                         </li>
                                     ))}
-                                </ul>
-                            )}
-                            {users.length === 0 && <p>No other users available.</p>}
+                            </ul>
+                        )}
+                        {users.length === 0 && <p>No other users available.</p>}
 
-                            <button onClick={toggleTranslation} style={{ marginTop: "1rem" }}>
+                        <button onClick={toggleTranslation} style={{ marginTop: "1rem" }}>
                                 {translateEnabled ? "Deactivate Translation" : "Activate Translation"}
-                            </button>
-                        </div>
-                        <div className={styles.messages} style={chatBackgroundStyle}>
-                            {!selectedUser && <p>Choose a User to start</p>}
-                            {selectedUser && (
-                                <div className={styles.privateChat}>
-                                    <div className={styles.chatHeader}>
-                                        Chat with {selectedUser}
-                                    </div>
-                                    <div className={styles.messagesContent}>
-                                        {privateMessages[selectedUser] &&
-                                            privateMessages[selectedUser].map((msg) => (
-                                                <div
-                                                    key={msg.id ? msg.id : Math.random()}
-                                                    className={
-                                                        msg.sender === username
-                                                            ? styles.userMessage
-                                                            : styles.otherMessage
-                                                    }>
-                                                    <div className={styles.messageContent}>
-                                                        {/* <strong>{msg.sender}</strong>: */}
-                                                        {
-                                                            (translateEnabled && msg.translatedContent)
-                                                                ? msg.translatedContent
-                                                                : msg.content
-                                                        }
-                                                    </div>
-                                                    <div className={styles.timestamp}>
-                                                        {new Date(msg.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
-                                                    </div>
+                        </button>
+                    </div>
+                    <div className={styles.messages} style={chatBackgroundStyle}>
+                        {!selectedUser && <p>Choose a User to start</p>}
+                        {selectedUser && (
+                            <div className={styles.privateChat}>
+                                <div className={styles.chatHeader}>
+                                    Chat with {selectedUser}
+                                </div>
+                                <div className={styles.messagesContent}>
+                                    {privateMessages[selectedUser] &&
+                                        privateMessages[selectedUser].map((msg) => (
+                                            <div
+                                                key={msg.id ? msg.id : Math.random()}
+                                                className={
+                                                    msg.sender === username
+                                                        ? styles.userMessage
+                                                        : styles.otherMessage
+                                                }>
+                                                <div className={styles.messageContent}>
+                                                    {/* <strong>{msg.sender}</strong>: */}
+                                                    {
+                                                        (translateEnabled && msg.translatedContent)
+                                                            ? msg.translatedContent
+                                                            : msg.content
+                                                    }
                                                 </div>
-                                            ))
-                                        }
-                                        <div ref={messagesEndRef} />
-                                    </div>
+                                                <div className={styles.timestamp}>
+                                                    {new Date(msg.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                                                </div>
+                                            </div>
+                                        ))
+                                    }
+                                    <div ref={messagesEndRef} />
                                 </div>
                             </div>
                         )}
@@ -326,6 +373,6 @@ const Chatbox = ({ loggedInUsername }) => {
             </div>
         </div>
     );
-};
+}
 
 export default Chatbox;
