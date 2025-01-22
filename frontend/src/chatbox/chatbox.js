@@ -16,6 +16,44 @@ const Chatbox = ({ loggedInUsername }) => {
     const messagesEndRef = useRef(null);
     const stompClientRef = useRef(null);
 
+    const toggleTranslation = () => {
+        setTranslateEnabled((prev) => !prev);
+    };
+    const chatBackgroundStyle = {
+        backgroundImage: "url('/images/chat_2.png')",
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+        backgroundRepeat: "no-repeat",
+      
+      };
+    const translateMessage = async (originalText) => {
+        try {
+            const response = await fetch("/translate", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    q: originalText,
+                    source: "en",
+                    target: "de",
+                    format: "text"
+                })
+            });
+            const data = await response.json();
+            return data.translatedText;
+        } catch (error) {
+            console.error("Error:", error);
+            return originalText;
+        }
+    };
+
+    // Helper function to toggle chatbox
+    const toggleChatbox = () => {
+        setIsOpen((prev) => !prev);
+        if (!isOpen) {
+            fetchUsers();
+        }
+    };
+
     // Helper function to send a message
     const handleSendMessage = (receiver = null) => {
         if (newMessage.trim() && receiver) {
@@ -196,45 +234,74 @@ const Chatbox = ({ loggedInUsername }) => {
                     <button className={styles.closeButton}>
                     </button>
                 </div>
-                <div className={styles.mainContent}>
-                    <div className={styles.sidebar}>
-                        <h5>Users</h5>
-                        {users.length > 0 && (
-                            <ul>
-                                {users
-                                    .filter((user) => user.username !== username)
-                                    .map((user) => (
+            )}
+            {isOpen && isLoggedIn && (
+                <div className={styles.chatContainer}>
+                    <div className={styles.header}>
+                        <div>Chat</div>
+                        <button className={styles.closeButton} onClick={toggleChatbox}>X
+                        </button>
+                    </div>
+                    <div className={styles.mainContent}>
+                        <div className={styles.sidebar}>
+                            {/* <h5>Users</h5> */}
+                            <div className={styles.chatHeader}>
+                                Users
+                            </div>
+
+                            {users.length > 0 && (
+                                <ul>
+                                    {users.map((user) => (
                                         <li
                                             key={user.id}
                                             onClick={() => handleRecipientSelect(user.username)}
-                                            className={selectedUser === user.username ? styles.active : ""}
-                                        >
+                                            className={
+                                                selectedUser === user.username ? styles.active : ""
+                                            }>
                                             {user.username}
                                         </li>
                                     ))}
-                            </ul>
-                        )}
-                        {users.length === 0 && <p>No other users available.</p>}
-                    </div>
-                    <div className={styles.messages}>
-                        {!selectedUser && <p>Choose a User to start</p>}
-                        {selectedUser && (
-                            <div className={styles.privateChat}>
-                                <h5>Chat with {selectedUser}</h5>
-                                <div className={styles.messagesContent}>
-                                    {privateMessages[selectedUser] &&
-                                        privateMessages[selectedUser].map((msg) => (
-                                            <div
-                                                key={msg.id}
-                                                className={
-                                                    msg.sender === username
-                                                        ? styles.userMessage
-                                                        : styles.otherMessage
-                                                }>
-                                                <strong>{msg.sender}</strong>: {msg.content}
-                                            </div>
-                                        ))}
-                                    <div ref={messagesEndRef} />
+                                </ul>
+                            )}
+                            {users.length === 0 && <p>No other users available.</p>}
+
+                            <button onClick={toggleTranslation} style={{ marginTop: "1rem" }}>
+                                {translateEnabled ? "Deactivate Translation" : "Activate Translation"}
+                            </button>
+                        </div>
+                        <div className={styles.messages} style={chatBackgroundStyle}>
+                            {!selectedUser && <p>Choose a User to start</p>}
+                            {selectedUser && (
+                                <div className={styles.privateChat}>
+                                    <div className={styles.chatHeader}>
+                                        Chat with {selectedUser}
+                                    </div>
+                                    <div className={styles.messagesContent}>
+                                        {privateMessages[selectedUser] &&
+                                            privateMessages[selectedUser].map((msg) => (
+                                                <div
+                                                    key={msg.id ? msg.id : Math.random()}
+                                                    className={
+                                                        msg.sender === username
+                                                            ? styles.userMessage
+                                                            : styles.otherMessage
+                                                    }>
+                                                    <div className={styles.messageContent}>
+                                                        {/* <strong>{msg.sender}</strong>: */}
+                                                        {
+                                                            (translateEnabled && msg.translatedContent)
+                                                                ? msg.translatedContent
+                                                                : msg.content
+                                                        }
+                                                    </div>
+                                                    <div className={styles.timestamp}>
+                                                        {new Date(msg.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                                                    </div>
+                                                </div>
+                                            ))
+                                        }
+                                        <div ref={messagesEndRef} />
+                                    </div>
                                 </div>
                             </div>
                         )}
