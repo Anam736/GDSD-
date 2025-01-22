@@ -5,32 +5,7 @@ import Footer from "../../footer";
 import Header from "../../header";
 import Disclaimer from '../../components/Disclaimer';
 import { useNavigate } from "react-router-dom";
-const listing_data = [{
-  id: 1,
-  title: 'a',
-  img: '/images/apartment1.jpeg'
-},
-{
-  id: 2,
-  title: 'b',
-  img: '/images/apartment2.jpeg'
-},
-{
-  id: 3,
-  title: 'c',
-  img: '/images/apartment3.jpg'
-},
-{
-  id: 4,
-  title: 'd',
-  img: '/images/apartment4.jpg'
-},
-{
-  id: 5,
-  title: 'e',
-  img: '/images/apartment1.jpeg'
-}
-]
+
 const AdminListings = () => {
 
   const navigate = useNavigate();
@@ -117,11 +92,11 @@ const AdminListings = () => {
         </div>
 
         <div className="row">
-          {listing_data.length === 0 ? (
+          {listings.length === 0 ? (
             <div className="text-center">No pending listings found.</div>
           ) : (
-            listing_data.map((listing) => (
-              <div key={listing.id} className="col-md-6 col-lg-4 mb-4"> 
+            listings.map((listing) => (
+              <div key={listing.listingID} className="col-md-6 col-lg-4 mb-4"> 
                 <div className="card">
                   <div className="card-body">
                     <h5 className="card-title">{listing.title}</h5>
@@ -130,19 +105,19 @@ const AdminListings = () => {
                       <div class="btns"> 
                       <button
                         className="btn btn-outline-secondary m-2"
-                        onClick={() => goToListing(listing.id)}
+                        onClick={() => goToListing(listing.listingID)}
                       >
                         View
                       </button>
                       <button
                         className="btn btn-success m-2"
-                        onClick={() => handleAction(listing.id, "approved")}
+                        onClick={() => handleAction(listing.listingID, "approved")}
                       >
                         Approve
                       </button>
                       <button
                         className="btn btn-danger m-2"
-                        onClick={() => handleAction(listing.id, "rejected")}
+                        onClick={() => handleAction(listing.listingID, "rejected")}
                       >
                         Reject
                       </button>
