@@ -113,7 +113,7 @@ function ProfileForm() {
 
         try {
           // Send to Backend
-          const response = await fetch("http://localhost:8080/api/users/changeUserInfo", {
+          const response = await fetch("/api/users/changeUserInfo", {
             method: "POST",
             body: formDataToSend,
           });

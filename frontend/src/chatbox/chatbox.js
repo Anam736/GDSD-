@@ -5,11 +5,9 @@ import { Client } from "@stomp/stompjs";
 
 const SOCKET_URL = "/wss";
 
-const Chatbox = () => {
-    const [isOpen, setIsOpen] = useState(false);
+const Chatbox = ({ loggedInUsername }) => {
     const [newMessage, setNewMessage] = useState("");
-    const [username, setUsername] = useState("");
-    const [isLoggedIn, setIsLoggedIn] = useState(false);
+    const [username, setUsername] = useState(loggedInUsername);
     const [error, setError] = useState("");
     const [users, setUsers] = useState([]);
     const [selectedUser, setSelectedUser] = useState(null);
@@ -19,8 +17,22 @@ const Chatbox = () => {
     const messagesEndRef = useRef(null);
     const stompClientRef = useRef(null);
 
-    const toggleTranslation = () => {
-        setTranslateEnabled((prev) => !prev);
+    // Helper function to send a message
+    const handleSendMessage = (receiver = null) => {
+        if (newMessage.trim() && receiver) {
+            const date = new Date();
+            const message = {
+                content: newMessage,
+                sender: username,
+                receiver: receiver,
+                timestamp: date,
+                type: "CHAT"
+            };
+            console.log("Sending message:", message);
+            sendMessage(message);
+            setNewMessage("");
+            addPrivateMessage(receiver, message);
+        }
     };
 
     const translateMessage = async (originalText) => {
@@ -43,46 +55,10 @@ const Chatbox = () => {
         }
     };
 
-    // Helper function to toggle chatbox
-    const toggleChatbox = () => {
-        setIsOpen((prev) => !prev);
-        if (!isOpen) {
-            fetchUsers();
-        }
-    };
-
-    // Helper function to send a message
-    const handleSendMessage = (receiver = null) => {
-        if (newMessage.trim() && isLoggedIn && receiver) {
-            const message = {
-                content: newMessage,
-                sender: username,
-                receiver: receiver,
-                type: "CHAT"
-            };
-            console.log("Sending message:", message);
-            sendMessage(message);
-            setNewMessage("");
-            addPrivateMessage(receiver, message);
-        }
-    };
-
     // Helper function to handle Enter key press
     const handleKeyDown = (e, receiver = null) => {
         if (e.key === "Enter") {
             handleSendMessage(receiver);
-        }
-    };
-
-    // Helper function to select username
-    const handleUsernameSelect = (selectedUsername) => {
-        if (selectedUsername) {
-            console.log(`Username selected: ${selectedUsername}`);
-            setUsername(selectedUsername);
-            setIsLoggedIn(true);
-            initializeWebSocket(selectedUsername);
-        } else {
-            setError("Please choose a valid username.");
         }
     };
 
@@ -139,47 +115,47 @@ const Chatbox = () => {
         });
     };
 
-    // Fetch private chat history
-    const fetchPrivateChatHistory = async (user) => {
-        try {
-            console.log(`Fetching private chat history for ${user}`);
-            const response = await fetch(
-                `/api/chat/history/private?user1=${encodeURIComponent(username)}&user2=${encodeURIComponent(user)}`
-            );
-            console.log("Response status:", response.status);
-            if (!response.ok) {
-                throw new Error("Error loading private chat history");
-            }
-            const data = await response.json();
-            console.log("Private messages for ${user}:", data);
-
-            let updatedData = data;
-            if (translateEnabled) {
-                updatedData = await Promise.all(
-                    data.map(async (msg) => {
-                        // Optional: Originaltext merken
-                        msg.originalContent = msg.content;
-                        const translatedText = await translateMessage(msg.content);
-                        msg.translatedContent = translatedText;
-                        return msg;
-                    })
+        // Fetch private chat history
+        const fetchPrivateChatHistory = async (user) => {
+            try {
+                console.log(`Fetching private chat history for ${user}`);
+                const response = await fetch(
+                    `/api/chat/history/private?user1=${encodeURIComponent(username)}&user2=${encodeURIComponent(user)}`
                 );
-            } else {
-                data.forEach((msg) => {
-                    msg.originalContent = msg.content;
+                console.log("Response status:", response.status);
+                if (!response.ok) {
+                    throw new Error("Error loading private chat history");
+                }
+                const data = await response.json();
+                console.log("Private messages for ${user}:", data);
+                let updatedData = data;
+                if (translateEnabled) {
+                    updatedData = await Promise.all(
+                        data.map(async (msg) => {
+                            // Optional: Originaltext merken
+                            msg.originalContent = msg.content;
+                            const translatedText = await translateMessage(msg.content);
+                            msg.translatedContent = translatedText;
+                            return msg;
+                        })
+                    );
+                } else {
+                    data.forEach((msg) => {
+                        msg.originalContent = msg.content;
+                    });
+                }
+                setPrivateMessages((prev) => {
+                    const updatedMessages = Object.assign({}, prev);
+                    updatedMessages[user] = updatedData;
+                    updatedMessages[user] = data;
+                    return updatedMessages;
                 });
+            } catch (err) {
+                console.error(err);
+                setError("Error loading private chat history");
             }
-
-            setPrivateMessages((prev) => {
-                const updatedMessages = Object.assign({}, prev);
-                updatedMessages[user] = updatedData;
-                return updatedMessages;
-            });
-        } catch (err) {
-            console.error(err);
-            setError("Error loading private chat history");
-        }
-    };
+        };
+    
 
     // Fetch users list
     const fetchUsers = async () => {
@@ -192,9 +168,7 @@ const Chatbox = () => {
             }
             const data = await response.json();
             console.log("Raw user data:", data);
-            const filteredUsers = isLoggedIn
-                ? data.filter((user) => user.username !== username)
-                : data;
+            const filteredUsers = data.filter((user) => user.username !== username)
             setUsers(filteredUsers);
             console.log("Users fetched:", filteredUsers);
         } catch (err) {
@@ -203,50 +177,42 @@ const Chatbox = () => {
         }
     };
 
-    // Subscribe to private messages
-    const subscribePrivateMessages = (client, user) => {
-        client.subscribe(`/topic/messages/${user}`, (msg) => {
-            const receivedMessage = JSON.parse(msg.body);
-            const sender = receivedMessage.sender;
-            console.log(`Received private message from ${sender}:`, receivedMessage);
-
-            receivedMessage.originalContent = receivedMessage.content;
-
-            addPrivateMessage(sender, receivedMessage);
-
-            if (translateEnabled) {
-                translateMessage(receivedMessage.content)
-                    .then((translatedText) => {
-
-                        setPrivateMessages((prev) => {
-                            const userMessages = prev[sender] || [];
-                            if (userMessages.length === 0) {
-                                return prev;
-                            }
-
-                            const idx = userMessages.lastIndexOf(receivedMessage);
-
-                            if (idx !== -1) {
-                                userMessages[idx].translatedContent = translatedText;
-                            }
-
-                            return {
-                                ...prev,
-                                [sender]: [...userMessages]
-                            };
+        // Subscribe to private messages
+        const subscribePrivateMessages = (client, user) => {
+            client.subscribe(`/topic/messages/${user}`, (msg) => {
+                const receivedMessage = JSON.parse(msg.body);
+                const sender = receivedMessage.sender;
+                console.log(`Received private message from ${sender}:`, receivedMessage);
+                receivedMessage.originalContent = receivedMessage.content;
+                addPrivateMessage(sender, receivedMessage);
+                if (translateEnabled) {
+                    translateMessage(receivedMessage.content)
+                        .then((translatedText) => {
+                            setPrivateMessages((prev) => {
+                                const userMessages = prev[sender] || [];
+                                if (userMessages.length === 0) {
+                                    return prev;
+                                }
+                                const idx = userMessages.lastIndexOf(receivedMessage);
+                                if (idx !== -1) {
+                                    userMessages[idx].translatedContent = translatedText;
+                                }
+                                return {
+                                    ...prev,
+                                    [sender]: [...userMessages]
+                                };
+                            });
+                        })
+                        .catch((err) => {
+                            console.error("Error:", err);
                         });
-                    })
-                    .catch((err) => {
-                        console.error("Error:", err);
-                    });
-            }
-        });
-    };
-
+                }
+            });
+        };
 
     // Send message via WebSocket
     const sendMessage = (message) => {
-        if (stompClientRef.current && isLoggedIn) {
+        if (stompClientRef.current) {
             console.log("Sending message via WebSocket:", message);
             stompClientRef.current.publish({
                 destination: "/app/chat.sendMessage",
@@ -265,13 +231,6 @@ const Chatbox = () => {
         });
     };
 
-    // Effect to fetch users when chatbox is open and logged in
-    useEffect(() => {
-        if (isOpen && isLoggedIn) {
-            fetchUsers();
-        }
-    }, [isOpen, isLoggedIn]);
-
     // Effect to scroll to the latest message
     useEffect(() => {
         if (messagesEndRef.current) {
@@ -284,11 +243,22 @@ const Chatbox = () => {
         console.log(`Selected User: ${selectedUser}`);
     }, [selectedUser]);
 
+    const toggleTranslation = () => {
+        setTranslateEnabled((prev) => !prev);
+    };
+
+    const chatBackgroundStyle = {
+        backgroundImage: "url('/images/chat_2.png')",
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+        backgroundRepeat: "no-repeat",
+      
+    };
+
     useEffect(() => {
         const translateAllCurrentMessages = async () => {
             if (!selectedUser) return;
             const messages = privateMessages[selectedUser] || [];
-
             if (translateEnabled) {
                 for (let msg of messages) {
                     if (!msg.translatedContent) {
@@ -305,7 +275,6 @@ const Chatbox = () => {
                 }));
             }
         };
-
         if (translateEnabled) {
             translateAllCurrentMessages();
         }
@@ -313,6 +282,8 @@ const Chatbox = () => {
 
     // Cleanup WebSocket on component unmount
     useEffect(() => {
+        fetchUsers();
+        initializeWebSocket(username);
         return () => {
             disconnectWebSocket();
         };
@@ -320,103 +291,90 @@ const Chatbox = () => {
 
     return (
         <div>
-            {!isOpen && (
-                <div className={styles.chatIcon} onClick={toggleChatbox}></div>
-            )}
-            {isOpen && !isLoggedIn && (
-                <div className={styles.userSelection}>
-                    <h4>Select Your Username</h4>
-                    <ul className={styles.userList}>
-                        {users.map((user) => (
-                            <li
-                                key={user.id}
-                                className={styles.userItem}
-                                onClick={() => handleUsernameSelect(user.username)}>
-                                {user.username}
-                            </li>
-                        ))}
-                    </ul>
+            <div className={styles.chatContainer}>
+                <div className={styles.header}>
+                    <h4>Chat</h4>
                 </div>
-            )}
-            {isOpen && isLoggedIn && (
-                <div className={styles.chatContainer}>
-                    <div className={styles.header}>
-                        <h4>Chat</h4>
-                        <button className={styles.closeButton} onClick={toggleChatbox}>
-                        </button>
-                    </div>
-                    <div className={styles.mainContent}>
-                        <div className={styles.sidebar}>
-                            <h5>Users</h5>
-                            {users.length > 0 && (
-                                <ul>
-                                    {users.map((user) => (
+                <div className={styles.mainContent}>
+                    <div className={styles.sidebar}>
+                        <h5>Users</h5>
+                        {users.length > 0 && (
+                            <ul>
+                                {users
+                                    .filter((user) => user.username !== username)
+                                    .map((user) => (
                                         <li
                                             key={user.id}
                                             onClick={() => handleRecipientSelect(user.username)}
-                                            className={
-                                                selectedUser === user.username ? styles.active : ""
-                                        }>
+                                            className={selectedUser === user.username ? styles.active : ""}
+                                        >
                                             {user.username}
                                         </li>
                                     ))}
-                                </ul>
-                            )}
-                            {users.length === 0 && <p>No other users available.</p>}
+                            </ul>
+                        )}
+                        {users.length === 0 && <p>No other users available.</p>}
 
-                            <button onClick={toggleTranslation} style={{ marginTop: "1rem" }}>
+                        <button onClick={toggleTranslation} style={{ marginTop: "1rem" }}>
                                 {translateEnabled ? "Deactivate Translation" : "Activate Translation"}
-                            </button>
-                        </div>
-                        <div className={styles.messages}>
-                            {!selectedUser && <p>Choose a User to start</p>}
-                            {selectedUser && (
-                                <div className={styles.privateChat}>
-                                    <h5>Chat with {selectedUser}</h5>
-                                    <div className={styles.messagesContent}>
-                                        {privateMessages[selectedUser] &&
-                                            privateMessages[selectedUser].map((msg) => (
-                                                <div
-                                                    key={msg.id ? msg.id : Math.random()}
-                                                    className={
-                                                        msg.sender === username
-                                                            ? styles.userMessage
-                                                            : styles.otherMessage
-                                                    }>
-                                                    <strong>{msg.sender}</strong>: {
-                                                    (translateEnabled && msg.translatedContent)
-                                                        ? msg.translatedContent
-                                                        : msg.content
-                                                }
-                                                </div>
-                                            ))
-                                        }
-                                        <div ref={messagesEndRef} />
-                                    </div>
-                                </div>
-                            )}
-                        </div>
+                        </button>
                     </div>
-                    {isLoggedIn && selectedUser && (
-                        <div className={styles.inputContainer}>
-                            <input
-                                type="text"
-                                className={styles.input}
-                                value={newMessage}
-                                onChange={(e) => setNewMessage(e.target.value)}
-                                onKeyDown={(e) => handleKeyDown(e, selectedUser)}
-                                placeholder={`Message to ${selectedUser}...`}
-                            />
-                            <button onClick={() => handleSendMessage(selectedUser)} className={styles.sendButton}>
-                                Send
-                            </button>
-                        </div>
-                    )}
-                    {error && <div className={styles.error}>{error}</div>}
+                    <div className={styles.messages} style={chatBackgroundStyle}>
+                        {!selectedUser && <p>Choose a User to start</p>}
+                        {selectedUser && (
+                            <div className={styles.privateChat}>
+                                <div className={styles.chatHeader}>
+                                    Chat with {selectedUser}
+                                </div>
+                                <div className={styles.messagesContent}>
+                                    {privateMessages[selectedUser] &&
+                                        privateMessages[selectedUser].map((msg) => (
+                                            <div
+                                                key={msg.id ? msg.id : Math.random()}
+                                                className={
+                                                    msg.sender === username
+                                                        ? styles.userMessage
+                                                        : styles.otherMessage
+                                                }>
+                                                <div className={styles.messageContent}>
+                                                    {/* <strong>{msg.sender}</strong>: */}
+                                                    {
+                                                        (translateEnabled && msg.translatedContent)
+                                                            ? msg.translatedContent
+                                                            : msg.content
+                                                    }
+                                                </div>
+                                                <div className={styles.timestamp}>
+                                                    {new Date(msg.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                                                </div>
+                                            </div>
+                                        ))
+                                    }
+                                    <div ref={messagesEndRef} />
+                                </div>
+                            </div>
+                        )}
+                    </div>
                 </div>
-            )}
+                {selectedUser && (
+                    <div className={styles.inputContainer}>
+                        <input
+                            type="text"
+                            className={styles.input}
+                            value={newMessage}
+                            onChange={(e) => setNewMessage(e.target.value)}
+                            onKeyDown={(e) => handleKeyDown(e, selectedUser)}
+                            placeholder={`Message to ${selectedUser}...`}
+                        />
+                        <button onClick={() => handleSendMessage(selectedUser)} className={styles.sendButton}>
+                            Send
+                        </button>
+                    </div>
+                )}
+                {error && <div className={styles.error}>{error}</div>}
+            </div>
         </div>
     );
-};
+}
 
 export default Chatbox;
