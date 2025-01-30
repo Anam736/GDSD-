@@ -47,8 +47,8 @@ public class MediaController {
         return ResponseEntity.ok(mediaList);
     }
 
-    @GetMapping("/{id:\\d+}")
-    public ResponseEntity<Resource> serveFile(@PathVariable Long id) {
+    @GetMapping
+    public ResponseEntity<Resource> serveFile(@RequestParam("id") Long id) {
         Media media = mediaService.getMediaById(id);
         if (media == null) {
             return ResponseEntity.notFound().build();
