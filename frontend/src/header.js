@@ -78,6 +78,7 @@ const Header = () => {
     sessionStorage.removeItem("username");
     setUserType(null);
     setIsLoggedIn(false);
+    window.location.reload();
     goToHome();
   };
 
@@ -130,18 +131,6 @@ const Header = () => {
               )}
               <i className="bi bi-calendar fs-5 mx-2"></i>
               <i className="bi bi-envelope-fill fs-5 mx-2"></i>
-              <div className="position-relative mx-2">
-                <a href="#" className="notification">
-                  <i className="bi bi-chat-left-text fs-5 mx-2" onClick={handleMessages}></i>
-                  {unreadMessages > 0 && <span className="badge">{unreadMessages}</span>}
-                </a>
-              </div>
-            </div>
-          )}
-
-          {/* Icon Section for Admin*/}
-           {isLoggedIn && userType === "admin" && (
-            <div className="d-flex align-items-center me-3">
               <div className="position-relative mx-2">
                 <a href="#" className="notification">
                   <i className="bi bi-chat-left-text fs-5 mx-2" onClick={handleMessages}></i>

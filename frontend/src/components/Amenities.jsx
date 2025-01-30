@@ -3,8 +3,8 @@ import "../styles/Amenities.css";
 
 const Amenities = (listing) => {
 
-  const isNew = listing.listing.buildYear >= 2020;
-  const isFurnished = listing.listing.furnished;
+  const isNew = listing.buildYear >= 2020;
+  const isFurnished = listing.furnished;
   const hasWLAN = true;
 
   return (

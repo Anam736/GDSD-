@@ -127,34 +127,3 @@
   border-radius: 50%;
   background-color: #007bff;
 }
-
-
-@media (max-width: 990px) {
-/* Mobile Dropdown */
-.navbar-nav {
-  display: flex;
-  flex-direction: row;
-  padding-top: 10px;
-}
-
-.navbar-nav .nav-item {
-  padding: 8px 0;
-}
-
-.navbar-nav .nav-link {
-  font-size: 16px;
-  font-weight: 500;
-  color: #333;
-  transition: all 0.3s ease-in-out;
-}
-
-.navbar-nav .nav-link:hover {
-  color: #007bff;
-  padding-left: 5px;
-}
-
-.d-flex {
-  padding-bottom: 15px;  
-}
-
-}

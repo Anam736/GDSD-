@@ -7,23 +7,23 @@ const Details = (listing) => {
       <h4>Details</h4>
       <p>
         <ul>
-          <li>Is currently available: {JSON.stringify(listing.listing.available)}</li>
-          <li>Distance to the Hochschule: {JSON.stringify(listing.listing.distance)}</li>
-          <li>Number of rooms: {JSON.stringify(listing.listing.numberRooms)}</li>
-          <li>Type of heating: {JSON.stringify(listing.listing.typeHeating)}</li>
-          <li>Build in the year: {JSON.stringify(listing.listing.buildYear)}</li>
+          <li>Is currently available: {listing.available}</li>
+          <li>Distance to the Hochschule: {listing.distance}</li>
+          <li>Number of rooms: {listing.numberRooms}</li>
+          <li>Type of heating: {listing.typeHeating}</li>
+          <li>Build in the year: {listing.buildyear}</li>
         </ul>
       </p>
       <p>
         <strong>Description:</strong>
         <ul>
-          <li>{JSON.stringify(listing.listing.description)}</li>
+          <li>{listing.description}</li>
         </ul>
       </p>
       <p>
         <strong>Additional Details:</strong>
         <ul>
-          <li>{JSON.stringify(listing.listing.furtherDetails)}</li>
+          <li>{listing.furtherFeatures}</li>
         </ul>
       </p>
     </div>

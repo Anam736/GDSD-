@@ -6,12 +6,6 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-import jakarta.persistence.Temporal;  
-import jakarta.persistence.TemporalType; 
-
-import com.fasterxml.jackson.annotation.JsonFormat; 
-
-
 
 @Entity
 public class User {
@@ -26,11 +20,7 @@ public class User {
     private String email;
     private String userType;
     private int unreadMessages;
-
-    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd") 
-    @Temporal(TemporalType.DATE) 
     private Date doB;
-
     private String gender;
     private String contactNumber;
     private String studyProgram;

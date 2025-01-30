@@ -20,9 +20,13 @@
   color: #444;
 }
 
-.property-image-detail img {
+.property-image-detail .image-placeholder-detail {
+  background-color: #d3d3d3;
   height: 200px;
-  width: 350px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #555;
   margin: 10px 0;
 }
 
@@ -40,9 +44,8 @@
     font-size: 14px;
   }
 
-  .property-image-detail img {
+  .property-image-detail .image-placeholder-detail {
     height: 160px;
-    width: 310px;
   }
 
   .property-details-detail {
@@ -58,10 +61,8 @@
     font-size: 12px;
   }
 
-  .property-image-detail img {
+  .property-image-detail .image-placeholder-detail {
     height: 140px;
-    width: 270px;
-    margin-bottom: 20px;
   }
 
   .property-details-detail {

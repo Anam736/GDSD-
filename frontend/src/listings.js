@@ -22,10 +22,7 @@ export const getAllListings = () => {
 //Search 
 export const searchListings = (queryParams) => {
     return new Promise((resolve, reject) => {
-        const filteredParams = Object.fromEntries(
-            Object.entries(queryParams).filter(([key, value]) => value !== "")
-        );
-        const queryString = new URLSearchParams(filteredParams).toString();
+        const queryString = new URLSearchParams(queryParams).toString();
         fetch(`${API_URL}/search?${queryString}`)
             .then(response => {
                 if (!response.ok) {

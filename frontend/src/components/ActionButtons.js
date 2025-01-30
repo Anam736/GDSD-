@@ -1,17 +1,11 @@
 import React from 'react';
 import "../styles/ActionButtons.css";
-import { useNavigate } from "react-router-dom";
 
 
 function ActionButtons() {
-
-  const navigate = useNavigate();
-  
-  const goToHome = () => navigate("/");
-
   return (
     <div className="action-buttons">
-      <button type="button" className="back-button" onClick={goToHome}>
+      <button type="button" className="back-button">
         Back
       </button>
       <div className="right-buttons">

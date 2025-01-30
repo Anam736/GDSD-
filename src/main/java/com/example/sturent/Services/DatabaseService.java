@@ -64,14 +64,14 @@ public class DatabaseService {
         users[7].setUsername("Landlord3");
         users[8].setUsername("Landlord4");
         users[0].setUserType("admin");
-        users[1].setUserType("student");
-        users[2].setUserType("student");
-        users[3].setUserType("student");
-        users[4].setUserType("student");
-        users[5].setUserType("landlord");
-        users[6].setUserType("landlord");
-        users[7].setUserType("landlord");
-        users[8].setUserType("landlord");
+        users[0].setUserType("student");
+        users[0].setUserType("student");
+        users[0].setUserType("student");
+        users[0].setUserType("student");
+        users[0].setUserType("landlord");
+        users[0].setUserType("landlord");
+        users[0].setUserType("landlord");
+        users[0].setUserType("landlord");
         for(int i = 0; i < 9; i++) {
             users[i] = userRepository.save(users[i]);
         }
