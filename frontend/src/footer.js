@@ -5,8 +5,8 @@ import "./footer.css";
 
 const Footer = () => {
   return (
-    <footer className="footer">
-      <div className="container">
+    <footer className="footer bg-light py-3">
+      <div className="container text-center">
         <div className="row justify-content-center">
           <div className="col-auto">
             <a href="#faq" className="footer-link">FAQ</a>

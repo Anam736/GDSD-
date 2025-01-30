@@ -92,7 +92,7 @@ const AdminListings = () => {
         </div>
 
         <div className="row">
-          {listing_data.length === 0 ? (
+          {listings.length === 0 ? (
             <div className="text-center">No pending listings found.</div>
           ) : (
             listings.map((listing) => (
