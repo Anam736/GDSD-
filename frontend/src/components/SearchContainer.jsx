@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import useSpeechToText from "../hooks/useSpeechToText";
 import "../styles/SearchContainer.css";
 
 const SearchContainer = ({ setFilters }) => {
@@ -10,7 +11,42 @@ const SearchContainer = ({ setFilters }) => {
   const [available, setAvailable] = useState("");
   const [furnished, setFurnished] = useState("");
   const [isPopupOpen, setIsPopupOpen] = useState(false);
-  const [isLoggedIn, setIsLoggedIn] = useState(sessionStorage.getItem("userType") !== null);
+  const [isLoggedIn, setIsLoggedIn] = useState(
+    sessionStorage.getItem("userType") !== null
+  );
+  const [isProcessingCommand, setIsProcessingCommand] = useState(false);
+
+  const {
+    isListening,
+    transcription,
+    startListening,
+    stopListening,
+    commands,
+    setTranscription,
+    errorMessage,
+  } = useSpeechToText({ continuous: true });
+
+  const startStopListening = () => {
+    if (isListening) {
+      stopVoiceToText();
+    } else {
+      startListening();
+    }
+  };
+
+  const stopVoiceToText = () => {
+    setText(
+      (prevValue) =>
+        prevValue +
+        (transcription.length
+          ? (prevValue.length ? " " : "") + transcription
+          : "")
+    );
+    stopListening();
+    setTimeout(() => {
+      setIsProcessingCommand(false);
+    }, 500);
+  };
 
   const handleSearch = (e) => {
     e.preventDefault();
@@ -25,6 +61,31 @@ const SearchContainer = ({ setFilters }) => {
     });
   };
 
+  useEffect(() => {
+    if (!transcription || isProcessingCommand) return;
+
+    const cleanedTranscription = transcription
+      .trim()
+      .toLowerCase()
+      .replace(/\.$/, "");
+
+    commands.forEach((command) => {
+      if (cleanedTranscription.includes(command)) {
+        console.log(`${command} command detected!`);
+
+        setIsProcessingCommand(true);
+
+        if (command === "stop") {
+          stopVoiceToText();
+        } else if (command === "delete") {
+          setText("");
+          setTranscription("");
+          stopListening();
+        }
+      }
+    });
+  }, [transcription, isProcessingCommand]);
+
   return (
     <div>
       <div class="search-container">
@@ -37,14 +98,45 @@ const SearchContainer = ({ setFilters }) => {
               type="text"
               class="search-bar"
               placeholder="Start your own search..."
-              value={text}
+              disabled={isListening}
+              value={
+                isListening
+                  ? text +
+                    (transcription.length
+                      ? (text.length ? " " : "") + transcription
+                      : "")
+                  : text
+              }
               onChange={(e) => setText(e.target.value)}
             />
-            {/* TODO when pressing enter, also do search */}
             <button class="search-btn" onClick={handleSearch}>
               Search
             </button>
+            <button
+              className="search-btn-voice"
+              onClick={() => {
+                startStopListening();
+              }}
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                fill="white"
+                class="bi bi-mic"
+                viewBox="0 0 16 16"
+              >
+                <path d="M3.5 6.5A.5.5 0 0 1 4 7v1a4 4 0 0 0 8 0V7a.5.5 0 0 1 1 0v1a5 5 0 0 1-4.5 4.975V15h3a.5.5 0 0 1 0 1h-7a.5.5 0 0 1 0-1h3v-2.025A5 5 0 0 1 3 8V7a.5.5 0 0 1 .5-.5" />
+                <path d="M10 8a2 2 0 1 1-4 0V3a2 2 0 1 1 4 0zM8 0a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V3a3 3 0 0 0-3-3" />
+              </svg>
+              <span>{isListening ? "Stop" : "Start"}</span>
+            </button>
           </div>
+          {errorMessage && (
+            <div className="error-message">
+              <p>{errorMessage}</p>
+            </div>
+          )}
           <div className="dropdown-container">
             <div className="dropdown-container">
               <div className="dropdown">
