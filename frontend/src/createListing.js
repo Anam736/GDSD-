@@ -12,6 +12,7 @@ import Disclaimer from './components/Disclaimer';
 import Footer from "./footer";
 import Header from "./header";
 import { useNavigate } from "react-router-dom";
+import VoiceAssistant from './components/VoiceAssistant';
 
 function CreateListing() {
 
@@ -41,6 +42,12 @@ function CreateListing() {
     setFormData((prevData) => ({
       ...prevData,
       [name]: value,
+    }));
+  };
+  const handleVoiceTranscription = (transcript) => {
+    setFormData((prevData) => ({
+      ...prevData,
+      description: prevData.description + ' ' + transcript
     }));
   };
 
@@ -121,6 +128,8 @@ function CreateListing() {
     <main>
       <Disclaimer />
       <Header />
+      <VoiceAssistant onTranscription={handleVoiceTranscription} />
+
       <form onSubmit={handleSubmit} className="container">
         <div className="scrollable-container">
           <div className="create-new-listing">
