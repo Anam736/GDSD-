@@ -20,6 +20,8 @@ const Header = () => {
   }, [userType]);
 
   const fetchUsers = async () => {
+    if(sessionStorage.getItem("userType") === null)
+      return;
     try {
       const response = await fetch("/api/users/get?username=" +  username);
       if (!response.ok) {
@@ -68,6 +70,7 @@ const Header = () => {
   const goToCreateListing = () => navigate("/createListing");
   const goToUserProfile = () => navigate("/studentProfile");
   const goToLandlordProfile = () => navigate("/landlordProfile");
+  const goToHome = () => navigate("/");
   // Logout function
   const handleLogout = () => {
     sessionStorage.removeItem("userType");
@@ -75,7 +78,7 @@ const Header = () => {
     sessionStorage.removeItem("username");
     setUserType(null);
     setIsLoggedIn(false);
-    window.location.reload();
+    goToHome();
   };
 
   return (
@@ -104,7 +107,7 @@ const Header = () => {
         <div className="collapse navbar-collapse" id="navbarNav">
           <ul className="navbar-nav me-auto mb-2 mb-lg-0">
             <li className="nav-item">
-              <a className="nav-link active" aria-current="page" href="#home">Home</a>
+              <a className="nav-link active" aria-current="page" href="#home" onClick={goToHome}>Home</a>
             </li>
             <li className="nav-item">
               <a className="nav-link" href="#about">About</a>
@@ -136,6 +139,18 @@ const Header = () => {
             </div>
           )}
 
+          {/* Icon Section for Admin*/}
+           {isLoggedIn && userType === "admin" && (
+            <div className="d-flex align-items-center me-3">
+              <div className="position-relative mx-2">
+                <a href="#" className="notification">
+                  <i className="bi bi-chat-left-text fs-5 mx-2" onClick={handleMessages}></i>
+                  {unreadMessages > 0 && <span className="badge">{unreadMessages}</span>}
+                </a>
+              </div>
+            </div>
+          )}
+
 
           {/* Buttons Section */}
           {/* Buttons Section - Dynamic based on userType */}
@@ -148,12 +163,12 @@ const Header = () => {
                 </>
               ) : userType === "student" ? (
                 <>
-                  <button className="btn btn-primary btn-sm me-2" onClick={goToUserProfile}>Profile</button>
+                  <button className="btn btn-primary btn-sm me-2" onClick={goToUserProfile}>{username}</button>
                   <button className="btn btn-outline-secondary btn-sm" onClick={handleLogout}>Logout</button>
                 </>
               ) : userType === "landlord" ? (
                 <>
-                  <button className="btn btn-primary btn-sm me-2" onClick={goToLandlordProfile}>Profile</button>
+                  <button className="btn btn-primary btn-sm me-2" onClick={goToLandlordProfile}>{username}</button>
                   <button className="btn btn-outline-secondary btn-sm" onClick={handleLogout}>Logout</button>
                 </>
               ): null

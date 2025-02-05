@@ -60,11 +60,16 @@ public class ListingService {
         if (furnished != null) {
             spec = spec.and(ListingSpecification.isFurnished(furnished));
         }
+        spec = spec.and(ListingSpecification.isApproved());
         return listingRepository.findAll(spec);
     }
 
     public List<Listing> getPendingListings() {
         return listingRepository.findByApprovedFalse();
+    }
+
+    public List<Listing> getApprovedListings() {
+        return listingRepository.findByApprovedTrue();
     }
 
 }

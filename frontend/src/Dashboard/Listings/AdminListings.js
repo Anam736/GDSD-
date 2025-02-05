@@ -1,82 +1,137 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import "bootstrap/dist/css/bootstrap.min.css";
+import "./AdminListings.css";
 import Footer from "../../footer";
 import Header from "../../header";
-import Chatbox from "../../chatbox/chatbox";
 import Disclaimer from '../../components/Disclaimer';
 import { useNavigate } from "react-router-dom";
-import "./AdminListings.css";
 
 const AdminListings = () => {
-  const [listings, setListings] = useState([
-    { id: 1, name: "Pending Listing 1" },
-    { id: 2, name: "Pending Listing 2" },
-    { id: 3, name: "Pending Listing 3" },
-    { id: 4, name: "Pending Listing 4" },
-  ]);
 
   const navigate = useNavigate();
 
+  const [listings, setListings] = useState([]);
+  const [loading, setLoading] = useState(true);
+
   const goToAdminListings = () => {
     navigate("/adminListings");
+  };
+
+  const goToListing = (id) => {
+    navigate("/listing/" + id);
   };
 
   const goToAdminDash = () => {
     navigate("/admin");
   }
 
-  const goToListing = () => {
-    navigate("/listing");
-  }
+  // Fetch pending listings
+  useEffect(() => {
+    const fetchListings = async () => {
+      try {
+        const response = await fetch("/api/listings/pending");
+        if (!response.ok) throw new Error("Failed to fetch listings");
+        const data = await response.json();
+        setListings(data);
+      } catch (error) {
+        console.error("Error fetching listings:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchListings();
+  }, []);
 
-  const handleAction = (id, action) => {
-    console.log(`Listing ID: ${id}, Action: ${action}`);
+  // Handle Approve/Reject actions
+  const handleAction = async (id, action) => {
+    const endpoint =
+      action === "approved"
+        ? "/api/listings/approve?listingID=" + id
+        : "/api/listings/reject?listingID=" + id;
+    try {
+      const response = await fetch(endpoint, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+      });
+      if (!response.ok) throw new Error(`Failed to ${action} listing`);
+      setListings(listings.filter((listing) => listing.id !== id));
+    } catch (error) {
+      console.error(`Error while trying to ${action} listing:`, error);
+    }
   };
 
+  if (loading) {
+    return <div className="text-center my-5">Loading listings...</div>;
+  }
+
   return (
-    <div className="admin-listings">
+    <div>
       <Disclaimer />
       <Header />
-      <div className="tabs">
-        <button className="tab">Students</button>
-        <button className="tab">Landlords</button>
-        <button className="tab" onClick={goToAdminListings}>Listings</button>
-        <button className="tab dashboard-tab" onClick={goToAdminDash}>Listings</button>
-      </div>
-
-      <div className="search-bar">
-        <input type="text" placeholder="Search Entry..." />
-        <button>Search</button>
-      </div>
-
-      <div className="listings">
-        {listings.map((listing) => (
-          <div key={listing.id} className="listing-item">
-            <span>{listing.name}</span>
-            <div className="actions">
-              <button
-                className="action-btn view"
-                onClick={goToListing}
-              >
-                View
-              </button>
-              <button
-                className="action-btn approve"
-                onClick={() => handleAction(listing.id, "approved")}
-              >
-                Approve
-              </button>
-              <button
-                className="action-btn reject"
-                onClick={() => handleAction(listing.id, "rejected")}
-              >
-                Reject
-              </button>
+      <div className="container my-4">
+        <div className="d-flex justify-content-between mb-3">
+          <div className="nav nav-tabs">
+            <div className="tabs">
+              <button className="tab">Students</button>
+              <button className="tab">Landlords</button>
+              {/* <button className="tab" onClick={goToAdminListings}>Listings</button> */}
+              <button className="tab dashboard-tab" onClick={goToAdminDash}>Listings</button>
             </div>
           </div>
-        ))}
+        </div>
+
+        <div className="input-group mb-4">
+          <input
+            type="text"
+            className="form-control m-0"
+            placeholder="Search Entry..."
+          />
+          <button className="btn btn-secondary">Search</button>
+        </div>
+
+        <div className="row">
+          {listings.length === 0 ? (
+            <div className="text-center">No pending listings found.</div>
+          ) : (
+            listings.map((listing) => (
+              <div key={listing.listingID} className="col-md-6 col-lg-4 mb-4"> 
+                <div className="card">
+                  <div className="card-body">
+                    <h5 className="card-title">{listing.title}</h5>
+                    <div className="justify-content-between">
+                      <div class="img"> <img src = {listing.img} class="img-fluid" alt="image"/> </div>
+                      <div class="btns"> 
+                      <button
+                        className="btn btn-outline-secondary m-2"
+                        onClick={() => goToListing(listing.listingID)}
+                      >
+                        View
+                      </button>
+                      <button
+                        className="btn btn-success m-2"
+                        onClick={() => handleAction(listing.listingID, "approved")}
+                      >
+                        Approve
+                      </button>
+                      <button
+                        className="btn btn-danger m-2"
+                        onClick={() => handleAction(listing.listingID, "rejected")}
+                      >
+                        Reject
+                      </button>
+                      </div>
+                      
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))
+          )}
+        </div>
       </div>
       <Footer />
-      <Chatbox />;
     </div>
   );
 };
