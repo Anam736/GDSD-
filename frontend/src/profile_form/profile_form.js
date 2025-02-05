@@ -110,23 +110,6 @@ function ProfileForm() {
         formDataToSend.append("documents", fileInput.files[0]);
       }
 
-<<<<<<< Updated upstream
-        try {
-          // Send to Backend
-          const response = await fetch("http://localhost:8080/api/users/changeUserInfo", {
-            method: "POST",
-            body: formDataToSend,
-          });
-      
-          if (response.ok) {
-            console.log("Submitted data:", formDataToSend);
-          } else {
-            console.error("Failed to save User Info:", response.statusText);
-          }
-        } catch (error) {
-          console.error("Error connecting to backend:", error);
-        } finally {
-=======
       try {
         const response = await fetch("/api/users/changeUserInfo", {
           method: "POST",
@@ -135,7 +118,6 @@ function ProfileForm() {
 
         if (response.ok) {
           alert("Profile updated successfully!");
->>>>>>> Stashed changes
           goToStudentProfile();
         } else {
           const errorData = await response.json();
