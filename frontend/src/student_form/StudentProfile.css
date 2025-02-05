@@ -1,8 +1,15 @@
+/* General Styles */
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f9f9f9;
+  margin: 0;
+  padding: 0;
+}
+
 .profile-container {
   width: 80%;
   margin: 0 auto;
   padding: 20px;
-  font-family: Arial, sans-serif;
   background-color: #f9f9f9;
   border-radius: 8px;
   padding-bottom: 50px;
@@ -92,4 +99,127 @@
   background-color: #d3d3d3; /* Grey color */
   border-radius: 8px;
   margin-left: 170px; /* Position boxes closer to buttons */
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .profile-container {
+    width: 90%; /* Increase width on smaller screens */
+    padding: 15px;
+  }
+
+  .profile-avatar img {
+    width: 100px;
+    height: 100px;
+  }
+
+  .profile-details h2 {
+    font-size: 1.3rem; /* Slightly smaller title */
+  }
+
+  .profile-review {
+    font-size: 0.9rem;
+  }
+
+  .edit-button {
+    top: 120px; /* Adjusted for medium screens */
+  }
+
+  .profile-box {
+    width: 80%; /* Increase width on smaller screens */
+    margin-left: 0; /* Remove left margin for better positioning */
+  }
+
+  .favorites-button,
+  .compare-button {
+    width: 100%;
+    padding: 12px;
+  }
+}
+
+@media (max-width: 768px) {
+  .profile-container {
+    width: 95%; /* Even smaller screens */
+    padding: 10px;
+  }
+
+  .profile-avatar img {
+    width: 90px;
+    height: 90px;
+  }
+
+  .profile-details h2 {
+    font-size: 1.2rem;
+  }
+
+  .profile-review {
+    font-size: 0.85rem;
+  }
+
+  .profile-buttons {
+    align-items: center; /* Center buttons on mobile */
+  }
+
+  .profile-box {
+    width: 100%; /* Full width for profile boxes */
+    margin-left: 0;
+  }
+
+  .favorites-button,
+  .compare-button {
+    width: 100%;
+    padding: 15px;
+  }
+
+  .edit-button {
+    position: relative;
+    top: 0;
+    right: 0;
+    margin-top: 20px; /* Add some spacing */
+    width: 100%; /* Make the edit button take full width on mobile */
+    padding: 12px 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .profile-container {
+    width: 100%;
+    padding: 5px;
+  }
+
+  .profile-avatar img {
+    width: 80px;
+    height: 80px;
+  }
+
+  .profile-details h2 {
+    font-size: 1.1rem;
+  }
+
+  .profile-review {
+    font-size: 0.8rem;
+  }
+
+  .profile-buttons {
+    align-items: center;
+    margin-top: 15px;
+  }
+
+  .profile-box {
+    width: 100%; /* Ensure profile box is full-width */
+    margin-left: 0;
+  }
+
+  .favorites-button,
+  .compare-button {
+    width: 100%;
+    padding: 15px;
+  }
+
+  .edit-button {
+    padding: 12px 0;
+    font-size: 0.9rem;
+    width: 100%;
+    margin-top: 25px; /* Extra space for small screens */
+  }
 }
