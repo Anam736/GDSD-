@@ -1,12 +1,6 @@
 package com.example.sturent.Entities;
 
 import java.util.Date;
-
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.TemporalType;
 import jakarta.persistence.*;
 
 @Entity
@@ -18,13 +12,14 @@ public class Review {
     private int numericRating;
     private String description;
     private String title;
+
     @Temporal(TemporalType.DATE)
     private Date publishedDate;
 
-    // Standardkonstruktor
+    // Default Constructor
     public Review() {}
 
-    // Konstruktor mit Parametern
+    // Constructor with Parameters
     public Review(int numericRating, String description, String title, Date publishedDate) {
         this.numericRating = numericRating;
         this.description = description;
@@ -32,19 +27,17 @@ public class Review {
         this.publishedDate = publishedDate;
     }
 
-    // Getter und Setter
-
+    // Getters and Setters
     public Long getId() {
         return id;
     }
 
-    // Setter für ID (optional, je nach Anforderung)
     public void setId(Long id) {
         this.id = id;
     }
 
     public int getNumericRating() {
-        return this.numericRating;
+        return numericRating;
     }
 
     public void setNumericRating(int numericRating) {
@@ -52,7 +45,7 @@ public class Review {
     }
 
     public String getDescription() {
-        return this.description;
+        return description;
     }
 
     public void setDescription(String description) {
@@ -60,15 +53,15 @@ public class Review {
     }
 
     public String getTitle() {
-        return this.title;
+        return title;
     }
-    
+
     public void setTitle(String title) {
         this.title = title;
     }
 
     public Date getPublishedDate() {
-        return this.publishedDate;
+        return publishedDate;
     }
 
     public void setPublishedDate(Date publishedDate) {
