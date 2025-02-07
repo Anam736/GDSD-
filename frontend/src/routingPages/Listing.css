@@ -1,0 +1,52 @@
+/* General */
+.Filter {
+  background-color: #f1f1f1;
+}
+
+/*Left and Right */
+.container-listing {
+  display: flex; 
+  width: 100%;
+  padding: 0px 100px;
+}
+
+.left-section {
+  flex: 0 0 25%; 
+  background-color: #f1f1f1; 
+  padding: 20px;
+}
+
+.right-section {
+  flex: 0 0 75%; 
+  background-color: #f1f1f1;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+/* Tablets */
+@media (max-width: 768px) {
+  .container-listing {
+    flex-direction: column;  
+    padding: 0px 20px; 
+  }
+
+  .left-section,
+  .right-section {
+    flex: 0 0 100%; 
+    padding: 15px; 
+  }
+}
+
+/* Smartphones */
+@media (max-width: 576px) {
+  .container-listing {
+    flex-direction: column;  
+    padding: 0px 10px; 
+  }
+
+  .left-section,
+  .right-section {
+    flex: 0 0 100%; 
+    padding: 10px; 
+  }
+}

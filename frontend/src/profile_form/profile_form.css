@@ -1,0 +1,291 @@
+/* General Styles */
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f9f9fb;
+  margin: 0;
+  padding: 0;
+}
+
+.profile-form-container {
+  display: flex;
+  max-width: 1200px;
+  margin: 50px auto;
+  background: #ffffff;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  overflow: hidden;
+  padding-bottom: 50px;
+}
+
+.profile-sidebar {
+  width: 30%;
+  background: #f4f4f9;
+  padding: 20px;
+  text-align: center;
+}
+
+.profile-sidebar h2 {
+  color: #333;
+  margin-bottom: 20px;
+}
+
+.profile-picture {
+  margin: 20px auto;
+  width: 150px;
+  height: 150px;
+  background-color: #e0e0e0;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.profile-picture label {
+  color: #666;
+  font-size: 0.9em;
+  text-align: center;
+  cursor: pointer;
+}
+
+.profile-picture input[type="file"] {
+  display: none;
+}
+
+/* Form Styles */
+.profile-form {
+  width: 70%;
+  padding: 20px 30px;
+}
+
+h1,
+h2 {
+  color: #333;
+  margin-bottom: 20px;
+}
+
+h1 {
+  text-align: center;
+}
+
+section {
+  margin-bottom: 20px;
+}
+
+label {
+  display: block;
+  font-size: 0.9em;
+  margin-bottom: 5px;
+  color: #444;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 1em;
+  background-color: #f9f9f9;
+}
+
+input[type="file"] {
+  padding: 5px;
+}
+
+small {
+  color: #888;
+  font-size: 0.8em;
+  display: block;
+  margin-bottom: 10px;
+}
+
+/* Checkbox Styles */
+input[type="checkbox"] {
+  margin-right: 10px;
+}
+
+label > input[type="checkbox"] + span {
+  vertical-align: middle;
+}
+
+/* Button Styles */
+.form-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+}
+
+button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 4px;
+  font-size: 1em;
+  cursor: pointer;
+}
+
+.back-button {
+  background: #6c757d;
+  color: #fff;
+}
+
+.back-button:hover {
+  background: #5a6268;
+}
+
+.save-button {
+  background: #007bff;
+  color: #fff;
+}
+
+.save-button:hover {
+  background: #0056b3;
+}
+
+/* Error Message */
+.error-message {
+  color: #d9534f;
+  font-size: 0.85em;
+  margin-top: -10px;
+  margin-bottom: 10px;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .profile-form-container {
+    flex-direction: column;
+    padding: 20px;
+  }
+
+  .profile-sidebar {
+    width: 100%;
+    margin-bottom: 20px;
+  }
+
+  .profile-form {
+    width: 100%;
+  }
+
+  .profile-picture {
+    width: 120px;
+    height: 120px;
+  }
+
+  h1 {
+    font-size: 1.4rem; /* Slightly smaller title */
+  }
+
+  input,
+  select {
+    font-size: 0.9em;
+  }
+
+  .form-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .save-button,
+  .back-button {
+    width: 100%;
+    margin-top: 10px;
+  }
+}
+
+@media (max-width: 768px) {
+  .profile-form-container {
+    flex-direction: column;
+    padding: 15px;
+  }
+
+  .profile-sidebar {
+    width: 100%;
+    margin-bottom: 20px;
+  }
+
+  .profile-form {
+    width: 100%;
+    padding: 15px;
+  }
+
+  .profile-picture {
+    width: 100px;
+    height: 100px;
+  }
+
+  h1 {
+    font-size: 1.2rem;
+  }
+
+  .profile-picture label {
+    font-size: 0.8em;
+  }
+
+  .form-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .save-button,
+  .back-button {
+    width: 100%;
+    margin-top: 10px;
+  }
+
+  .save-button { 
+    margin-bottom: 50px;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 10px;
+  }
+
+  .profile-form-container {
+    flex-direction: column;
+    padding: 15px;
+  }
+
+  .profile-sidebar {
+    width: 100%;
+    margin-bottom: 15px;
+  }
+
+  .profile-form {
+    width: 100%;
+    padding: 10px;
+  }
+
+  .profile-picture {
+    width: 80px;
+    height: 80px;
+  }
+
+  h1 {
+    font-size: 1.1rem;
+  }
+
+  input,
+  select {
+    font-size: 0.9em;
+  }
+
+  .form-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .save-button,
+  .back-button {
+    width: 100%;
+    margin-top: 10px;
+  }
+
+  .save-button { 
+    margin-bottom: 70px;
+  }
+}

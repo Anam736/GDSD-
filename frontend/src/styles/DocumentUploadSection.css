@@ -1,0 +1,66 @@
+/* General Section Styling */
+.document-upload-section {
+  margin: 20px auto;
+  max-width: 800px;
+  padding: 20px;
+  background-color: #ffffff;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+}
+
+.section-title {
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+/* Upload Box Styling */
+
+
+
+/* Upload Icon Styling */
+.upload-icon {
+  font-size: 30px;
+  color: black;
+  margin-bottom: 5px;
+}
+
+/* Upload Button Styling */
+.upload-button {
+  padding: 10px 20px;
+  font-size: 14px;
+  color: black;
+  background-color: #d9d9d9;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.upload-button:hover {
+  background-color: #d9d9d9;
+}
+
+/* File Type Information */
+.file-types{
+  font-size: 14px;
+}
+
+
+.selected-files {
+  margin-top: 10px;
+ 
+}
+.heading{
+  background-color: #f4f4f4;
+}
+.selected-files ul {
+  list-style-type: none;
+  padding: 0;
+}
+
+.selected-files li {
+  margin-bottom: 5px;
+  font-size: 10px;
+}

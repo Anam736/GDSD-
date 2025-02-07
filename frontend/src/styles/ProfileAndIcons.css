@@ -1,0 +1,103 @@
+.profile-icons {
+  padding: 20px;
+  border-radius: 10px;
+  width: 100%;
+}
+
+.user-card {
+  display: flex;
+  align-items: center;
+  background-color: #d9d9d9;
+  padding: 10px;
+  border-radius: 5px;
+  margin-bottom: 15px;
+}
+
+.user-icon img {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  margin-right: 10px;
+}
+
+.user-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.user-name {
+  font-weight: bold;
+  margin: 0;
+}
+
+.member-since {
+  color: #555;
+  font-size: 14px;
+  margin: 0;
+}
+
+.action-buttons {
+  display: flex;
+  justify-content: space-around;
+  margin: 10px 0;
+}
+
+.icon-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-style: italic;
+  color: #000;
+}
+
+.bottom-buttons,
+.admin-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.admin-buttons button {
+  background-color: #433636a2;
+}
+
+.button {
+  background-color: #e0e0e0;
+  border: none;
+  padding: 10px;
+  border-radius: 5px;
+  text-align: center;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* Tablets */
+@media (max-width: 768px) {
+  .action-buttons {
+    flex-direction: column;
+    justify-content: center;
+    margin: 15px 0;
+  }
+
+  .icon-button {
+    font-size: 12px;
+  }
+}
+
+/* Smartphones */
+@media (max-width: 576px) {
+  .user-icon img {
+    width: 35px;
+    height: 35px;
+    margin-bottom: 10px;
+  }
+
+  .bottom-buttons,
+  .admin-buttons {
+    gap: 6px;
+  }
+
+  .button {
+    font-size: 10px;
+  }
+}

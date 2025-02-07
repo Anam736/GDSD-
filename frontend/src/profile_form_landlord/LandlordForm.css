@@ -1,0 +1,247 @@
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f9f9fb;
+  margin: 0;
+  padding: 0;
+}
+
+.landlord-profile-form-container {
+  display: flex;
+  max-width: 1200px;
+  margin: 50px auto;
+  background: #ffffff;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  overflow: hidden;
+  padding-bottom: 50px;
+}
+
+.landlord-sidebar {
+  width: 30%;
+  background: #f4f4f9;
+  padding: 20px;
+  text-align: center;
+}
+
+.landlord-sidebar h2 {
+  color: #333;
+  margin-bottom: 20px;
+}
+
+.landlord-profile-picture {
+  margin: 20px auto;
+  width: 150px;
+  height: 150px;
+  background-color: #e0e0e0;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.landlord-profile-picture label {
+  color: #666;
+  font-size: 0.9em;
+  text-align: center;
+  cursor: pointer;
+}
+
+.landlord-profile-picture input[type="file"] {
+  display: none;
+}
+
+.landlord-form {
+  width: 70%;
+  padding: 20px 30px;
+}
+
+h2 {
+  color: #333;
+  margin-bottom: 20px;
+}
+
+label {
+  display: block;
+  font-size: 0.9em;
+  margin-bottom: 5px;
+  color: #444;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 1em;
+  background-color: #f9f9f9;
+}
+
+input[type="file"] {
+  padding: 5px;
+}
+
+small {
+  color: #888;
+  font-size: 0.8em;
+  display: block;
+  margin-bottom: 10px;
+}
+
+button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 4px;
+  font-size: 1em;
+  cursor: pointer;
+}
+
+.back-button {
+  background: #6c757d;
+  color: #fff;
+}
+
+.save-button {
+  background: #007bff;
+  color: #fff;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .landlord-profile-form-container {
+    flex-direction: column;
+    padding: 20px;
+  }
+
+  .landlord-sidebar {
+    width: 100%;
+    margin-bottom: 20px;
+  }
+
+  .landlord-form {
+    width: 100%;
+  }
+
+  .profile-picture {
+    width: 120px;
+    height: 120px;
+  }
+
+  h1 {
+    font-size: 1.4rem; /* Slightly smaller title */
+  }
+
+  input,
+  select {
+    font-size: 0.9em;
+  }
+
+  .form-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .save-button,
+  .back-button {
+    width: 100%;
+    margin-top: 10px;
+  }
+}
+
+@media (max-width: 768px) {
+  .landlord-profile-form-container {
+    flex-direction: column;
+    padding: 15px;
+  }
+
+  .landlord-sidebar {
+    width: 100%;
+    margin-bottom: 20px;
+  }
+
+  .landlord-form {
+    width: 100%;
+    padding: 15px;
+  }
+
+  .profile-picture {
+    width: 100px;
+    height: 100px;
+  }
+
+  h1 {
+    font-size: 1.2rem;
+  }
+
+  .profile-picture label {
+    font-size: 0.8em;
+  }
+
+  .form-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .save-button,
+  .back-button {
+    width: 100%;
+    margin-top: 10px;
+  }
+
+  .save-button { 
+    margin-bottom: 50px;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 10px;
+  }
+
+  .landlord-profile-form-container {
+    flex-direction: column;
+    padding: 15px;
+  }
+
+  .landlord-sidebar {
+    width: 100%;
+    margin-bottom: 15px;
+  }
+
+  .landlord-form {
+    width: 100%;
+    padding: 10px;
+  }
+
+  .profile-picture {
+    width: 80px;
+    height: 80px;
+  }
+
+  h1 {
+    font-size: 1.1rem;
+  }
+
+  input,
+  select {
+    font-size: 0.9em;
+  }
+
+  .form-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .save-button,
+  .back-button {
+    width: 100%;
+    margin-top: 10px;
+  }
+
+  .save-button { 
+    margin-bottom: 70px;
+  }
+}
