@@ -32,6 +32,8 @@ const AdminListings = () => {
         const response = await fetch("/api/listings/pending");
         if (!response.ok) throw new Error("Failed to fetch listings");
         const data = await response.json();
+        console.log(data);
+        
         setListings(data);
       } catch (error) {
         console.error("Error fetching listings:", error);
@@ -56,12 +58,14 @@ const AdminListings = () => {
         },
       });
       if (!response.ok) throw new Error(`Failed to ${action} listing`);
-      setListings(listings.filter((listing) => listing.id !== id));
+      setListings((prevListings) =>
+        prevListings.filter((listing) => listing.listingID !== id)
+      );
     } catch (error) {
       console.error(`Error while trying to ${action} listing:`, error);
     }
   };
-
+  
   if (loading) {
     return <div className="text-center my-5">Loading listings...</div>;
   }
@@ -101,7 +105,7 @@ const AdminListings = () => {
                   <div className="card-body">
                     <h5 className="card-title">{listing.title}</h5>
                     <div className="justify-content-between">
-                      <div class="img"> <img src = {listing.img} class="img-fluid" alt="image"/> </div>
+                      <div class="img"> <img src = {listing.media?.[0]?.path} class="img-fluid" alt="image"/> </div>
                       <div class="btns"> 
                       <button
                         className="btn btn-outline-secondary m-2"
