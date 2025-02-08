@@ -3,8 +3,13 @@ import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { useNavigate } from "react-router-dom";
 
-const mapContainerStyle = { width: "90%", height: "80vh", margin: "0 auto", marginBottom: "20px" };
-const defaultCenter = [50.5526, 9.6752]; //centered on middle of fulda by default
+const defaultCenter = [50.5653, 9.6873]; //centered on hs fulda by default
+const mapContainerStyle = { 
+    width: "90%",
+    height: "80vh",
+    margin: "0 auto",
+    marginBottom: "20px",
+};
 
 
 
@@ -31,13 +36,13 @@ const MapSearch = ({ listings }) => {
                                 title: listing.title, 
                                 lat: parseFloat(lat), 
                                 lng: parseFloat(lon), 
-                                address: listing.address, 
                                 mediaId: listing.media?.[0]?.id, 
                                 icon: listing.media?.[0]?.path };
                         }
                         return null;
                     })
                 );
+
                 setMarkers(geocodedListings.filter((marker) => marker !== null));
             } catch (error) {
                 console.error("Error getting address markers: ", error);
@@ -65,23 +70,34 @@ const MapSearch = ({ listings }) => {
                 popupAnchor: [0, -50],
             });
 
-            const leafletMarker = L.marker([marker.lat, marker.lng], { icon: customIcon})
-            .addTo(map);
-            
+            const leafletMarker = L.marker([marker.lat, marker.lng], { icon: customIcon}).addTo(map);
             leafletMarker.bindTooltip(marker.title, {
                 permanent: false,
                 direction: "top"
             });
             leafletMarker.on("click", () => goToListing(marker.id));
         });
+        
+        const hsIcon = L.icon({
+            iconUrl: window.location.origin + "/pictures/HSFuldaLogo.jpg",
+            iconSize: [50, 50],
+            iconAnchor: [25, 50],
+            popupAnchor: [0, -50],
+        });
 
-        //Unmnount clenaup
+        const hsFuldaMarker = L.marker(defaultCenter, { icon: hsIcon }).addTo(map);
+        hsFuldaMarker.bindTooltip("Hochschule Fulda", {
+            permanent: false,
+            direction: "top"
+        });
+
+        //Unmnount cleanup
         return () => {
             map.remove();
         };
     }, [markers]);
 
-    return <div id="map" style={mapContainerStyle}></div>;
-}
+    return <div id="map" style={mapContainerStyle}></div>;           
+};
 
 export default MapSearch;

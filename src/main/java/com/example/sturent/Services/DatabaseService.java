@@ -44,21 +44,49 @@ public class DatabaseService {
     JdbcTemplate jdbcTemplate;
 
     private String[] addresses = {
-        "Abtstor 1, 36037 Fulda", "Adam-Trabert-Straße 5, 36037 Fulda", "Ahornweg 12, 36037 Fulda",
-        "Am Alten Schlachthof 3, 36037 Fulda", "Bahnhofstraße 10, 36037 Fulda", "Friedrichstraße 8, 36037 Fulda",
-        "Gerbergasse 4, 36037 Fulda", "Karlstraße 6, 36037 Fulda", "Marktstraße 2, 36037 Fulda",
-        "Mittelstraße 7, 36037 Fulda", "Nikolausstraße 9, 36037 Fulda", "Ohmstraße 11, 36037 Fulda",
-        "Rosengasse 5, 36037 Fulda", "Schulstraße 3, 36037 Fulda", "Wilhelmstraße 14, 36037 Fulda",
-        "Adalbert-Stifter-Straße 7, 36043 Fulda", "Aeneas-Hertzig-Straße 2, 36043 Fulda", "Altenmühle 6, 36043 Fulda",
-        "Altvaterstraße 8, 36043 Fulda", "Am Brückenacker 4, 36043 Fulda", "Am Eichwald 9, 36043 Fulda",
-        "Am Engelbach 1, 36043 Fulda", "Am Florentor 13, 36043 Fulda", "Am Hirtsrain 15, 36043 Fulda",
-        "Am Jagdstein 17, 36043 Fulda", "Am Kaisersacker 19, 36043 Fulda", "Am Kalkbruch 21, 36043 Fulda",
-        "Am Kapellenrain 23, 36043 Fulda", "Am Kleegarten 25, 36043 Fulda", "Am Kreuzacker 27, 36043 Fulda",
-        "Am Langen Acker 29, 36043 Fulda", "Am Rain 31, 36043 Fulda", "Am Rhönbad 33, 36043 Fulda",
-        "Am Röhlingsberg 35, 36043 Fulda", "Am Seeseberg 37, 36043 Fulda", "Am Zollhaus 39, 36043 Fulda",
-        "An der Bergwiese 41, 36043 Fulda", "An der Mauer 43, 36043 Fulda", "An Sankt Johann 45, 36043 Fulda",
-        "An Sankt Peter 47, 36043 Fulda"
+        "Bahnhofstraße 16, 36037 Fulda",
+        "Universitätsplatz 1, 36037 Fulda",
+        "Domplatz 1, 36037 Fulda",
+        "Pauluspromenade 2, 36037 Fulda",
+        "Mittelstraße 2-4, 36037 Fulda",
+        "Karl-Storch-Straße 2, 36041 Fulda",
+        "Magdeburger Straße 10, 36041 Fulda",
+        "Washingtonallee 5, 36041 Fulda",
+        "Frankfurter Straße 20, 36043 Fulda",
+        "Kreuzbergstraße 42b, 36043 Fulda",
+        "Propsteihof 3, 36100 Petersberg",
+        "Schulstraße 8, 36100 Petersberg",
+        "Am Florentor 13, 36043 Fulda",
+        "Am Jagdstein 17, 36043 Fulda",
+        "An der Mauer 43, 36093 Künzell",
+        "Am Zollhaus 39, 36093 Künzell",
+        "An Sankt Johann 45, 36100 Petersberg",
+        "An Sankt Peter 47, 36100 Petersberg",
+        "Am Seeseberg 37, 36100 Petersberg",
+        "Hauptstraße 15, 36124 Eichenzell",
+        "Schlossstraße 8, 36132 Eiterfeld",
+        "Kirchstraße 12, 36148 Kalbach",
+        "Marktplatz 5, 36151 Burghaun",
+        "Burgstraße 9, 36157 Ebersburg",
+        "Lindenstraße 6, 36160 Dipperz",
+        "Rhönstraße 18, 36163 Poppenhausen",
+        "Wiesenweg 7, 36167 Nüsttal",
+        "Brückenstraße 3, 36169 Rasdorf",
+        "Ringstraße 22, 36179 Bebra",
+        "Bahnhofstraße 5, 36199 Rotenburg an der Fulda",
+        "Gartenstraße 10, 36145 Hofbieber",
+        "Bergstraße 14, 36142 Tann (Rhön)",
+        "Schulweg 4, 36103 Flieden",
+        "Hauptstraße 30, 36137 Großenlüder",
+        "Lauterbacher Straße 50, 36166 Haunetal",
+        "Ringstraße 8, 36154 Hosenfeld",
+        "Friedhofsweg 11, 36136 Eiterfeld",
+        "Kirchgasse 2, 36119 Neuhof",
+        "Bahnhofstraße 8, 36110 Schlitz",
+        "Schloßstraße 1, 36199 Rotenburg an der Fulda"
     };
+    
+    
 
     public void resetDatabase() {
 

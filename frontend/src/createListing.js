@@ -34,6 +34,7 @@ function CreateListing() {
     roomSize: '',
     distance: '',
     isFurnished: false,
+    address: ''
   });
 
   const handleChange = (e) => {
