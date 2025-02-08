@@ -43,6 +43,23 @@ public class DatabaseService {
     @Autowired
     JdbcTemplate jdbcTemplate;
 
+    private String[] addresses = {
+        "Abtstor 1, 36037 Fulda", "Adam-Trabert-Straße 5, 36037 Fulda", "Ahornweg 12, 36037 Fulda",
+        "Am Alten Schlachthof 3, 36037 Fulda", "Bahnhofstraße 10, 36037 Fulda", "Friedrichstraße 8, 36037 Fulda",
+        "Gerbergasse 4, 36037 Fulda", "Karlstraße 6, 36037 Fulda", "Marktstraße 2, 36037 Fulda",
+        "Mittelstraße 7, 36037 Fulda", "Nikolausstraße 9, 36037 Fulda", "Ohmstraße 11, 36037 Fulda",
+        "Rosengasse 5, 36037 Fulda", "Schulstraße 3, 36037 Fulda", "Wilhelmstraße 14, 36037 Fulda",
+        "Adalbert-Stifter-Straße 7, 36043 Fulda", "Aeneas-Hertzig-Straße 2, 36043 Fulda", "Altenmühle 6, 36043 Fulda",
+        "Altvaterstraße 8, 36043 Fulda", "Am Brückenacker 4, 36043 Fulda", "Am Eichwald 9, 36043 Fulda",
+        "Am Engelbach 1, 36043 Fulda", "Am Florentor 13, 36043 Fulda", "Am Hirtsrain 15, 36043 Fulda",
+        "Am Jagdstein 17, 36043 Fulda", "Am Kaisersacker 19, 36043 Fulda", "Am Kalkbruch 21, 36043 Fulda",
+        "Am Kapellenrain 23, 36043 Fulda", "Am Kleegarten 25, 36043 Fulda", "Am Kreuzacker 27, 36043 Fulda",
+        "Am Langen Acker 29, 36043 Fulda", "Am Rain 31, 36043 Fulda", "Am Rhönbad 33, 36043 Fulda",
+        "Am Röhlingsberg 35, 36043 Fulda", "Am Seeseberg 37, 36043 Fulda", "Am Zollhaus 39, 36043 Fulda",
+        "An der Bergwiese 41, 36043 Fulda", "An der Mauer 43, 36043 Fulda", "An Sankt Johann 45, 36043 Fulda",
+        "An Sankt Peter 47, 36043 Fulda"
+    };
+
     public void resetDatabase() {
 
         userRepository.deleteAll();
@@ -91,13 +108,16 @@ public class DatabaseService {
         for(int i = 0; i < 40; i++) {
             Listing listing = new Listing("Demo Listing " + i, "Demo Listing", "This is just a demo listing", 
             50.0f*i, i%10!=0, i%10!=0, 100.0f, 10.0f, i%2==0, users[5+(i%4)].getUsername(), 2000+(i%20), 
-            "None", 3, "Central heating", new Date(2025-1900, 1-1, 1));
+            "None", 3, "Central heating", new Date(2025-1900, 1-1, 1), "");
             Set<Media> listingMedia = new HashSet<Media>();
             listingMedia.add(medias[i]);
             listingMedia.add(medias[40+i]);
             listing.setMedia(listingMedia);
             listing = listingRepository.save(listing);
             listings[i] = listing;
+        }
+        for (int i = 0; i < listings.length; i++) {
+            listings[i].setAddress(addresses[i]);
         }
 
         reportRepository.deleteAll();
