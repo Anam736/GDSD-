@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import "../styles/SearchContainer.css";
 
-const SearchContainer = ({ setFilters }) => {
+const SearchContainer = ({ setFilters, changeUseMap }) => {
   const [text, setText] = useState("");
   const [minPrice, setMinPrice] = useState(0);
   const [maxPrice, setMaxPrice] = useState(9999);
@@ -29,7 +29,7 @@ const SearchContainer = ({ setFilters }) => {
     <div>
       <div class="search-container">
         <div class="left-buttons">
-          <button class="left-btn">Map</button>
+          <button class="left-btn" onClick={changeUseMap} >Map</button>
         </div>
         <div class="search-content">
           <div class="search-bar-container">

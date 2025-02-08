@@ -41,6 +41,8 @@ public class Listing {
 
     private String typeHeating;
 
+    private String address;
+
     @Temporal(TemporalType.DATE)
     private Date publishedDate;
 
@@ -54,7 +56,7 @@ public class Listing {
 
     public Listing(String title, String subtitle, String description, Float price, Boolean available, Boolean approved,
                    Float size, Float distance, Boolean furnished, String landlordUsername, int buildYear, 
-                   String furtherFeatures, int numberRooms, String typeHeating, Date publishedDate) {
+                   String furtherFeatures, int numberRooms, String typeHeating, Date publishedDate, String address) {
         this.title = title;
         this.subtitle = subtitle;
         this.description = description;
@@ -70,6 +72,7 @@ public class Listing {
         this.numberRooms = numberRooms;
         this.typeHeating = typeHeating;
         this.publishedDate = publishedDate;
+        this.address = address;
     }
 
 
@@ -207,5 +210,13 @@ public class Listing {
 
     public void setTypeHeating(String typeHeating) {
         this.typeHeating = typeHeating;
+    }
+
+    public String getAddress() {
+        return address;
+    }
+
+    public void setAddress(String address) {
+        this.address = address;
     }
 }

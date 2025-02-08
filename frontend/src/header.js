@@ -126,7 +126,10 @@ const Header = () => {
             <div className="d-flex align-items-center me-3">
               <i className="bi bi-flag fs-5 mx-2"></i>
               {userType !== "student" && ( // Remove Plus Button for Students
-                <i className="bi bi-plus-circle-fill fs-5 mx-2" onClick={goToCreateListing}></i>
+                <i className="bi bi-plus-circle-fill fs-5 mx-2" 
+                  onClick={goToCreateListing}
+                  title="Create new Listing">
+                </i>
               )}
               <i className="bi bi-calendar fs-5 mx-2"></i>
               <i className="bi bi-envelope-fill fs-5 mx-2"></i>
