@@ -1,8 +1,7 @@
 import React, { useState } from "react";
 import "../styles/SearchContainer.css";
-import { useNavigate } from "react-router-dom";
 
-const SearchContainer = ({ setFilters }) => {
+const SearchContainer = ({ setFilters, changeUseMap }) => {
   const [text, setText] = useState("");
   const [minPrice, setMinPrice] = useState(0);
   const [maxPrice, setMaxPrice] = useState(9999);
@@ -26,15 +25,11 @@ const SearchContainer = ({ setFilters }) => {
     });
   };
 
-  const navigate = useNavigate();
-  
-  const goToMapSearch = () => navigate("/mapSearch");
-
   return (
     <div>
       <div class="search-container">
         <div class="left-buttons">
-          <button class="left-btn" onClick={goToMapSearch} >Map</button>
+          <button class="left-btn" onClick={changeUseMap} >Map</button>
         </div>
         <div class="search-content">
           <div class="search-bar-container">

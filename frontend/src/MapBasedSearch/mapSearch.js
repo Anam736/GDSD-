@@ -1,22 +1,21 @@
 import React, { useState, useEffect } from "react";
-import { getAllListings } from "../listings";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
+import { useNavigate } from "react-router-dom";
 
-const mapContainerStyle = { width: "100%", height: "500px" };
+const mapContainerStyle = { width: "90%", height: "80vh", margin: "0 auto", marginBottom: "20px" };
 const defaultCenter = [50.5526, 9.6752]; //centered on middle of fulda by default
 
-function MapSearch() {
-    const [listings, setListings] = useState([]);
+
+
+const MapSearch = ({ listings }) => {
     const [markers, setMarkers] = useState([]);
 
-    useEffect(() => {
-        const loadListings = async () => {
-              const data = await getAllListings();
-              setListings(data);
-        };
-        loadListings();
-    }, []);
+    const navigate = useNavigate();
+
+    const goToListing = (listingID) => {
+        navigate("/listing/" + listingID);
+    };
 
     useEffect(() => {
         const fetchCoordinates = async () => {
@@ -27,7 +26,14 @@ function MapSearch() {
                         const data = await response.json();
                         if (data.features.length > 0) {
                             const [lon, lat] = data.features[0].geometry.coordinates;
-                            return { id: listing.listingID, lat: parseFloat(lat), lng: parseFloat(lon), address: listing.address, mediaId: listing.media?.[0]?.id, icon: listing.media?.[0]?.path };
+                            return { 
+                                id: listing.listingID, 
+                                title: listing.title, 
+                                lat: parseFloat(lat), 
+                                lng: parseFloat(lon), 
+                                address: listing.address, 
+                                mediaId: listing.media?.[0]?.id, 
+                                icon: listing.media?.[0]?.path };
                         }
                         return null;
                     })
@@ -51,15 +57,22 @@ function MapSearch() {
 
         markers.forEach((marker) => {
             const customIcon = L.icon({
-                iconUrl: marker.icon.includes("exampleBuilding.jpg")? window.location.origin + "/" + marker.icon : window.location.origin + "/api/media?id=" + marker.mediaId,
+                iconUrl: marker.icon.includes("exampleBuilding.jpg")? 
+                    window.location.origin + "/" + marker.icon : 
+                    window.location.origin + "/api/media?id=" + marker.mediaId,
                 iconSize: [50, 50],
                 iconAnchor: [25, 50],
                 popupAnchor: [0, -50],
             });
 
-            L.marker([marker.lat, marker.lng], { icon: customIcon})
-            .bindPopup(marker.address)
+            const leafletMarker = L.marker([marker.lat, marker.lng], { icon: customIcon})
             .addTo(map);
+            
+            leafletMarker.bindTooltip(marker.title, {
+                permanent: false,
+                direction: "top"
+            });
+            leafletMarker.on("click", () => goToListing(marker.id));
         });
 
         //Unmnount clenaup
