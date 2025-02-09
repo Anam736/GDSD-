@@ -26,6 +26,18 @@ const SearchContainer = ({ setFilters, changeUseMap }) => {
     errorMessage,
   } = useSpeechToText({ continuous: true });
 
+  const removeStopFromTranscript = (transcription) => {
+    const cleanSentence = transcription.replace(/[.,!?;:()]/g, " ").trim();
+    const singleWords = cleanSentence.split(/\s+/); 
+    const lastWord = singleWords[singleWords.length - 1].toLowerCase(); 
+  
+    if (lastWord === "stop") {
+      words.pop();
+    }
+  
+    return words.join(" ");
+  };
+
   const startStopListening = () => {
     if (isListening) {
       stopVoiceToText();
@@ -35,11 +47,12 @@ const SearchContainer = ({ setFilters, changeUseMap }) => {
   };
 
   const stopVoiceToText = () => {
+    const updatedTranscription = removeStopFromTranscript(transcription);
     setText(
       (prevValue) =>
         prevValue +
-        (transcription.length
-          ? (prevValue.length ? " " : "") + transcription
+        (updatedTranscription.length
+          ? (prevValue.length ? " " : "") + updatedTranscription
           : "")
     );
     stopListening();
@@ -49,7 +62,7 @@ const SearchContainer = ({ setFilters, changeUseMap }) => {
   };
 
   const handleSearch = (e) => {
-    //stopVoiceToText();
+    stopVoiceToText();
     e.preventDefault();
     setFilters({
       minPrice,
