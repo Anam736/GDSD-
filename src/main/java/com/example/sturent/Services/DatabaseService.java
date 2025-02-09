@@ -43,6 +43,51 @@ public class DatabaseService {
     @Autowired
     JdbcTemplate jdbcTemplate;
 
+    private String[] addresses = {
+        "Bahnhofstraße 16, 36037 Fulda",
+        "Universitätsplatz 1, 36037 Fulda",
+        "Domplatz 1, 36037 Fulda",
+        "Pauluspromenade 2, 36037 Fulda",
+        "Mittelstraße 2-4, 36037 Fulda",
+        "Karl-Storch-Straße 2, 36041 Fulda",
+        "Magdeburger Straße 10, 36041 Fulda",
+        "Washingtonallee 5, 36041 Fulda",
+        "Frankfurter Straße 20, 36043 Fulda",
+        "Kreuzbergstraße 42b, 36043 Fulda",
+        "Propsteihof 3, 36100 Petersberg",
+        "Schulstraße 8, 36100 Petersberg",
+        "Am Florentor 13, 36043 Fulda",
+        "Am Jagdstein 17, 36043 Fulda",
+        "An der Mauer 43, 36093 Künzell",
+        "Am Zollhaus 39, 36093 Künzell",
+        "An Sankt Johann 45, 36100 Petersberg",
+        "An Sankt Peter 47, 36100 Petersberg",
+        "Am Seeseberg 37, 36100 Petersberg",
+        "Hauptstraße 15, 36124 Eichenzell",
+        "Schlossstraße 8, 36132 Eiterfeld",
+        "Kirchstraße 12, 36148 Kalbach",
+        "Marktplatz 5, 36151 Burghaun",
+        "Burgstraße 9, 36157 Ebersburg",
+        "Lindenstraße 6, 36160 Dipperz",
+        "Rhönstraße 18, 36163 Poppenhausen",
+        "Wiesenweg 7, 36167 Nüsttal",
+        "Brückenstraße 3, 36169 Rasdorf",
+        "Ringstraße 22, 36179 Bebra",
+        "Bahnhofstraße 5, 36199 Rotenburg an der Fulda",
+        "Gartenstraße 10, 36145 Hofbieber",
+        "Bergstraße 14, 36142 Tann (Rhön)",
+        "Schulweg 4, 36103 Flieden",
+        "Hauptstraße 30, 36137 Großenlüder",
+        "Lauterbacher Straße 50, 36166 Haunetal",
+        "Ringstraße 8, 36154 Hosenfeld",
+        "Friedhofsweg 11, 36136 Eiterfeld",
+        "Kirchgasse 2, 36119 Neuhof",
+        "Bahnhofstraße 8, 36110 Schlitz",
+        "Schloßstraße 1, 36199 Rotenburg an der Fulda"
+    };
+    
+    
+
     public void resetDatabase() {
 
         userRepository.deleteAll();
@@ -91,13 +136,16 @@ public class DatabaseService {
         for(int i = 0; i < 40; i++) {
             Listing listing = new Listing("Demo Listing " + i, "Demo Listing", "This is just a demo listing", 
             50.0f*i, i%10!=0, i%10!=0, 100.0f, 10.0f, i%2==0, users[5+(i%4)].getUsername(), 2000+(i%20), 
-            "None", 3, "Central heating", new Date(2025-1900, 1-1, 1));
+            "None", 3, "Central heating", new Date(2025-1900, 1-1, 1), "");
             Set<Media> listingMedia = new HashSet<Media>();
             listingMedia.add(medias[i]);
             listingMedia.add(medias[40+i]);
             listing.setMedia(listingMedia);
             listing = listingRepository.save(listing);
             listings[i] = listing;
+        }
+        for (int i = 0; i < listings.length; i++) {
+            listings[i].setAddress(addresses[i]);
         }
 
         reportRepository.deleteAll();

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import ListingCard from "./ListingCard";
 import SearchContainer from "./SearchContainer";
+import MapSearch from "../MapBasedSearch/mapSearch";
 import { getAllListings, searchListings } from "../listings";
 import { useNavigate } from "react-router-dom";
 
@@ -16,6 +17,11 @@ const Listings = () => {
     available: "",
     furnished: "",
   });
+  const [useMap, setUseMap] = useState(false);
+
+  const changeUseMap = () => {
+    setUseMap(prevState => !prevState);
+  };
 
   const navigate = useNavigate();
 
@@ -60,22 +66,24 @@ const Listings = () => {
 
   return (
     <div>
-      <SearchContainer setFilters={setFilters} />
-      <div>
-        {listings.length === 0 ? (
-          <p style={{ textAlign: "center" }}>
-            No results found. Start a new search!!!
-          </p>
-        ) : (
-          listings.map((listing) => (
-            <ListingCard
-              key={listing.id}
-              listing={listing}
-              onClick={() => goToListing(listing)}
-            />
-          ))
-        )}
-      </div>
+      <SearchContainer setFilters={setFilters} changeUseMap={changeUseMap} />
+      {useMap ? <MapSearch listings={listings}/> : 
+        <div>
+          {listings.length === 0 ? (
+            <p style={{ textAlign: "center" }}>
+              No results found. Start a new search!!!
+            </p>
+          ) : (
+            listings.map((listing) => (
+              <ListingCard
+                key={listing.id}
+                listing={listing}
+                onClick={() => goToListing(listing)}
+              />
+            ))
+          )}
+        </div>
+      }
     </div>
   );
 };

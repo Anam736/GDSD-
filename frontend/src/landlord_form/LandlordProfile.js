@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import "./LandlordProfile.css";
 import Footer from "../footer";
 import Header from "../header";
+import Disclaimer from '../components/Disclaimer';
 import { useNavigate } from "react-router-dom";
 
 const LandlordProfile = () => {
@@ -26,6 +27,7 @@ const LandlordProfile = () => {
 
   return (
     <div>
+      <Disclaimer />
       <Header />
       <div className="landlord-container">
       

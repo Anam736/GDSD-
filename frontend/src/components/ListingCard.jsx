@@ -30,8 +30,8 @@ const ListingCard = ({ listing, onClick }) => {
           <div className="property-info">
             <h4>{listing.title}</h4>
             <span>Rating: 4.5</span>
-            <p>Leipziger Str. 125</p>
-            <p>Size: {listing.size} sq ft</p>
+            <p>{listing.address}</p>
+            <p>Size: {listing.size} sq m</p>
             <h10>Total Rent: {listing.price} EUR</h10>
             <div className="property-actions">
               <a href="#">+Compare</a>

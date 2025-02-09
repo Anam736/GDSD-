@@ -1,19 +1,19 @@
-import React, { useEffect, useRef, useState, useCallback } from "react";
+import React, { useEffect, useRef, useState} from "react";
 
 const useSpeechToText = (options) => {
   const [isListening, setIsListening] = useState(false);
   const [transcription, setTranscription] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
-  const recgonitionRef = useRef(null);
-  const [commands, setCommands] = useState(["stop", "delete"]);
+  const recognitionRef = useRef(null);
+  const commands = ["stop", "delete"];
 
   useEffect(() => {
     if (!("webkitSpeechRecognition" in window)) {
       console.log("Speech Recognition is not supported");
       return;
     }
-    recgonitionRef.current = new window.webkitSpeechRecognition();
-    const recognition = recgonitionRef.current;
+    recognitionRef.current = new window.webkitSpeechRecognition();
+    const recognition = recognitionRef.current;
     recognition.interimResults = options.interimResults || true;
     recognition.lang = options.lang || "en-US";
     recognition.continuous = options.continuous || true;
@@ -38,10 +38,7 @@ const useSpeechToText = (options) => {
     recognition.onerror = (event) => {
       switch (event.error) {
         case "no-speech":
-          setErrorMessage("No speech detected.");
-          setTimeout(() => {
-            recognition.start(); 
-          }, 1000);
+          setErrorMessage("No speech detected. Please try again later.");
           break;
 
         case "audio-capture":
@@ -79,16 +76,16 @@ const useSpeechToText = (options) => {
   }, []);
 
   const startListening = () => {
-    if (recgonitionRef.current && !isListening) {
-      recgonitionRef.current.start();
+    if (recognitionRef.current && !isListening) {
+      recognitionRef.current.start();
       setIsListening(true);
       setErrorMessage("");
     }
   };
 
   const stopListening = () => {
-    if (recgonitionRef.current && isListening) {
-      recgonitionRef.current.stop();
+    if (recognitionRef.current && isListening) {
+      recognitionRef.current.stop();
       setIsListening(false);
     }
   };
