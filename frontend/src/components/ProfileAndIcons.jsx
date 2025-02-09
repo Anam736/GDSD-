@@ -1,10 +1,53 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import "../styles/ProfileAndIcons.css";
 
 const ProfileAndIcons = () => {
-  const [isLoggedIn, setIsLoggedIn] = useState(sessionStorage.getItem("userType") !== null);
+  const [isLoggedIn, setIsLoggedIn] = useState(
+    sessionStorage.getItem("userType") !== null
+  );
   const [hasWaitlist, setHasWaitlist] = useState(false);
-  const [isAdmin, setIsAdmin] = useState(sessionStorage.getItem("userType") === "admin");
+  const [isAdmin, setIsAdmin] = useState(
+    sessionStorage.getItem("userType") === "admin"
+  );
+  const [favoriteListings, setFavoriteListings] = useState([]);
+  const [notification, setNotification] = useState("");
+
+  // TODO: change here, for now hardcoded
+  const hardcodedListing = {
+    id: "listing-123",
+    title: "Cozy Apartment in Fulda",
+    price: "800€/month",
+  };
+
+  useEffect(() => {
+    const savedFavoriteListings = JSON.parse(localStorage.getItem("favoriteListings")) || [];
+    setFavoriteListings(savedFavoriteListings);
+  }, []);
+
+  const handleFavoriteListing = () => {
+    setFavoriteListings((prevFavoriteListings) => {
+      const isAlreadyFavoriteListing = prevFavoriteListings.some(
+        (listing) => listing.id === hardcodedListing.id
+      );
+      const updatedFavoriteListings = isAlreadyFavoriteListing
+        ? prevFavoriteListings.filter((listing) => listing.id !== hardcodedListing.id)
+        : [...prevFavoriteListings, hardcodedListing];
+
+      localStorage.setItem("favoriteListings", JSON.stringify(updatedFavoriteListings));
+
+      setNotification(
+        isAlreadyFavoriteListing ? "Removed the listing from your favorites" : "Added the listing to your favorites"
+      );
+
+      setTimeout(() => setNotification(""), 2000);
+
+      return updatedFavoriteListings;
+    });
+  };
+
+  const isAlreadyFavoriteListing = favoriteListings.some(
+    (listing) => listing.id === hardcodedListing.id
+  );
 
   return (
     <div className="profile-icons">
@@ -54,7 +97,15 @@ const ProfileAndIcons = () => {
           <div className="bottom-buttons">
             {hasWaitlist && <button className="button">Enter Waitlist</button>}
             <button className="button">Save as PDF</button>
-            <button className="button">Favorite</button>
+            <button
+              className="button"
+              onClick={handleFavoriteListing}
+            >
+              <span style={{ fontWeight: isAlreadyFavoriteListing ? "bold" : "normal" }}>
+                {isAlreadyFavoriteListing ? "Favorited" : "Favorite"}
+              </span>
+            </button>
+            {notification && <p className="notification-favorite">{notification}</p>}
             <button className="button">Add to Compare</button>
           </div>
         </div>
@@ -70,3 +121,4 @@ const ProfileAndIcons = () => {
 };
 
 export default ProfileAndIcons;
+
