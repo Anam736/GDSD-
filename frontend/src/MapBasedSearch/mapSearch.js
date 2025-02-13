@@ -15,6 +15,7 @@ const mapContainerStyle = {
 
 const MapSearch = ({ listings }) => {
     const [markers, setMarkers] = useState([]);
+    const [isLoading, setIsLoading] = useState(true);
 
     const navigate = useNavigate();
 
@@ -91,13 +92,20 @@ const MapSearch = ({ listings }) => {
             direction: "top"
         });
 
+        setIsLoading(false);
+
         //Unmnount cleanup
         return () => {
             map.remove();
         };
     }, [markers]);
 
-    return <div id="map" style={mapContainerStyle}></div>;           
+    return (
+        <div class="test">
+            {isLoading && (<p class="LoadingMap">Map is  loading...</p>)}
+            <div id='map' style={mapContainerStyle}></div>
+        </div>
+    );        
 };
 
 export default MapSearch;
