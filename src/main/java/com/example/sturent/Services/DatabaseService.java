@@ -85,9 +85,31 @@ public class DatabaseService {
         "Bahnhofstraße 8, 36110 Schlitz",
         "Schloßstraße 1, 36199 Rotenburg an der Fulda"
     };
+    float[] latitudes = {
+        50.55326315000001f, 50.5521274f, 50.5540585f, 50.5555427f, 
+        50.551147f, 50.53615155f, 50.55137065f, 50.5514647f, 
+        50.5403678f, 50.538814099999996f, 50.55952145f, 50.595237f, 
+        50.55073715f, 50.5508535f, 50.530165f, 50.5128401f, 
+        50.5532205f, 50.5546212f, 50.569071949999994f, 50.496625f, 
+        50.7647556f, 50.4223438f, 50.697452f, 50.48508905f, 
+        50.5441548f, 50.486781300000004f, 50.63498175f, 50.7120413f, 
+        50.95532015f, 50.9926267f, 50.582225699999995f, 50.6432162f, 
+        50.4067483f, 50.5913434f, 50.7667f, 50.4889406f, 
+        50.765934099999996f, 50.4551247f, 50.67474625f, 51.018118f
+    };
+    float[] longitudes = {
+        9.68160350786236f, 9.678510017152583f, 9.671874835709485f, 9.6738886f, 
+        9.675986404704034f, 9.6751319f, 9.592564140410799f, 9.661943319008238f, 
+        9.676090696143618f, 9.69730349409791f, 9.713268884607544f, 9.738661124517787f, 
+        9.694509249999996f, 9.696337699999997f, 9.682202f, 9.716960491020425f, 
+        9.710939f, 9.705428880592105f, 9.704211320783962f, 9.6799555f, 
+        9.796657145106016f, 9.641910285371804f, 9.728324044299924f, 9.798926742366465f, 
+        9.801493390077212f, 9.872038806765554f, 9.814377528544355f, 9.8854058f, 
+        9.808039757202675f, 9.770312150000002f, 9.781968390988368f, 10.031590199999998f, 
+        9.5791691f, 9.50367994137911f, 9.6667f, 9.47168035f, 
+        9.7968135422121f, 9.6138064f, 9.5629351f, 9.7487639f
+    };
     
-    
-
     public void resetDatabase() {
 
         userRepository.deleteAll();
@@ -136,7 +158,7 @@ public class DatabaseService {
         for(int i = 0; i < 40; i++) {
             Listing listing = new Listing("Demo Listing " + i, "Demo Listing", "This is just a demo listing", 
             50.0f*i, i%10!=0, i%10!=0, 100.0f, 10.0f, i%2==0, users[5+(i%4)].getUsername(), 2000+(i%20), 
-            "None", 3, "Central heating", new Date(2025-1900, 1-1, 1), "");
+            "None", 3, "Central heating", new Date(2025-1900, 1-1, 1), "", 0.0f, 0.0f);
             Set<Media> listingMedia = new HashSet<Media>();
             listingMedia.add(medias[i]);
             listingMedia.add(medias[40+i]);
@@ -146,6 +168,8 @@ public class DatabaseService {
         }
         for (int i = 0; i < listings.length; i++) {
             listings[i].setAddress(addresses[i]);
+            listings[i].setLat(latitudes[i]);
+            listings[i].setLon(longitudes[i]);
         }
 
         reportRepository.deleteAll();

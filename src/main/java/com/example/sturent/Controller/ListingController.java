@@ -40,7 +40,9 @@ public class ListingController {
         @RequestParam("numberRooms") int numberRooms,
         @RequestParam("typeHeating") String typeHeating,
         @RequestParam("files") MultipartFile[] files,
-        @RequestParam("address") String address) {
+        @RequestParam("address") String address,
+        @RequestParam("lat") float lat,
+        @RequestParam("lon") float lon) {
         try {
             Set<Media> medias = new HashSet<>();
             for(MultipartFile file : files) {
@@ -65,6 +67,8 @@ public class ListingController {
             newListing.setTypeHeating(typeHeating);
             newListing.setMedia(medias);
             newListing.setAddress(address);
+            newListing.setLat(lat);
+            newListing.setLon(lon);
             Listing createdListing = listingService.saveListing(newListing);
             return ResponseEntity.ok(createdListing);
         } catch (Exception e) {

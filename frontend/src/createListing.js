@@ -34,7 +34,9 @@ function CreateListing() {
     roomSize: '',
     distance: '',
     isFurnished: false,
-    address: ''
+    address: '',
+    lon: '',
+    lat: ''
   });
 
   const handleChange = (e) => {
@@ -84,6 +86,7 @@ function CreateListing() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    await fetchCoordinates();
     console.log(formData);
     const formDataToSend = new FormData();
 
@@ -116,6 +119,20 @@ function CreateListing() {
       console.error("Error connecting to backend:", error);
       alert("An error occurred while creating the listing.");
     }
+  };
+
+  const fetchCoordinates = async () => {
+    try {
+      const response = await fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(formData.address)}`);
+      const data = await response.json();
+      if (data.features.length > 0) {
+          const [lon, lat] = data.features[0].geometry.coordinates;
+          formData.lon = lon;
+          formData.lat = lat;
+      }
+    } catch (error) {
+      console.error("Error getting address coordinates: ", error);
+    }                               
   };
 
   return (
