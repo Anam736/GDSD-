@@ -15,6 +15,8 @@ import { useNavigate } from "react-router-dom";
 
 function CreateListing() {
 
+  const [username, setUsername] = useState(sessionStorage.getItem("username"));
+
   const navigate = useNavigate();
 
   const goToHome = () => navigate("/");
@@ -37,6 +39,7 @@ function CreateListing() {
     address: '',
     lon: '',
     lat: ''
+    username: username
   });
 
   const handleChange = (e) => {

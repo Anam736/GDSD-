@@ -3,6 +3,7 @@ import "./LandlordProfile.css";
 import Footer from "../footer";
 import Header from "../header";
 import Disclaimer from '../components/Disclaimer';
+import LandlordListings from '../components/LandlordListings';
 import { useNavigate } from "react-router-dom";
 
 const LandlordProfile = () => {
@@ -61,6 +62,8 @@ const LandlordProfile = () => {
           </div>
         </div>
       </div>
+      <h3 className="landlord-listings">Posted Listings</h3>
+      <LandlordListings />
       <Footer />
     </div>
   );
