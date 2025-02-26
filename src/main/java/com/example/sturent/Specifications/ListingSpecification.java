@@ -19,7 +19,8 @@ public class ListingSpecification {
             boolean isFloat;
             for (String attribute : attributeNames) {
                 if (attribute.equals("title") || attribute.equals("subtitle") || attribute.equals("description") 
-                || attribute.equals("landlordUsername") || attribute.equals("furtherFeatures") || attribute.equals("typeHeating")) {
+                || attribute.equals("landlordUsername") || attribute.equals("furtherFeatures") || attribute.equals("typeHeating")
+                || attribute.equals("address")) {
                     for (String keyword : keywords) {
                         Predicate predicate = criteriaBuilder.like(
                             criteriaBuilder.lower(root.get(attribute)),

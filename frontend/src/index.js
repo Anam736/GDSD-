@@ -36,7 +36,6 @@ root.render(
         <Route path="/studentProfile" element={< StudentProfile/>} />
         <Route path="/landlordForm" element={< LandlordForm/>} />
         <Route path="/studentForm" element={< ProfileForm/>} />
-        <Route path="/mapSearch" element={< MapSearch/>} />
        </Routes>
     </Router>
   </React.StrictMode>
