@@ -1,6 +1,7 @@
 package com.example.sturent.Entities;
 
 import java.util.Date;
+import java.util.HashSet;
 import java.util.Set;
 import jakarta.persistence.*;
 
@@ -235,6 +236,9 @@ public class User {
     }
 
     public Set<Listing> getFavoriteListings() {
+        if (favoriteListings == null) {
+            favoriteListings = new HashSet<>();
+        }
         return favoriteListings;
     }
 
