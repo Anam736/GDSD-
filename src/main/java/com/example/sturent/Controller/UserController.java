@@ -12,7 +12,9 @@ import com.example.sturent.Repositories.UserRepository;
 import com.auth0.jwt.JWT;
 import com.auth0.jwt.algorithms.Algorithm;
 import com.example.sturent.Entities.User;
+import com.example.sturent.Entities.Listing;
 import com.example.sturent.Services.UserService;
+import com.example.sturent.Services.ListingService;
 
 import java.text.SimpleDateFormat;
 import java.util.*;
@@ -22,6 +24,9 @@ public class UserController {
 
     @Autowired
     private UserService userService;
+
+    @Autowired
+    private ListingService listingService;
 
     @PostMapping("/api/users/add")
     public ResponseEntity<Map<String, String>> addUser(@RequestBody User user) {
@@ -151,6 +156,20 @@ public class UserController {
         return ResponseEntity.ok(users);
     }
 
+    @GetMapping("/api/users/getFavorites")
+    public ResponseEntity<?> getFavoriteListings(@RequestParam String username) {
+        try {
+            Optional<User> oUser = userService.findUserByUsername(username);
+            if(!oUser.isPresent()) {
+                return ResponseEntity.status(404).body("User not found.");
+            }
+            return ResponseEntity.ok(oUser.get().getFavoriteListings());
+        } catch (Exception e) {
+            e.printStackTrace();
+            return ResponseEntity.status(500).body("Error getting favorites: " + e.getMessage());
+        }
+    }
+
     @PostMapping("/api/users/resetUnreadMessages")
     public ResponseEntity<?> resetUnreadMessages(@RequestParam String username) {
         boolean result = userService.resetUnreadMessages(username);
@@ -187,16 +206,36 @@ public class UserController {
         if(userService.checkUserNameExists(username)) {
             return ResponseEntity.ok(false);
         }
-        User newUser = new User(username, "Max", "Musterman", password, email, userType, 0);
+        User newUser = new User(username, username, username, password, email, userType, 0);
         userService.saveUser(newUser);
         return ResponseEntity.ok(true);
     }
 
-    /*Get token  from frontend
-    JWTVerifier ver = JWT.require(Algorithm.HMAC256("123"));
-    DecodedJWT cleanToken = ver.verify(token);
-    String username = cleanToken.getSubject();*/
-
+    @PostMapping("/api/users/addFavorite")
+    public ResponseEntity<?> addFavorite(@RequestBody Map<String, Object> request) {
+        try {
+            String username = (String) request.get("username");
+            Long id = (Long) request.get("listingID");
+            Optional<Listing> oListing = listingService.findListingById(id);
+            if(!oListing.isPresent()) {
+                return ResponseEntity.status(404).body("Listing not found.");
+            }
+            Optional<User> oUser = userService.findUserByUsername(username);
+            if(!oUser.isPresent()) {
+                return ResponseEntity.status(404).body("User not found.");
+            }
+            Listing listing = oListing.get();
+            User user = oUser.get();
+            Set<Listing> favorites = user.getFavoriteListings();
+            favorites.add(listing);
+            user.setFavoriteListings(favorites);
+            userService.saveUser(user);
+            return ResponseEntity.ok("Added listing to favorites.");
+        } catch (Exception e) {
+            e.printStackTrace();
+            return ResponseEntity.status(500).body("Error adding favorite listing: " + e.getMessage());
+        }
+    }
 
     @GetMapping("/api/users/getToken")
     public ResponseEntity<String> getToken(@RequestParam(value = "username") String username) {
