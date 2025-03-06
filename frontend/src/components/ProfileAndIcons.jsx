@@ -1,52 +1,102 @@
 import React, { useState, useEffect } from "react";
+import { getAllListings } from "../listings";
 import "../styles/ProfileAndIcons.css";
 
-const ProfileAndIcons = () => {
-  const [isLoggedIn, setIsLoggedIn] = useState(
-    sessionStorage.getItem("userType") !== null
-  );
-  const [hasWaitlist, setHasWaitlist] = useState(false);
-  const [isAdmin, setIsAdmin] = useState(
-    sessionStorage.getItem("userType") === "admin"
-  );
+const ProfileAndIcons = (listing) => {
+  const isLoggedIn = sessionStorage.getItem("userType") !== null;
+  const hasWaitlist = false;
+  const isAdmin = sessionStorage.getItem("userType") === "admin";
+  const [listings, setListings] = useState([]);
   const [favoriteListings, setFavoriteListings] = useState([]);
   const [notification, setNotification] = useState("");
-
-  // TODO: change here, for now hardcoded
-  const hardcodedListing = {
-    id: "listing-123",
-    title: "Cozy Apartment in Fulda",
-    price: "800€/month",
-  };
+  const [currentListing, setCurrentListing] = useState("");
+  const [usersFavoriteListings, setUsersFavoriteListings] = useState([]);
 
   useEffect(() => {
-    const savedFavoriteListings = JSON.parse(localStorage.getItem("favoriteListings")) || [];
-    setFavoriteListings(savedFavoriteListings);
+
+    const username = sessionStorage.getItem("username");
+    if (!username) {
+      console.log("No username found in session storage.");
+      return;
+    }
+
+    fetch(`/api/users/getFavorites?username=${username}`)
+      .then(response => response.json())
+      .then(data => {
+        console.log("Fetched favorites:", data);
+        setUsersFavoriteListings(data);
+      })
+      .catch(error => console.error("Error fetching favorites:", error));
   }, []);
 
   const handleFavoriteListing = () => {
-    setFavoriteListings((prevFavoriteListings) => {
-      const isAlreadyFavoriteListing = prevFavoriteListings.some(
-        (listing) => listing.id === hardcodedListing.id
-      );
-      const updatedFavoriteListings = isAlreadyFavoriteListing
-        ? prevFavoriteListings.filter((listing) => listing.id !== hardcodedListing.id)
-        : [...prevFavoriteListings, hardcodedListing];
+    const loadListings = async () => {
+      const data = await getAllListings();
+      setListings(data);
+    };
+    loadListings();
 
-      localStorage.setItem("favoriteListings", JSON.stringify(updatedFavoriteListings));
+    setCurrentListing(
+      listings.find(
+        (listingNew) => listingNew.listingID === listing.listing.listingID
+      )
+    );
 
-      setNotification(
-        isAlreadyFavoriteListing ? "Removed the listing from your favorites" : "Added the listing to your favorites"
-      );
+    const username = sessionStorage.getItem("username");
+    if (!username) {
+      console.log("User is not logged in.");
+      return;
+    }
 
-      setTimeout(() => setNotification(""), 2000);
+    if (!currentListing) {
+      console.log("Listing not loaded yet. Please try again in a few seconds.");
+      return;
+    }
 
-      return updatedFavoriteListings;
-    });
+    const isAlreadyFavorite = usersFavoriteListings.some(
+      (listingUser) => listingUser.listingID === currentListing.listingID
+    );
+    console.log(isAlreadyFavorite);
+
+    const url = isAlreadyFavorite
+      ? "/api/users/deleteFavorite"
+      : "/api/users/addFavorite"; 
+
+    const method = isAlreadyFavorite ? "DELETE" : "POST"; 
+
+    fetch(url, {
+      method: method,
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        username,
+        listingID: Number(currentListing.listingID),
+      }),
+    })
+      .then((response) => response.text())
+      .then((data) => {
+        console.log("Response from backend:", data);
+
+        setListings((prevListings) =>
+          prevListings.map((listing) =>
+            listing.listingID === currentListing.listingID
+              ? { ...listing, isFavorite: !isAlreadyFavorite } 
+              : listing
+          )
+        );
+
+        const message = isAlreadyFavorite
+          ? "Removed the listing from your favorites"
+          : "Added the listing to your favorites";
+        setNotification(message);
+        setTimeout(() => setNotification(""), 2000);
+      })
+      .catch((error) => {
+        console.error("Error handling favorite:", error);
+      });
   };
 
-  const isAlreadyFavoriteListing = favoriteListings.some(
-    (listing) => listing.id === hardcodedListing.id
+  const isAlreadyFavoriteListing = usersFavoriteListings.some(
+    (listingUser) => listingUser.listingID === listing.listing.listingID
   );
 
   return (
@@ -97,15 +147,18 @@ const ProfileAndIcons = () => {
           <div className="bottom-buttons">
             {hasWaitlist && <button className="button">Enter Waitlist</button>}
             <button className="button">Save as PDF</button>
-            <button
-              className="button"
-              onClick={handleFavoriteListing}
-            >
-              <span style={{ fontWeight: isAlreadyFavoriteListing ? "bold" : "normal" }}>
+            <button className="button" onClick={handleFavoriteListing}>
+              <span
+                style={{
+                  fontWeight: isAlreadyFavoriteListing ? "bold" : "normal",
+                }}
+              >
                 {isAlreadyFavoriteListing ? "Favorited" : "Favorite"}
               </span>
             </button>
-            {notification && <p className="notification-favorite">{notification}</p>}
+            {notification && (
+              <p className="notification-favorite">{notification}</p>
+            )}
             <button className="button">Add to Compare</button>
           </div>
         </div>
@@ -121,4 +174,3 @@ const ProfileAndIcons = () => {
 };
 
 export default ProfileAndIcons;
-

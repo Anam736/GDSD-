@@ -38,7 +38,7 @@ public class User {
     private String pets;
     private String roomateGender;
 
-    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE})
     @JoinColumn(name = "user_id")
     private Set<Listing> favoriteListings;
 

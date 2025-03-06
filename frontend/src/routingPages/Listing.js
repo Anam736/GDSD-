@@ -4,7 +4,6 @@ import './Listing.css';
 import Footer from "../footer";
 import Header from "../header";
 import Disclaimer from '../components/Disclaimer';
-import SearchContainer from '../components/SearchContainer';
 import ProfileAndIcons from '../components/ProfileAndIcons';
 import ListingCardDetail from "../components/ListingCardDetail";
 import Map from "../components/Map";
@@ -13,7 +12,6 @@ import Details from "../components/Details";
 
 
 function Listing() {
-  const [isAdmin, setIsAdmin] = useState((sessionStorage.getItem("userType") === "admin"));
   const [isLoading, setLoading] = useState(true);
   const [listing, setListing] = useState(null);
 
@@ -47,7 +45,7 @@ function Listing() {
       <Header />
       <div className="container-listing">
         <div className="left-section">
-          <ProfileAndIcons />
+          <ProfileAndIcons listing={listing} />
         </div>
         <div className="right-section">
           <ListingCardDetail listing={listing}/>

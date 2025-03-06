@@ -215,7 +215,14 @@ public class UserController {
     public ResponseEntity<?> addFavorite(@RequestBody Map<String, Object> request) {
         try {
             String username = (String) request.get("username");
-            Long id = (Long) request.get("listingID");
+            Object idObject = request.get("listingID");
+            Long id = null;
+
+            if (idObject instanceof Integer) {
+                id = ((Integer) idObject).longValue(); 
+            } else if (idObject instanceof Long) {
+                id = (Long) idObject;  
+            }
             Optional<Listing> oListing = listingService.findListingById(id);
             if(!oListing.isPresent()) {
                 return ResponseEntity.status(404).body("Listing not found.");
@@ -234,6 +241,39 @@ public class UserController {
         } catch (Exception e) {
             e.printStackTrace();
             return ResponseEntity.status(500).body("Error adding favorite listing: " + e.getMessage());
+        }
+    }
+
+    @DeleteMapping("/api/users/deleteFavorite")
+    public ResponseEntity<?> deleteFavorite(@RequestBody Map<String, Object> request) {
+        try {
+            String username = (String) request.get("username");
+            Object idObject = request.get("listingID");
+            Long id = null;
+
+            if (idObject instanceof Integer) {
+                id = ((Integer) idObject).longValue(); 
+            } else if (idObject instanceof Long) {
+                id = (Long) idObject;  
+            }
+            Optional<Listing> oListing = listingService.findListingById(id);
+            if(!oListing.isPresent()) {
+                return ResponseEntity.status(404).body("Listing not found.");
+            }
+            Optional<User> oUser = userService.findUserByUsername(username);
+            if(!oUser.isPresent()) {
+                return ResponseEntity.status(404).body("User not found.");
+            }
+            Listing listing = oListing.get();
+            User user = oUser.get();
+            Set<Listing> favorites = user.getFavoriteListings();
+            favorites.remove(listing);
+            user.setFavoriteListings(favorites);
+            userService.saveUser(user);
+            return ResponseEntity.ok("Removed listing to favorites.");
+        } catch (Exception e) {
+            e.printStackTrace();
+            return ResponseEntity.status(500).body("Error removing favorite listing: " + e.getMessage());
         }
     }
 
