@@ -15,6 +15,7 @@ const mapContainerStyle = {
 
 const MapSearch = ({ listings }) => {
     const [markers, setMarkers] = useState([]);
+    const [isLoading, setIsLoading] = useState(true);
 
     const navigate = useNavigate();
 
@@ -23,33 +24,24 @@ const MapSearch = ({ listings }) => {
     };
 
     useEffect(() => {
-        const fetchCoordinates = async () => {
-            try {
-                const geocodedListings = await Promise.all(
-                    listings.map(async (listing) => {
-                        const response = await fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(listing.address)}`);
-                        const data = await response.json();
-                        if (data.features.length > 0) {
-                            const [lon, lat] = data.features[0].geometry.coordinates;
-                            return { 
-                                id: listing.listingID, 
-                                title: listing.title, 
-                                lat: parseFloat(lat), 
-                                lng: parseFloat(lon), 
-                                mediaId: listing.media?.[0]?.id, 
-                                icon: listing.media?.[0]?.path };
-                        }
-                        return null;
-                    })
-                );
-
-                setMarkers(geocodedListings.filter((marker) => marker !== null));
-            } catch (error) {
-                console.error("Error getting address markers: ", error);
-            }
-        };
-        if(listings.length > 0)
-            fetchCoordinates();
+        const createMarkers = async () => {
+            const listingMarkers = await Promise.all(listings.map((listing) => {
+                return {
+                    id: listing.listingID,
+                    title: listing.title,
+                    lat: listing.lat,
+                    lon: listing.lon,
+                    mediaId: listing.media?.[0]?.id,
+                    icon: listing.media?.[0]?.path
+                };
+            }));
+            setMarkers(listingMarkers);
+            console.log(listingMarkers);
+        }
+        if(listings.length > 0) {
+            createMarkers();
+        }
+            
     }, [listings]);
 
     useEffect(() => {
@@ -70,7 +62,7 @@ const MapSearch = ({ listings }) => {
                 popupAnchor: [0, -50],
             });
 
-            const leafletMarker = L.marker([marker.lat, marker.lng], { icon: customIcon}).addTo(map);
+            const leafletMarker = L.marker([marker.lat, marker.lon], { icon: customIcon}).addTo(map);
             leafletMarker.bindTooltip(marker.title, {
                 permanent: false,
                 direction: "top"
@@ -91,13 +83,20 @@ const MapSearch = ({ listings }) => {
             direction: "top"
         });
 
+        setIsLoading(false);
+
         //Unmnount cleanup
         return () => {
             map.remove();
         };
     }, [markers]);
 
-    return <div id="map" style={mapContainerStyle}></div>;           
+    return (
+        <div class="test">
+            {isLoading && (<p class="LoadingMap">Map is  loading...</p>)}
+            <div id='map' style={mapContainerStyle}></div>
+        </div>
+    );        
 };
 
 export default MapSearch;
