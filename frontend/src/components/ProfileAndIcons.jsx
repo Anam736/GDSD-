@@ -1,98 +1,66 @@
 import React, { useState, useEffect } from "react";
-import { getAllListings } from "../listings";
 import "../styles/ProfileAndIcons.css";
 
 const ProfileAndIcons = (listing) => {
   const isLoggedIn = sessionStorage.getItem("userType") !== null;
   const hasWaitlist = false;
   const isAdmin = sessionStorage.getItem("userType") === "admin";
-  const [listings, setListings] = useState([]);
-  const [favoriteListings, setFavoriteListings] = useState([]);
+  const isLandlord = sessionStorage.getItem("userType") === "landlord";
   const [notification, setNotification] = useState("");
-  const [currentListing, setCurrentListing] = useState("");
   const [usersFavoriteListings, setUsersFavoriteListings] = useState([]);
 
   useEffect(() => {
-
     const username = sessionStorage.getItem("username");
     if (!username) {
-      console.log("No username found in session storage.");
       return;
     }
 
     fetch(`/api/users/getFavorites?username=${username}`)
-      .then(response => response.json())
-      .then(data => {
-        console.log("Fetched favorites:", data);
+      .then((response) => response.json())
+      .then((data) => {
         setUsersFavoriteListings(data);
       })
-      .catch(error => console.error("Error fetching favorites:", error));
+      .catch((error) => console.error("Error fetching favorites:", error));
   }, []);
 
-  const handleFavoriteListing = () => {
-    const loadListings = async () => {
-      const data = await getAllListings();
-      setListings(data);
-    };
-    loadListings();
-
-    setCurrentListing(
-      listings.find(
-        (listingNew) => listingNew.listingID === listing.listing.listingID
-      )
-    );
-
+  const handleFavoriteListing = async () => {
     const username = sessionStorage.getItem("username");
-    if (!username) {
-      console.log("User is not logged in.");
-      return;
-    }
 
-    if (!currentListing) {
-      console.log("Listing not loaded yet. Please try again in a few seconds.");
-      return;
-    }
+    const listingID = listing.listing.listingID;
 
     const isAlreadyFavorite = usersFavoriteListings.some(
-      (listingUser) => listingUser.listingID === currentListing.listingID
+      (listingUser) => listingUser.listingID === listingID
     );
-    console.log(isAlreadyFavorite);
 
     const url = isAlreadyFavorite
       ? "/api/users/deleteFavorite"
-      : "/api/users/addFavorite"; 
+      : "/api/users/addFavorite";
+    const method = isAlreadyFavorite ? "DELETE" : "POST";
 
-    const method = isAlreadyFavorite ? "DELETE" : "POST"; 
-
-    fetch(url, {
-      method: method,
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        username,
-        listingID: Number(currentListing.listingID),
-      }),
-    })
-      .then((response) => response.text())
-      .then((data) => {
-        console.log("Response from backend:", data);
-
-        setListings((prevListings) =>
-          prevListings.map((listing) =>
-            listing.listingID === currentListing.listingID
-              ? { ...listing, isFavorite: !isAlreadyFavorite } 
-              : listing
-          )
-        );
-
-        const message = isAlreadyFavorite
-          ? "Removed the listing from your favorites"
-          : "Added the listing to your favorites";
-        setNotification(message);
-        setTimeout(() => setNotification(""), 2000);
-      })
-      .catch((error) => {
-        console.error("Error handling favorite:", error);
+    try {
+      const response = await fetch(url, {
+        method: method,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ username, listingID }),
       });
+
+      if (!response.ok) throw new Error("Failed to update favorite");
+
+      setUsersFavoriteListings((prevFavorites) =>
+        isAlreadyFavorite
+          ? prevFavorites.filter((fav) => fav.listingID !== listingID)
+          : [...prevFavorites, { listingID }]
+      );
+
+      setNotification(
+        isAlreadyFavorite
+          ? "Removed the listing from your favorites"
+          : "Added the listing to your favorites"
+      );
+      setTimeout(() => setNotification(""), 2000);
+    } catch (error) {
+      console.error("Error handling favorite:", error);
+    }
   };
 
   const isAlreadyFavoriteListing = usersFavoriteListings.some(
@@ -110,7 +78,7 @@ const ProfileAndIcons = (listing) => {
           <p className="member-since">Member since May 2024</p>
         </div>
       </div>
-      {(isLoggedIn || isAdmin === false) && (
+      {isLoggedIn && isAdmin === false && (
         <div>
           <div className="action-buttons">
             {hasWaitlist === false && (
@@ -144,23 +112,27 @@ const ProfileAndIcons = (listing) => {
             </div>
           </div>
 
-          <div className="bottom-buttons">
-            {hasWaitlist && <button className="button">Enter Waitlist</button>}
-            <button className="button">Save as PDF</button>
-            <button className="button" onClick={handleFavoriteListing}>
-              <span
-                style={{
-                  fontWeight: isAlreadyFavoriteListing ? "bold" : "normal",
-                }}
-              >
-                {isAlreadyFavoriteListing ? "Favorited" : "Favorite"}
-              </span>
-            </button>
-            {notification && (
-              <p className="notification-favorite">{notification}</p>
-            )}
-            <button className="button">Add to Compare</button>
-          </div>
+          {isLandlord === false && (
+            <div className="bottom-buttons">
+              {hasWaitlist && (
+                <button className="button">Enter Waitlist</button>
+              )}
+              <button className="button">Save as PDF</button>
+              <button className="button" onClick={handleFavoriteListing}>
+                <span
+                  style={{
+                    fontWeight: isAlreadyFavoriteListing ? "bold" : "normal",
+                  }}
+                >
+                  {isAlreadyFavoriteListing ? "Favorited" : "Favorite"}
+                </span>
+              </button>
+              {notification && (
+                <p className="notification-favorite">{notification}</p>
+              )}
+              <button className="button">Add to Compare</button>
+            </div>
+          )}
         </div>
       )}
       {isAdmin && (
