@@ -13,6 +13,8 @@ import Footer from "./footer";
 import Header from "./header";
 import { useNavigate } from "react-router-dom";
 import VoiceAssistant from './components/VoiceAssistant';
+import { extractListingDetails } from './components/NLPprocessor';
+
 
 function CreateListing() {
 
@@ -45,11 +47,14 @@ function CreateListing() {
     }));
   };
   const handleVoiceTranscription = (transcript) => {
+    const extracted = extractListingDetails(transcript); // <- NLP logic
     setFormData((prevData) => ({
       ...prevData,
+      ...extracted,
       description: prevData.description + ' ' + transcript
     }));
   };
+  
 
   const handleMediaFileChange = (e) => {
     const newFiles = Array.from(e.target.files).filter(
