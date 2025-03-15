@@ -13,6 +13,7 @@ import Login from './Login.js';
 import Register from './Register.js';
 import CreateListing from './createListing.js';
 import LandlordProfile from './landlord_form/LandlordProfile.js';
+import Calendar from './routingPages/Calendar';
 import StudentProfile from './student_form/StudentProfile.js';
 import LandlordForm from './profile_form_landlord/LandlordForm.js';
 import ProfileForm from './profile_form/profile_form.js';
@@ -32,6 +33,7 @@ root.render(
         <Route path="/adminListings" element={< AdminListings/>} />
         <Route path="/login" element={< Login/>} />
         <Route path="/register" element={< Register/>} />
+        <Route path='/calendar' element={<Calendar/>} />
         <Route path="/createListing" element={< CreateListing/>} />
         <Route path="/landlordProfile" element={< LandlordProfile/>} />
         <Route path="/studentProfile" element={< StudentProfile/>} />

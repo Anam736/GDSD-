@@ -68,6 +68,7 @@ const Header = () => {
   const goToLogin = () => navigate("/login");
   const goToRegister = () => navigate("/register");
   const goToCreateListing = () => navigate("/createListing");
+  const goToCalendar = () => navigate("/calendar");
   const goToUserProfile = () => navigate("/studentProfile");
   const goToLandlordProfile = () => navigate("/landlordProfile");
   const goToHome = () => navigate("/");
@@ -127,7 +128,7 @@ const Header = () => {
                   title="Create new Listing">
                 </i>
               )}
-              <i className="bi bi-calendar fs-5 mx-2"></i>
+              <i className="bi bi-calendar fs-5 mx-2" onClick={goToCalendar}></i>
               <i className="bi bi-envelope-fill fs-5 mx-2"></i>
               <div className="position-relative mx-2">
                 <a href="#" className="notification">
