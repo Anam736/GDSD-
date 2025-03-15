@@ -74,7 +74,7 @@ function Listing() {
           <ListingCardDetail listing={listing}/>
           <Details listing={listing}/>
           <Amenities listing={listing}/>
-          <Map />
+          <Map listing={listing}/>
         </div>
       </div>
       <Footer />
