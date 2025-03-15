@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useImperativeHandle, forwardRef } from "react";
 import "bootstrap/dist/css/bootstrap.min.css";
 import { useNavigate } from "react-router-dom";
 import './header.css';
@@ -6,7 +6,7 @@ import Chatbox from "./chatbox/chatbox";
 
 
 
-const Header = ({registerHandleMessages = null}) => {
+const Header = forwardRef((props, ref) => {
   const navigate = useNavigate();
   const [unreadMessages, setUnreadMessages] = useState(0);
   const [username, setUsername] = useState(sessionStorage.getItem("username"));
@@ -18,6 +18,12 @@ const Header = ({registerHandleMessages = null}) => {
     setUserType(sessionStorage.getItem("userType"));
     setIsLoggedIn(userType !== null);
   }, [userType]);
+
+  useImperativeHandle(ref, () => ({
+    toggleMessages: () => {
+      setIsOpen(prev => !prev);
+    },
+  }));
 
   const fetchUsers = async () => {
     if(sessionStorage.getItem("userType") === null)
@@ -42,10 +48,6 @@ const Header = ({registerHandleMessages = null}) => {
     setIsOpen((prev) => !prev);
     deleteUnreadMessages();
   }
-
-  useEffect(() => {
-    registerHandleMessages(() => handleMessages);
-  }, [registerHandleMessages]);
 
   const deleteUnreadMessages = async () => {
     try {
@@ -191,6 +193,6 @@ const Header = ({registerHandleMessages = null}) => {
       </div>
     </nav>
   );
-};
+});
 
 export default Header;

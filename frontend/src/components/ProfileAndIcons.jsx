@@ -1,13 +1,12 @@
 import React, { useEffect, useState } from "react";
-import html2canvas from "html2canvas";
-import jsPDF from "jspdf";
 import "../styles/ProfileAndIcons.css";
 
-const ProfileAndIcons = ({listing, downloadPDF, handleMessagesCallBack}) => {
+const ProfileAndIcons = ({listing, downloadPDF, headerRef}) => {
   const [isLoggedIn, setIsLoggedIn] = useState(sessionStorage.getItem("userType") !== null);
   const [hasWaitlist, setHasWaitlist] = useState(false);
   const [isAdmin, setIsAdmin] = useState(sessionStorage.getItem("userType") === "admin");
   const [landlord, setLandlord] = useState(null);
+  const [isLoading, setIsLoading] = useState(true);
 
   // Handle Approve/Reject actions
   const handleAction = async (id, action) => {
@@ -22,16 +21,16 @@ const ProfileAndIcons = ({listing, downloadPDF, handleMessagesCallBack}) => {
           "Content-Type": "application/json",
         },
       });
-      if (!response.ok) throw new Error("Failed to ${action} listing");
+      if (!response.ok) throw new Error("Failed to " + action + " listing");
     } catch (error) {
-      console.error("Error while trying to ${action} listing: ", error);
+      console.error("Error while trying to " + action + " listing: ", error);
     }
   };
 
   useEffect(() => {
       const getLandlord = async () => {
         try {
-          const response = await fetch("/api/users/get?username=" + listing.listing.landlordUsername, {
+          const response = await fetch("/api/users/get?username=" + listing.landlordUsername, {
             method: "GET",
             headers: {
               "Content-Type": "application/json",
@@ -40,11 +39,23 @@ const ProfileAndIcons = ({listing, downloadPDF, handleMessagesCallBack}) => {
           if (!response.ok) throw new Error("Failed to get landlord data");
           const data = await response.json();
           setLandlord(data);
+          
         } catch (error) {
           console.error("Error while trying to getting landlord data: ", error);
+        } finally {
+          setIsLoading(false);
         }
       }
+      getLandlord();
     }, []);
+
+    const handleOpenMessages = () => {
+      if (headerRef && headerRef.current) {
+        headerRef.current.toggleMessages();
+      }
+    };
+  
+  if (isLoading) return <p>Loading Data...</p>;
 
   return (
     <div className="profile-icons">
@@ -53,25 +64,15 @@ const ProfileAndIcons = ({listing, downloadPDF, handleMessagesCallBack}) => {
           <img src="https://via.placeholder.com/50" alt="User Icon" />
         </div>
         <div className="user-info">
-          <p className="user-name">{landlord.firstName}{landlord.lastName}</p>
+          <p className="user-name">{landlord.firstName} {landlord.lastName}</p>
         </div>
       </div>
       {(isLoggedIn || isAdmin === false) && (
         <div>
           <div className="action-buttons">
             {hasWaitlist === false && (
-              <div className="icon-button" onClick={handleMessagesCallBack}>
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="25"
-                  height="25"
-                  fill="black"
-                  class="bi bi-chat-square-text"
-                  viewBox="0 0 16 16"
-                >
-                  <path d="M14 1a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1h-2.5a2 2 0 0 0-1.6.8L8 14.333 6.1 11.8a2 2 0 0 0-1.6-.8H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1zM2 0a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2.5a1 1 0 0 1 .8.4l1.9 2.533a1 1 0 0 0 1.6 0l1.9-2.533a1 1 0 0 1 .8-.4H14a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2z" />
-                  <path d="M3 3.5a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1h-9a.5.5 0 0 1-.5-.5M3 6a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1h-9A.5.5 0 0 1 3 6m0 2.5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5" />
-                </svg>
+              <div className="icon-button">
+                <i className="bi bi-chat-left-text fs-5 mx-2" onClick={handleOpenMessages}></i>
                 <p>Message</p>
               </div>
             )}
@@ -100,8 +101,8 @@ const ProfileAndIcons = ({listing, downloadPDF, handleMessagesCallBack}) => {
       )}
       {isAdmin && (
         <div className="admin-buttons">
-          <button className="button" onClick={() => handleAction(listing.listing.listingID, "approved")}>Approve</button>
-          <button className="button" onClick={() => handleAction(listing.listing.listingID, "rejected")}>Reject</button>
+          <button className="button" onClick={() => handleAction(listing.listingID, "approved")}>Approve</button>
+          <button className="button" onClick={() => handleAction(listing.listingID, "rejected")}>Reject</button>
         </div>
       )}
     </div>

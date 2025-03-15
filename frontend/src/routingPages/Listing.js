@@ -42,11 +42,12 @@ function Listing() {
     getListing();
   }, [id]); 
 
-  const pageRef = useRef<HTMLDivElement>(null);
+  const pageRef = useRef(null);
+
   const downloadPDF = async () => {
     if (!pageRef.current) return;
 
-    const canvas = await html2canvas(pageRef.current);
+    const canvas = await html2canvas(pageRef.current, {useCORS: true});
     const imgData = canvas.toDataURL("image/png");
 
     const pdf = new jsPDF("p", "mm", "a4");
@@ -57,19 +58,17 @@ function Listing() {
     pdf.save(listing.title + ".pdf");
   };
 
-  const registerHandleMessages = (fn) => {
-    setHandleMessagesCallBack(() => fn);
-  };
+  const headerRef = useRef(null);
 
   if (isLoading) return <p>Loading listing...</p>;
 
   return (
-    <div className="Filter">
+    <div ref={pageRef} className="Filter">
       <Disclaimer />
-      <Header registerHandleMessages={registerHandleMessages}/>
-      <div ref={pageRef} className="container-listing">
+      <Header ref={headerRef}/>
+      <div className="container-listing">
         <div className="left-section">
-          <ProfileAndIcons listing={listing} downloadPDF={downloadPDF} handleMessagesCallBack={handleMessagesCallBack}/>
+          <ProfileAndIcons listing={listing} downloadPDF={downloadPDF} headerRef={headerRef}/>
         </div>
         <div className="right-section">
           <ListingCardDetail listing={listing}/>
