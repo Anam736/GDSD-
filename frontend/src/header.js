@@ -74,6 +74,7 @@ const Header = forwardRef((props, ref) => {
   const goToLogin = () => navigate("/login");
   const goToRegister = () => navigate("/register");
   const goToCreateListing = () => navigate("/createListing");
+  const goToCalendar = () => navigate("/calendar");
   const goToUserProfile = () => navigate("/studentProfile");
   const goToLandlordProfile = () => navigate("/landlordProfile");
   const goToHome = () => navigate("/");
@@ -91,9 +92,8 @@ const Header = forwardRef((props, ref) => {
     <nav className="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
       <div className="container-fluid">
         {/* Logo Section */}
-        <a className="navbar-brand d-flex align-items-center" href="#">
+        <a className="navbar-brand d-flex align-items-center" onClick={goToHome} href="#">
           <img src="/logo-horizontal.png" alt="StuRent Logo" className="logo me-2" style={{ height: "40px" }} />
-          <span className="logo-text fw-bold text-dark">StuRent</span>
         </a>
 
         {/* Toggle Button for Mobile View */}
@@ -112,9 +112,6 @@ const Header = forwardRef((props, ref) => {
         {/* Navbar Links */}
         <div className="collapse navbar-collapse" id="navbarNav">
           <ul className="navbar-nav me-auto mb-2 mb-lg-0">
-            <li className="nav-item">
-              <a className="nav-link active" aria-current="page" href="#home" onClick={goToHome}>Home</a>
-            </li>
             <li className="nav-item">
               <a className="nav-link" href="#about">About</a>
             </li>
@@ -137,7 +134,7 @@ const Header = forwardRef((props, ref) => {
                   title="Create new Listing">
                 </i>
               )}
-              <i className="bi bi-calendar fs-5 mx-2"></i>
+              <i className="bi bi-calendar fs-5 mx-2" onClick={goToCalendar}></i>
               <i className="bi bi-envelope-fill fs-5 mx-2"></i>
               <div className="position-relative mx-2">
                 <a href="#" className="notification">
