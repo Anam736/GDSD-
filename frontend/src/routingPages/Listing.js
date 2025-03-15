@@ -1,5 +1,7 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import { useParams } from 'react-router-dom';
+import html2canvas from "html2canvas";
+import jsPDF from "jspdf";
 import './Listing.css';
 import Footer from "../footer";
 import Header from "../header";
@@ -14,6 +16,7 @@ import Details from "../components/Details";
 function Listing() {
   const [isLoading, setLoading] = useState(true);
   const [listing, setListing] = useState(null);
+  const [handleMessagesCallBack, setHandleMessagesCallBack] = useState(null);
 
   const {id} = useParams();
 
@@ -37,21 +40,39 @@ function Listing() {
     getListing();
   }, [id]); 
 
+  const pageRef = useRef(null);
+
+  const downloadPDF = async () => {
+    if (!pageRef.current) return;
+
+    const canvas = await html2canvas(pageRef.current, {useCORS: true});
+    const imgData = canvas.toDataURL("image/png");
+
+    const pdf = new jsPDF("p", "mm", "a4");
+    const imgWidth = 210;
+    const imgHeight = (canvas.height * imgWidth) / canvas.width;
+
+    pdf.addImage(imgData, "PNG", 0, 0, imgWidth, imgHeight);
+    pdf.save(listing.title + ".pdf");
+  };
+
+  const headerRef = useRef(null);
+
   if (isLoading) return <p>Loading listing...</p>;
 
   return (
-    <div className="Filter">
+    <div ref={pageRef} className="Filter">
       <Disclaimer />
-      <Header />
+      <Header ref={headerRef}/>
       <div className="container-listing">
         <div className="left-section">
-          <ProfileAndIcons listing={listing} />
+          <ProfileAndIcons listing={listing} downloadPDF={downloadPDF} headerRef={headerRef}/>
         </div>
         <div className="right-section">
           <ListingCardDetail listing={listing}/>
           <Details listing={listing}/>
           <Amenities listing={listing}/>
-          <Map />
+          <Map listing={listing}/>
         </div>
       </div>
       <Footer />
