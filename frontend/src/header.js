@@ -6,7 +6,7 @@ import Chatbox from "./chatbox/chatbox";
 
 
 
-const Header = () => {
+const Header = ({registerHandleMessages = null}) => {
   const navigate = useNavigate();
   const [unreadMessages, setUnreadMessages] = useState(0);
   const [username, setUsername] = useState(sessionStorage.getItem("username"));
@@ -42,6 +42,10 @@ const Header = () => {
     setIsOpen((prev) => !prev);
     deleteUnreadMessages();
   }
+
+  useEffect(() => {
+    registerHandleMessages(() => handleMessages);
+  }, [registerHandleMessages]);
 
   const deleteUnreadMessages = async () => {
     try {

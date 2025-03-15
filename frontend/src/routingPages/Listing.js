@@ -1,5 +1,7 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import { useParams } from 'react-router-dom';
+import html2canvas from "html2canvas";
+import jsPDF from "jspdf";
 import './Listing.css';
 import Footer from "../footer";
 import Header from "../header";
@@ -16,6 +18,7 @@ function Listing() {
   const [isAdmin, setIsAdmin] = useState((sessionStorage.getItem("userType") === "admin"));
   const [isLoading, setLoading] = useState(true);
   const [listing, setListing] = useState(null);
+  const [handleMessagesCallBack, setHandleMessagesCallBack] = useState(null);
 
   const {id} = useParams();
 
@@ -39,15 +42,34 @@ function Listing() {
     getListing();
   }, [id]); 
 
+  const pageRef = useRef<HTMLDivElement>(null);
+  const downloadPDF = async () => {
+    if (!pageRef.current) return;
+
+    const canvas = await html2canvas(pageRef.current);
+    const imgData = canvas.toDataURL("image/png");
+
+    const pdf = new jsPDF("p", "mm", "a4");
+    const imgWidth = 210;
+    const imgHeight = (canvas.height * imgWidth) / canvas.width;
+
+    pdf.addImage(imgData, "PNG", 0, 0, imgWidth, imgHeight);
+    pdf.save(listing.title + ".pdf");
+  };
+
+  const registerHandleMessages = (fn) => {
+    setHandleMessagesCallBack(() => fn);
+  };
+
   if (isLoading) return <p>Loading listing...</p>;
 
   return (
     <div className="Filter">
       <Disclaimer />
-      <Header />
-      <div className="container-listing">
+      <Header registerHandleMessages={registerHandleMessages}/>
+      <div ref={pageRef} className="container-listing">
         <div className="left-section">
-          <ProfileAndIcons />
+          <ProfileAndIcons listing={listing} downloadPDF={downloadPDF} handleMessagesCallBack={handleMessagesCallBack}/>
         </div>
         <div className="right-section">
           <ListingCardDetail listing={listing}/>

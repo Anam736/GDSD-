@@ -1,10 +1,50 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
+import html2canvas from "html2canvas";
+import jsPDF from "jspdf";
 import "../styles/ProfileAndIcons.css";
 
-const ProfileAndIcons = () => {
+const ProfileAndIcons = ({listing, downloadPDF, handleMessagesCallBack}) => {
   const [isLoggedIn, setIsLoggedIn] = useState(sessionStorage.getItem("userType") !== null);
   const [hasWaitlist, setHasWaitlist] = useState(false);
   const [isAdmin, setIsAdmin] = useState(sessionStorage.getItem("userType") === "admin");
+  const [landlord, setLandlord] = useState(null);
+
+  // Handle Approve/Reject actions
+  const handleAction = async (id, action) => {
+    const endpoint =
+      action === "approved"
+        ? "/api/listings/approve?listingID=" + id
+        : "/api/listings/reject?listingID=" + id;
+    try {
+      const response = await fetch(endpoint, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+      });
+      if (!response.ok) throw new Error("Failed to ${action} listing");
+    } catch (error) {
+      console.error("Error while trying to ${action} listing: ", error);
+    }
+  };
+
+  useEffect(() => {
+      const getLandlord = async () => {
+        try {
+          const response = await fetch("/api/users/get?username=" + listing.listing.landlordUsername, {
+            method: "GET",
+            headers: {
+              "Content-Type": "application/json",
+            },
+          });
+          if (!response.ok) throw new Error("Failed to get landlord data");
+          const data = await response.json();
+          setLandlord(data);
+        } catch (error) {
+          console.error("Error while trying to getting landlord data: ", error);
+        }
+      }
+    }, []);
 
   return (
     <div className="profile-icons">
@@ -13,15 +53,14 @@ const ProfileAndIcons = () => {
           <img src="https://via.placeholder.com/50" alt="User Icon" />
         </div>
         <div className="user-info">
-          <p className="user-name">Thomas George</p>
-          <p className="member-since">Member since May 2024</p>
+          <p className="user-name">{landlord.firstName}{landlord.lastName}</p>
         </div>
       </div>
       {(isLoggedIn || isAdmin === false) && (
         <div>
           <div className="action-buttons">
             {hasWaitlist === false && (
-              <div className="icon-button">
+              <div className="icon-button" onClick={handleMessagesCallBack}>
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   width="25"
@@ -53,7 +92,7 @@ const ProfileAndIcons = () => {
 
           <div className="bottom-buttons">
             {hasWaitlist && <button className="button">Enter Waitlist</button>}
-            <button className="button">Save as PDF</button>
+            <button className="button" onClick={downloadPDF}>Save as PDF</button>
             <button className="button">Favorite</button>
             <button className="button">Add to Compare</button>
           </div>
@@ -61,8 +100,8 @@ const ProfileAndIcons = () => {
       )}
       {isAdmin && (
         <div className="admin-buttons">
-          <button className="button">Approve</button>
-          <button className="button">Reject</button>
+          <button className="button" onClick={() => handleAction(listing.listing.listingID, "approved")}>Approve</button>
+          <button className="button" onClick={() => handleAction(listing.listing.listingID, "rejected")}>Reject</button>
         </div>
       )}
     </div>
