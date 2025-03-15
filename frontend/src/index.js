@@ -5,6 +5,7 @@ import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Home from './routingPages/Home';
 import Filter from './routingPages/Filter';
 import Listing from './routingPages/Listing';
+import Favorite from './routingPages/Favorite.js';
 import reportWebVitals from './reportWebVitals';
 import Dashboard from './Dashboard/Dashboard.js';
 import AdminListings from './Dashboard/Listings/AdminListings.js';
@@ -36,6 +37,8 @@ root.render(
         <Route path="/studentProfile" element={< StudentProfile/>} />
         <Route path="/landlordForm" element={< LandlordForm/>} />
         <Route path="/studentForm" element={< ProfileForm/>} />
+        <Route path="/favoriteListings" element={<Favorite/>} />
+        <Route path="/mapSearch" element={< MapSearch/>} />
        </Routes>
     </Router>
   </React.StrictMode>

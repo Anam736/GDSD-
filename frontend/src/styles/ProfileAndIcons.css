@@ -71,6 +71,11 @@
   cursor: pointer;
 }
 
+.notification-favorite {
+  font-size: 14px;
+  text-align: center;
+}
+
 /* Tablets */
 @media (max-width: 768px) {
   .action-buttons {
