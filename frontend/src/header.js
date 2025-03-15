@@ -85,9 +85,8 @@ const Header = () => {
     <nav className="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
       <div className="container-fluid">
         {/* Logo Section */}
-        <a className="navbar-brand d-flex align-items-center" href="#">
+        <a className="navbar-brand d-flex align-items-center" onClick={goToHome} href="#">
           <img src="/logo-horizontal.png" alt="StuRent Logo" className="logo me-2" style={{ height: "40px" }} />
-          <span className="logo-text fw-bold text-dark">StuRent</span>
         </a>
 
         {/* Toggle Button for Mobile View */}
@@ -106,9 +105,6 @@ const Header = () => {
         {/* Navbar Links */}
         <div className="collapse navbar-collapse" id="navbarNav">
           <ul className="navbar-nav me-auto mb-2 mb-lg-0">
-            <li className="nav-item">
-              <a className="nav-link active" aria-current="page" href="#home" onClick={goToHome}>Home</a>
-            </li>
             <li className="nav-item">
               <a className="nav-link" href="#about">About</a>
             </li>
