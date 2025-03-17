@@ -1,7 +1,7 @@
-import React, { useState } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import "../styles/SearchContainer.css";
 
-const SearchContainer = ({ setFilters, changeUseMap }) => {
+const SearchContainer = ({ setFilters, changeUseMap, userId }) => {
   const [text, setText] = useState("");
   const [minPrice, setMinPrice] = useState(0);
   const [maxPrice, setMaxPrice] = useState(9999);
@@ -11,6 +11,10 @@ const SearchContainer = ({ setFilters, changeUseMap }) => {
   const [furnished, setFurnished] = useState("");
   const [isPopupOpen, setIsPopupOpen] = useState(false);
   const [isLoggedIn, setIsLoggedIn] = useState(sessionStorage.getItem("userType") !== null);
+  const [history, setHistory] = useState(null);
+  const [filteredHistory, setFilteredHistory] = useState(null);
+  const [dropdownIsOpen, setDropdownIsOpen] = useState(false);
+  const dropdownRef = useRef(null);
 
   const handleSearch = (e) => {
     e.preventDefault();
@@ -25,6 +29,55 @@ const SearchContainer = ({ setFilters, changeUseMap }) => {
     });
   };
 
+  useEffect(() => {
+      const fetchHistory = async () => {
+        try{
+          const response = await fetch("/api/searchHistory/get?userId=" + userId);
+          if(!response.ok) {
+            throw new Error("Error loading history.");
+          }
+          setHistory(await response.json());
+        } catch (err) {
+          console.error(err);
+        }
+      };
+  
+      fetchHistory();
+  }, []);
+
+  const handleFocus = () => {
+    if(history != null && history.length > 0) {
+      setFilteredHistory(history);
+      setDropdownIsOpen(true);
+    }
+  }
+
+  const handleChange = (e) => {
+    const value = e.target.value;
+    setText(value);
+    if(history != null && history.length > 0) {
+      setFilteredHistory(history.filter((entry) => entry.searchQuery.toUpperCase().includes(value.toUpperCase())));
+      setDropdownIsOpen(true);
+    }
+  }
+
+  const handleSelect = (entry) => {
+    setText(entry);
+    setDropdownIsOpen(false);
+  }
+
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+        setDropdownIsOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, []);
+
   return (
     <div>
       <div class="search-container">
@@ -32,18 +85,28 @@ const SearchContainer = ({ setFilters, changeUseMap }) => {
           <button class="left-btn" onClick={changeUseMap} >Map</button>
         </div>
         <div class="search-content">
-          <div class="search-bar-container">
+          <div class="search-bar-container" ref={dropdownRef}>
             <input
               type="text"
               class="search-bar"
               placeholder="Start your own search..."
               value={text}
-              onChange={(e) => setText(e.target.value)}
+              onFocus={handleFocus}
+              onChange={handleChange}
             />
             {/* TODO when pressing enter, also do search */}
             <button class="search-btn" onClick={handleSearch}>
               Search
             </button>
+            {dropdownIsOpen && filteredHistory != null && filteredHistory.length > 0 && (
+              <ul className="dropdown-list">
+                {filteredHistory.map((entry, index) => (
+                  <li key={index} onClick={() => handleSelect(entry.searchQuery)}>
+                    {entry.searchQuery}
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
           <div className="dropdown-container">
             <div className="dropdown-container">
