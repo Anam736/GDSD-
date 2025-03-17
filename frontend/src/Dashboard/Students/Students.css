@@ -1,0 +1,42 @@
+.students-container {
+    font-family: Arial, sans-serif;
+    padding: 20px;
+    background-color: #f9f9f9;
+    min-height: 100vh;
+  }
+  
+  .listings {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  .listing-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #e8e8e8;
+    padding: 10px 20px;
+    border-radius: 5px;
+  }
+  
+  .actions {
+    display: flex;
+    gap: 10px;
+  }
+  
+  .action-btn {
+    padding: 5px 10px;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+  }
+  
+  .action-btn.view { background-color: #6c757d; }
+  .action-btn.approve { background-color: #28a745; }
+  .action-btn.reject { background-color: #dc3545; }
+  
+  .action-btn:hover { opacity: 0.8; }
+  

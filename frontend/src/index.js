@@ -8,6 +8,7 @@ import Listing from './routingPages/Listing';
 import reportWebVitals from './reportWebVitals';
 import Dashboard from './Dashboard/Dashboard.js';
 import AdminListings from './Dashboard/Listings/AdminListings.js';
+import Students from './Dashboard/Students/Students.js';
 import Login from './Login.js';
 import Register from './Register.js';
 import CreateListing from './createListing.js';
@@ -28,6 +29,7 @@ root.render(
         <Route path="/listing/:id" element={<Listing />} />
         <Route path="/admin" element={< Dashboard/>} />
         <Route path="/adminListings" element={< AdminListings/>} />
+        <Route path="/students" element={<Students />} />
         <Route path="/login" element={< Login/>} />
         <Route path="/register" element={< Register/>} />
         <Route path="/createListing" element={< CreateListing/>} />

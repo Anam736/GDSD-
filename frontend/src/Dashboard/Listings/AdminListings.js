@@ -80,8 +80,8 @@ const AdminListings = () => {
             <div className="tabs">
               <button className="tab">Students</button>
               <button className="tab">Landlords</button>
-              {/* <button className="tab" onClick={goToAdminListings}>Listings</button> */}
-              <button className="tab dashboard-tab" onClick={goToAdminDash}>Listings</button>
+              <button className="tab" onClick={goToAdminListings}>Listings</button>
+              <button className="tab dashboard-tab" onClick={goToAdminDash}>Dashboard</button>
             </div>
           </div>
         </div>
