@@ -8,28 +8,34 @@ import Disclaimer from '../components/Disclaimer';
 const StudentProfile = () => {
 
   const [user, setUser] = useState("");
-  
-    const fetchUser = async () => {
-      const response = await fetch("/api/users/get?username=" + sessionStorage.getItem("username"));
-      if(!response.ok) {
-        throw new Error("Error loading user");
-      }
-      const data = await response.json();
-      setUser(data);
-    };
-  
-    useEffect(() => {
-      fetchUser();
-    }, [])
+
+  const fetchUser = async () => {
+    const response = await fetch("/api/users/get?username=" + sessionStorage.getItem("username"));
+    if (!response.ok) {
+      throw new Error("Error loading user");
+    }
+    const data = await response.json();
+    setUser(data);
+  };
+
+  useEffect(() => {
+    fetchUser();
+  }, [])
 
   const navigate = useNavigate();
 
   const goToStudentForm = () => navigate("/studentForm");
+  const goToFavorite = () => {
+    navigate("/favoriteListings");
+  };
 
   return (
     <div>
       <Disclaimer />
       <Header />
+      <div className="profile-buttons-container">
+        <button className="favorite-button" onClick={goToFavorite}>Favorite listings</button>
+      </div>
       <div className="profile-container">
         <div className="profile-header">
           <div className="profile-avatar">
@@ -85,7 +91,7 @@ const StudentProfile = () => {
               <strong>Budget Range:</strong>{user.budget}
             </p>
             <p>
-              <strong>Smoking Preference:</strong>{user.smoking?"Yes":"No"}
+              <strong>Smoking Preference:</strong>{user.smoking ? "Yes" : "No"}
             </p>
             <p>
               <strong>Pets:</strong>{user.pets}

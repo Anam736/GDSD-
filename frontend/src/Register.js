@@ -86,8 +86,9 @@ function Register() {
   };
 
   return (
+    <div>
+      <Disclaimer />
     <div className="login-container">
-      <Disclaimer/>
       {/* <div className="logo">
         <img src="https://via.placeholder.com/120" alt="StuRent Logo" />
       </div> */}
@@ -176,6 +177,7 @@ function Register() {
           <button type="submit" className="login-btn">CREATE ACCOUNT</button>
         </form>
       </div>
+    </div>
     </div>
   );
 }

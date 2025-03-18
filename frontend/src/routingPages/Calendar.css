@@ -1,0 +1,45 @@
+.calendarContainer h2 {
+    text-align: center;
+    margin-top: 15px;
+    margin-bottom: 15px;
+    font-size: 28px;
+    font-weight: bold;
+    color: #333;
+}
+
+.calendarContainer h3 {
+    margin-top: 20px;
+    padding-left: 30px;
+}
+
+.newCalendarApp {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 30px;
+    gap: 20px;
+} 
+
+.calendarButtons {
+    display: flex;
+    gap: 20px;
+    margin-top: 10px;
+}
+
+.calendarSaveButton:hover, .calendarCancelButton:hover {
+    font-weight: bold;
+}
+
+.selectedDateContainer {
+    border: 1px solid #ccc;
+    padding: 10px;
+    border-radius: 5px;
+}
+
+@media (max-width: 850px) {
+    .newCalendarApp {
+        flex-direction: column; 
+        align-items: stretch; 
+        margin: 20px;
+    }
+}

@@ -1,8 +1,8 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import useSpeechToText from "../hooks/useSpeechToText";
 import "../styles/SearchContainer.css";
 
-const SearchContainer = ({ setFilters, changeUseMap }) => {
+const SearchContainer = ({ setFilters, changeUseMap, userId }) => {
   const [text, setText] = useState("");
   const [minPrice, setMinPrice] = useState(0);
   const [maxPrice, setMaxPrice] = useState(9999);
@@ -13,44 +13,44 @@ const SearchContainer = ({ setFilters, changeUseMap }) => {
   const [isPopupOpen, setIsPopupOpen] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
   const [dots, setDots] = useState("");
-  const isLoggedIn = useState(
+  const [isLoggedIn, setIsLoggedIn] = useState(
     sessionStorage.getItem("userType") !== null
   );
+  const [history, setHistory] = useState(null);
+  const [filteredHistory, setFilteredHistory] = useState(null);
+  const [dropdownIsOpen, setDropdownIsOpen] = useState(false);
+  const dropdownRef = useRef(null);
 
-  const {
-    isListening,
-    startListening,
-    stopListening,
-    errorMessage,
-  } = useSpeechToText({
-    continuous: true,
-    onResetFilters: () => {
-      setMinPrice(0);
-      setMaxPrice(9999);
-      setDistance("");
-      setSize("");
-      setAvailable("");
-      setFurnished("");
-    },
-    onSetMinPrice: (price) => {
-      setMinPrice(price);
-    },
-    onSetMaxPrice: (price) => {
-      setMaxPrice(price);
-    },
-    onSetDistance: (distance) => {
-      setDistance(`${distance}`);
-    },
-    onSetSize: (size) => {
-      setSize(`${size}`);
-    },
-    onSetAvailable: (value) => {
-      setAvailable(value);
-    },
-    onSetFurnished: (value) => {
-      setFurnished(value);
-    },
-  });
+  const { isListening, startListening, stopListening, errorMessage } =
+    useSpeechToText({
+      continuous: true,
+      onResetFilters: () => {
+        setMinPrice(0);
+        setMaxPrice(9999);
+        setDistance("");
+        setSize("");
+        setAvailable("");
+        setFurnished("");
+      },
+      onSetMinPrice: (price) => {
+        setMinPrice(price);
+      },
+      onSetMaxPrice: (price) => {
+        setMaxPrice(price);
+      },
+      onSetDistance: (distance) => {
+        setDistance(`${distance}`);
+      },
+      onSetSize: (size) => {
+        setSize(`${size}`);
+      },
+      onSetAvailable: (value) => {
+        setAvailable(value);
+      },
+      onSetFurnished: (value) => {
+        setFurnished(value);
+      },
+    });
 
   const startStopListening = () => {
     if (isListening) {
@@ -94,6 +94,59 @@ const SearchContainer = ({ setFilters, changeUseMap }) => {
     };
   }, [isListening]);
 
+  useEffect(() => {
+    const fetchHistory = async () => {
+      try {
+        const response = await fetch("/api/searchHistory/get?userId=" + userId);
+        if (!response.ok) {
+          throw new Error("Error loading history.");
+        }
+        setHistory(await response.json());
+      } catch (err) {
+        console.error(err);
+      }
+    };
+
+    fetchHistory();
+  }, []);
+
+  const handleFocus = () => {
+    if (history != null && history.length > 0) {
+      setFilteredHistory(history);
+      setDropdownIsOpen(true);
+    }
+  };
+
+  const handleChange = (e) => {
+    const value = e.target.value;
+    setText(value);
+    if (history != null && history.length > 0) {
+      setFilteredHistory(
+        history.filter((entry) =>
+          entry.searchQuery.toUpperCase().includes(value.toUpperCase())
+        )
+      );
+      setDropdownIsOpen(true);
+    }
+  };
+
+  const handleSelect = (entry) => {
+    setText(entry);
+    setDropdownIsOpen(false);
+  };
+
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+        setDropdownIsOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, []);
+
   return (
     <div>
       <div className="search-container">
@@ -102,20 +155,36 @@ const SearchContainer = ({ setFilters, changeUseMap }) => {
             Map
           </button>
         </div>
-        <div className="search-content">
-          <div className="search-bar-container">
+
+        <div class="search-content">
+          <div class="search-bar-container" ref={dropdownRef}>
             <input
               type="text"
               className="search-bar"
               placeholder="Start your own search..."
               disabled={isListening}
               value={text}
-              onChange={(e) => setText(e.target.value)}
+              onFocus={handleFocus}
+              onChange={handleChange}
             />
             <button className="search-btn" onClick={handleSearch}>
               Search
             </button>
-            {isLoggedIn[0] && (
+            {dropdownIsOpen &&
+              filteredHistory != null &&
+              filteredHistory.length > 0 && (
+                <ul className="dropdown-list">
+                  {filteredHistory.map((entry, index) => (
+                    <li
+                      key={index}
+                      onClick={() => handleSelect(entry.searchQuery)}
+                    >
+                      {entry.searchQuery}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            {isLoggedIn && (
               <button
                 className="search-btn-voice"
                 onClick={() => {
@@ -138,7 +207,7 @@ const SearchContainer = ({ setFilters, changeUseMap }) => {
                 </span>
               </button>
             )}
-            {isLoggedIn[0] && (
+            {isLoggedIn && (
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="20"
@@ -223,7 +292,7 @@ const SearchContainer = ({ setFilters, changeUseMap }) => {
               />
             </div>
           </div>
-          {isLoggedIn[0] && (
+          {isLoggedIn && (
             <div className="filter-btn-row">
               <button
                 className="apply-filters"

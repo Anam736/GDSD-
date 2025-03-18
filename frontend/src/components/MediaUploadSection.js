@@ -8,8 +8,12 @@ function MediaUploadSection({ handleFileChange, files, handleRemoveFile }) {
 
   const handleMediaFileChange = (e) => {
     const newFiles = Array.from(e.target.files).filter(
-      (file) => file.type.startsWith("image/") || file.type.startsWith("video/")
+      (file) => (file.type.startsWith("image/") || file.type.startsWith("video/")) && file.size <= 50*1024*1024
     );
+    if(newFiles.length < e.target.files.length) {
+      alert("Some files were to large and could not be added.");
+      return;
+    }
     handleFileChange({ target: { files: newFiles } });
   };
 
@@ -122,7 +126,7 @@ function MediaUploadSection({ handleFileChange, files, handleRemoveFile }) {
           )}
         </div>
       )}
-      <a href="#home" className="help-link mt-3 d-block text-right">Help</a>
+      <a href="#home" className="help-link d-block text-right">Help</a>
     </div>
   );
 }

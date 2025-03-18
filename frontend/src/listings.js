@@ -20,7 +20,7 @@ export const getAllListings = () => {
 };
 
 //Search 
-export const searchListings = (queryParams) => {
+export const searchListings = (queryParams, userId) => {
     return new Promise((resolve, reject) => {
         const filteredParams = Object.fromEntries(
             Object.entries(queryParams).filter(([key, value]) => value !== "")
