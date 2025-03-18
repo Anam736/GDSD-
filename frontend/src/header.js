@@ -116,7 +116,7 @@ const Header = () => {
               <a className="nav-link" href="#tutorials">Tutorials</a>
             </li>
             <li className="nav-item">
-              <a className="nav-link" href="#reviews">Reviews</a>
+            <a className="nav-link" onClick={() => navigate("/Review")}>Reviews</a>
             </li>
           </ul>
 

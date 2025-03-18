@@ -9,6 +9,7 @@ public class Review {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
     private int numericRating;
     private String description;
     private String title;
@@ -16,15 +17,28 @@ public class Review {
     @Temporal(TemporalType.DATE)
     private Date publishedDate;
 
+    @ManyToOne
+    @JoinColumn(name = "reviewing_user_id", nullable = false)
+    private User reviewingUser; // ✅ This field links the review to a user
+
     // Default Constructor
     public Review() {}
 
-    // Constructor with Parameters
+    // Constructor without user
     public Review(int numericRating, String description, String title, Date publishedDate) {
         this.numericRating = numericRating;
         this.description = description;
         this.title = title;
         this.publishedDate = publishedDate;
+    }
+
+    // Constructor with user
+    public Review(int numericRating, String description, String title, Date publishedDate, User reviewingUser) {
+        this.numericRating = numericRating;
+        this.description = description;
+        this.title = title;
+        this.publishedDate = publishedDate;
+        this.reviewingUser = reviewingUser;
     }
 
     // Getters and Setters
@@ -66,5 +80,13 @@ public class Review {
 
     public void setPublishedDate(Date publishedDate) {
         this.publishedDate = publishedDate;
+    }
+
+    public User getReviewingUser() {
+        return reviewingUser;
+    }
+
+    public void setReviewingUser(User reviewingUser) {
+        this.reviewingUser = reviewingUser;
     }
 }
