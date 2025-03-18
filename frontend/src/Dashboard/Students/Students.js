@@ -8,23 +8,37 @@ import { useNavigate } from "react-router-dom";
 
 function Students() {
   const [students, setStudents] = useState([]);
+  const navigate = useNavigate();
+
+  // Navigation handlers
+  const goToStudents = () => navigate("/Students");
+  const goToLandlords = () => navigate("/Landlords");
+  const goToListings = () => navigate("/adminListings");
+  const goToView = (username) => navigate(`/View/${username}`);
+
 
   // Fetch students from backend
   useEffect(() => {
-    fetch('/api/users?userType=student') // Change this to your actual endpoint
-      .then(res => res.json())
-      .then(data => {
-        // Extract the array from the object
-        if (data.students) {
-          setStudents(data.students);
-        } else {
-          console.error("Unexpected response:", data);
-        }
-      })
-      .catch(error => {
-        console.error("Error fetching students:", error);
-      });
+    const fetchStudents = async () => {
+      try {
+        console.log("Fetching all users...");
+        const res = await fetch('/api/users/all');
+        const data = await res.json();
+        console.log("All users received:", data);
+  
+        // Filter only users with userType === "student"
+        const studentsOnly = data.filter(user => user.userType === "student");
+        console.log("Filtered students:", studentsOnly);
+  
+        setStudents(studentsOnly);
+      } catch (error) {
+        console.error("Error fetching users:", error);
+      }
+    };
+  
+    fetchStudents();
   }, []);
+  
 
   // Handle button actions
   const handleAction = (studentId, action) => {
@@ -44,26 +58,42 @@ function Students() {
   };
 
   return (
-    <div className="students-container">
-      <h2>Registered Students</h2>
-      {students.length === 0 ? (
-        <p>No students found.</p>
-      ) : (
-        <div className="listings">
-          {students.map(student => (
-            <div key={student.id} className="listing-item">
-              <span>{student.username} - {student.email}</span>
-              <div className="actions">
-                <button className="action-btn view" onClick={() => alert(`Viewing ${student.username}`)}>View</button>
-                <button className="action-btn approve" onClick={() => handleAction(student.id, 'approve')}>Approve</button>
-                <button className="action-btn reject" onClick={() => handleAction(student.id, 'reject')}>Reject</button>
-              </div>
+    <div>
+      <Disclaimer />
+      <Header />
+      <div className="container my-4">
+        {/* Navigation Tabs */}
+        <div className="d-flex justify-content-between mb-3">
+          <div className="nav nav-tabs">
+            <div className="tabs">
+              <button className="tab btn btn-outline-primary me-2" onClick={goToStudents}>Students</button>
+              <button className="tab btn btn-outline-primary me-2" onClick={goToLandlords}>Landlords</button>
+              <button className="tab btn btn-outline-primary" onClick={goToListings}>Listings</button>
             </div>
-          ))}
+          </div>
         </div>
-      )}
+
+        <h2 className="mb-4">Registered Students</h2>
+        {students.length === 0 ? (
+          <p>No students found.</p>
+        ) : (
+          <div className="listings">
+            {students.map(student => (
+              <div key={student.id} className="listing-item card p-3 mb-3">
+                <span>{student.username} - {student.email}</span>
+                <div className="actions mt-2">
+                <button className="action-btn btn btn-primary m-1" onClick={() => goToView(student.username)}>View</button>
+                    <button className="action-btn btn btn-danger m-1" onClick={() => handleAction(student.id, 'ban')}>Ban</button>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+      <Footer />
     </div>
   );
 }
 
 export default Students;
+

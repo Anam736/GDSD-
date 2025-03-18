@@ -21,9 +21,9 @@ const AdminListings = () => {
     navigate("/listing/" + id);
   };
 
-  const goToAdminDash = () => {
-    navigate("/admin");
-  }
+  const goToStudents = () => {
+    navigate("/Students");
+  };
 
   // Fetch pending listings
   useEffect(() => {
@@ -78,10 +78,9 @@ const AdminListings = () => {
         <div className="d-flex justify-content-between mb-3">
           <div className="nav nav-tabs">
             <div className="tabs">
-              <button className="tab">Students</button>
+              <button className="tab" onClick={goToStudents}>Students</button>
               <button className="tab">Landlords</button>
               <button className="tab" onClick={goToAdminListings}>Listings</button>
-              <button className="tab dashboard-tab" onClick={goToAdminDash}>Dashboard</button>
             </div>
           </div>
         </div>

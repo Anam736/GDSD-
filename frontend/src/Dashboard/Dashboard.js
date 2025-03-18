@@ -14,7 +14,11 @@ const Dashboard = () => {
   };
 
   const goToStudents = () => {
-    navigate("/students");
+    navigate("/Students");
+  };
+
+  const goToLandlords = () => {
+    navigate("/Landlords");
   };
 
   return (
@@ -25,7 +29,7 @@ const Dashboard = () => {
         <div className="nav nav-tabs mb-3">
           <div className = "tabs">
             <button className="tab" onClick={goToStudents}>Students</button>
-            <button className="tab">Landlords</button>
+            <button className="tab" onClick={goToLandlords}>Landlords</button>
             <button className="tab" onClick={goToAdminListings}>Listings</button>
             <button className="tab reports-tab">Reports</button>
           </div>
