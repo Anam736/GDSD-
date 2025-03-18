@@ -105,13 +105,19 @@ const useSpeechToText = (options) => {
     ];
 
     if (
-      commandVariantsforResetting.some((cmd) => commandsTranscription.includes(cmd))
+      commandVariantsforResetting.some((cmd) =>
+        commandsTranscription.includes(cmd)
+      )
     ) {
       options.onResetFilters?.();
       stopListening();
       return true;
     }
-    if (commandVariantsforStopping.some((cmd) => commandsTranscription.includes(cmd))) {
+    if (
+      commandVariantsforStopping.some((cmd) =>
+        commandsTranscription.includes(cmd)
+      )
+    ) {
       stopListening();
       return true;
     }
@@ -123,9 +129,8 @@ const useSpeechToText = (options) => {
 
     let finalTranscription = transcription.toLowerCase().trim();
 
-
     if (checkForSimilarCommands(finalTranscription)) {
-      return; 
+      return;
     }
 
     finalTranscription = finalTranscription.replace(
@@ -140,9 +145,8 @@ const useSpeechToText = (options) => {
     );
 
     for (const match of listingCommandMatches) {
-
-      const commandKey = match[1]; 
-      let commandValue = match[2]; 
+      const commandKey = match[1];
+      let commandValue = isNaN(match[2]) ? match[2] === "yes" : parseInt(match[2]);
 
       switch (commandKey) {
         case "min":
