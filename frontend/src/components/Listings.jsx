@@ -102,7 +102,7 @@ const Listings = () => {
 
   return (
     <div>
-      <SearchContainer setFilters={setFilters} changeUseMap={changeUseMap} userId={user.id} />
+      <SearchContainer setFilters={setFilters} changeUseMap={changeUseMap} userId={user?.id} />
       {useMap ? <MapSearch listings={listings}/> : 
         <div>
           {listings.length === 0 ? (
