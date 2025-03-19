@@ -1,10 +1,115 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import "../styles/ProfileAndIcons.css";
 
-const ProfileAndIcons = () => {
-  const [isLoggedIn, setIsLoggedIn] = useState(sessionStorage.getItem("userType") !== null);
+const ProfileAndIcons = ({ listing, downloadPDF, headerRef }) => {
+  const [isLoggedIn, setIsLoggedIn] = useState(
+    sessionStorage.getItem("userType") !== null
+  );
   const [hasWaitlist, setHasWaitlist] = useState(false);
-  const [isAdmin, setIsAdmin] = useState(sessionStorage.getItem("userType") === "admin");
+  const [isAdmin, setIsAdmin] = useState(
+    sessionStorage.getItem("userType") === "admin"
+  );
+  const [isLandlord, setIsLandlord] = useState(
+    sessionStorage.getItem("userType") === "landlord"
+  );
+  const [landlord, setLandlord] = useState(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const [notification, setNotification] = useState("");
+  const [usersFavoriteListings, setUsersFavoriteListings] = useState([]);
+
+  // Handle Approve/Reject actions
+  const handleAction = async (id, action) => {
+    const endpoint =
+      action === "approved"
+        ? "/api/listings/approve?listingID=" + id
+        : "/api/listings/reject?listingID=" + id;
+    try {
+      const response = await fetch(endpoint, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+      });
+      if (!response.ok) throw new Error("Failed to " + action + " listing");
+    } catch (error) {
+      console.error("Error while trying to " + action + " listing: ", error);
+    }
+  };
+
+  useEffect(() => {
+    const getLandlord = async () => {
+      try {
+        const response = await fetch(
+          `/api/users/get?username=${listing.landlordUsername}`
+        );
+        if (!response.ok) throw new Error("Failed to get landlord data");
+        const data = await response.json();
+        setLandlord(data);
+      } catch (error) {
+        console.error("Error while getting landlord data:", error);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+    getLandlord();
+
+    const username = sessionStorage.getItem("username");
+    if (!username) return;
+
+    fetch(`/api/users/getFavorites?username=${username}`)
+      .then((response) => response.json())
+      .then((data) => setUsersFavoriteListings(data))
+      .catch((error) => console.error("Error fetching favorites:", error));
+  }, [listing]);
+
+  const handleFavoriteListing = async () => {
+    const username = sessionStorage.getItem("username");
+    if (!username) return;
+
+    const listingID = listing.listingID;
+    const isAlreadyFavorite = usersFavoriteListings.some(
+      (fav) => fav.listingID === listingID
+    );
+
+    const url = isAlreadyFavorite
+      ? "/api/users/deleteFavorite"
+      : "/api/users/addFavorite";
+    const method = isAlreadyFavorite ? "DELETE" : "POST";
+
+    try {
+      const response = await fetch(url, {
+        method,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ username, listingID }),
+      });
+      if (!response.ok) throw new Error("Failed to update favorite");
+
+      setUsersFavoriteListings((prevFavorites) =>
+        isAlreadyFavorite
+          ? prevFavorites.filter((fav) => fav.listingID !== listingID)
+          : [...prevFavorites, { listingID }]
+      );
+
+      setNotification(
+        isAlreadyFavorite ? "Removed from favorites" : "Added to favorites"
+      );
+      setTimeout(() => setNotification(""), 2000);
+    } catch (error) {
+      console.error("Error handling favorite:", error);
+    }
+  };
+
+  const handleOpenMessages = () => {
+    if (headerRef?.current) {
+      headerRef.current.toggleMessages();
+    }
+  };
+
+  const isAlreadyFavoriteListing = usersFavoriteListings.some(
+    (listingUser) => listingUser.listingID === listing.listingID
+  );
+
+  if (isLoading) return <p>Loading Data...</p>;
 
   return (
     <div className="profile-icons">
@@ -13,26 +118,17 @@ const ProfileAndIcons = () => {
           <img src="https://via.placeholder.com/50" alt="User Icon" />
         </div>
         <div className="user-info">
-          <p className="user-name">Thomas George</p>
-          <p className="member-since">Member since May 2024</p>
+          <p className="user-name">
+            {landlord?.firstName} {landlord?.lastName}
+          </p>
         </div>
       </div>
-      {(isLoggedIn || isAdmin === false) && (
+      {isLoggedIn && !isAdmin && (
         <div>
           <div className="action-buttons">
-            {hasWaitlist === false && (
-              <div className="icon-button">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="25"
-                  height="25"
-                  fill="black"
-                  class="bi bi-chat-square-text"
-                  viewBox="0 0 16 16"
-                >
-                  <path d="M14 1a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1h-2.5a2 2 0 0 0-1.6.8L8 14.333 6.1 11.8a2 2 0 0 0-1.6-.8H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1zM2 0a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2.5a1 1 0 0 1 .8.4l1.9 2.533a1 1 0 0 0 1.6 0l1.9-2.533a1 1 0 0 1 .8-.4H14a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2z" />
-                  <path d="M3 3.5a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1h-9a.5.5 0 0 1-.5-.5M3 6a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1h-9A.5.5 0 0 1 3 6m0 2.5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5" />
-                </svg>
+            {!hasWaitlist && (
+              <div className="icon-button" onClick={handleOpenMessages}>
+                <i className="bi bi-chat-left-text fs-5 mx-2"></i>
                 <p>Message</p>
               </div>
             )}
@@ -50,19 +146,44 @@ const ProfileAndIcons = () => {
               <p>Report</p>
             </div>
           </div>
-
-          <div className="bottom-buttons">
-            {hasWaitlist && <button className="button">Enter Waitlist</button>}
-            <button className="button">Save as PDF</button>
-            <button className="button">Favorite</button>
-            <button className="button">Add to Compare</button>
-          </div>
+          {!isLandlord && (
+            <div className="bottom-buttons">
+              {hasWaitlist && (
+                <button className="button">Enter Waitlist</button>
+              )}
+              <button className="button" onClick={downloadPDF}>
+                Save as PDF
+              </button>
+              <button className="button" onClick={handleFavoriteListing}>
+                <span
+                  style={{
+                    fontWeight: isAlreadyFavoriteListing ? "bold" : "normal",
+                  }}
+                >
+                  {isAlreadyFavoriteListing ? "Favorited" : "Favorite"}
+                </span>
+              </button>
+              {notification && (
+                <p className="notification-favorite">{notification}</p>
+              )}
+            </div>
+          )}
         </div>
       )}
       {isAdmin && (
         <div className="admin-buttons">
-          <button className="button">Approve</button>
-          <button className="button">Reject</button>
+          <button
+            className="button"
+            onClick={() => handleAction(listing.listingID, "approved")}
+          >
+            Approve
+          </button>
+          <button
+            className="button"
+            onClick={() => handleAction(listing.listingID, "rejected")}
+          >
+            Reject
+          </button>
         </div>
       )}
     </div>

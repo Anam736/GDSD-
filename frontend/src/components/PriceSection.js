@@ -25,7 +25,7 @@ function PriceSection({ formData, handleChange }) {
 
         </div>
       </div>
-      <a href="#home" className="help-link mt-3 d-block text-right">
+      <a href="#home" className="help-link d-block text-right">
         Help
       </a>
     </div>
