@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import "../styles/ProfileAndIcons.css";
 
 const ProfileAndIcons = ({ listing, downloadPDF, headerRef }) => {
@@ -16,6 +17,8 @@ const ProfileAndIcons = ({ listing, downloadPDF, headerRef }) => {
   const [isLoading, setIsLoading] = useState(true);
   const [notification, setNotification] = useState("");
   const [usersFavoriteListings, setUsersFavoriteListings] = useState([]);
+
+  const navigate = useNavigate();
 
   // Handle Approve/Reject actions
   const handleAction = async (id, action) => {
@@ -109,6 +112,12 @@ const ProfileAndIcons = ({ listing, downloadPDF, headerRef }) => {
     (listingUser) => listingUser.listingID === listing.listingID
   );
 
+  const goToLandlordProfile = () => {
+    if (landlord?.username) {
+      navigate("/landlordProfile/", { state: { username: landlord.username } });
+    }
+  };
+
   if (isLoading) return <p>Loading Data...</p>;
 
   return (
@@ -118,7 +127,13 @@ const ProfileAndIcons = ({ listing, downloadPDF, headerRef }) => {
           <img src="https://via.placeholder.com/50" alt="User Icon" />
         </div>
         <div className="user-info">
-          <p className="user-name">
+          <p
+            className="user-name"
+            style={{
+              cursor: "pointer",
+            }}
+            onClick={goToLandlordProfile}
+          >
             {landlord?.firstName} {landlord?.lastName}
           </p>
         </div>

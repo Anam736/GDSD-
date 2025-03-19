@@ -5,13 +5,18 @@ import Header from "../header";
 import Disclaimer from '../components/Disclaimer';
 import LandlordListings from '../components/LandlordListings';
 import { useNavigate } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 
 const LandlordProfile = () => {
   const [user, setUser] = useState("");
+  const location = useLocation();
+  const landlordUsername = location.state?.username || sessionStorage.getItem("username");
+  const isLandlordViewing = landlordUsername === sessionStorage.getItem("username");
+
 
   const fetchUser = async () => {
     const response = await fetch("/api/users/get?username=" + sessionStorage.getItem("username"));
-    if(!response.ok) {
+    if (!response.ok) {
       throw new Error("Error loading user");
     }
     const data = await response.json();
@@ -20,32 +25,33 @@ const LandlordProfile = () => {
 
   useEffect(() => {
     fetchUser();
-  }, [])
+  }, [landlordUsername])
 
   const navigate = useNavigate();
 
   const goToLandlordForm = () => navigate("/landlordForm");
+
 
   return (
     <div>
       <Disclaimer />
       <Header />
       <div className="landlord-container">
-      
-      <div className="landlord-header">
-        <div className="landlord-avatar">
-          <img src="" alt="Profile" />
-        </div>
-        <div className="landlord-details">
-          <h2>{user.lastName}, {user.firstName}</h2>
-          <p>Landlord</p>
-          <p>Member since January 2025</p>
-          <div className="landlord-review">
-            ★★★★☆ <span>(4.6 / 5 from 77 Reviews)</span>
+
+        <div className="landlord-header">
+          <div className="landlord-avatar">
+            <img src="" alt="Profile" />
           </div>
+          <div className="landlord-details">
+            <h2>{user.lastName}, {user.firstName}</h2>
+            <p>Landlord</p>
+            <p>Member since January 2025</p>
+            <div className="landlord-review">
+              ★★★★☆ <span>(4.6 / 5 from 77 Reviews)</span>
+            </div>
+          </div>
+          {isLandlordViewing && <button className="edit-button" onClick={goToLandlordForm}>Edit</button>}
         </div>
-        <button className="edit-button" onClick={goToLandlordForm}>Edit</button>
-      </div>
 
         <div className="landlord-content">
           <div className="landlord-box">
@@ -63,7 +69,8 @@ const LandlordProfile = () => {
         </div>
       </div>
       <h3 className="landlord-listings">Posted Listings</h3>
-      <LandlordListings />
+      <LandlordListings landlordUsername={landlordUsername}
+      />
       <Footer />
     </div>
   );
