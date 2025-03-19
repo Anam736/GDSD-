@@ -66,6 +66,5 @@ export function extractListingDetails(transcript) {
   if (data.typeHeating) subtitleParts.push(`${data.typeHeating} heating`);
 
   data.subTitle = subtitleParts.join(", ");
-
   return data;
 }
