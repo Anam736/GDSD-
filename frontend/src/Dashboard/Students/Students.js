@@ -40,8 +40,8 @@ function Students() {
   
 
   // Handle button actions
-  const handleAction = (studentId, action) => {
-    fetch(`/api/users/${studentId}/${action}`, {
+  const handleAction = (studentUsername, studentId, action) => {
+    fetch("/api/users/ban?username=" + studentUsername, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
     })
@@ -82,7 +82,7 @@ function Students() {
                 <span>{student.username} - {student.email}</span>
                 <div className="actions mt-2">
                 <button className="action-btn btn btn-primary m-1" onClick={() => goToView(student.username)}>View</button>
-                    <button className="action-btn btn btn-danger m-1" onClick={() => handleAction(student.id, 'ban')}>Ban</button>
+                    <button className="action-btn btn btn-danger m-1" onClick={() => handleAction(student.username, student.id, 'ban')}>Ban</button>
                 </div>
               </div>
             ))}

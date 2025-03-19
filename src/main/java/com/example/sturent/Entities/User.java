@@ -41,6 +41,7 @@ public class User {
     private String smoking;
     private String pets;
     private String roomateGender;
+    private Boolean banned;
 
 
     // Standardkonstruktor
@@ -55,6 +56,7 @@ public class User {
         this.email = email;
         this.userType = userType;
         this.unreadMessages = unreadMessages;
+        this.banned = false;
     }
 
     public User(String username, String firstName, String lastName, String password, String email, String userType,
@@ -78,6 +80,7 @@ public class User {
         this.smoking = smoking;
         this.pets = pets;
         this.roomateGender = roomateGender;
+        this.banned = false;
     }
 
     // Getter und Setter
@@ -233,5 +236,13 @@ public class User {
 
     public void setRoomateGender(String roomateGender) {
         this.roomateGender = roomateGender;
+    }
+
+    public Boolean getBanned() {
+        return banned;
+    }
+    
+    public void setBanned(Boolean banned) {
+        this.banned = banned;
     }
 }
