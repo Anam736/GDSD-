@@ -41,8 +41,8 @@ function Landlords() {
   
 
   // Handle button actions
-  const handleAction = (landlordId, action) => {
-    fetch(`/api/users/${landlordId}/${action}`, {
+  const handleAction = (landlordUsername, landlordId, action) => {
+    fetch("/api/users/ban?username=" + landlordUsername, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
     })
@@ -83,7 +83,7 @@ function Landlords() {
                 <span>{landlord.username} - {landlord.email}</span>
                 <div className="actions mt-2">
                 <button className="action-btn btn btn-primary m-1" onClick={() => goToView(landlord.username)}>View</button>
-                    <button className="action-btn btn btn-danger m-1" onClick={() => handleAction(landlord.id, 'ban')}>Ban</button>
+                    <button className="action-btn btn btn-danger m-1" onClick={() => handleAction(landlord.username, landlord.id, 'ban')}>Ban</button>
                 </div>
               </div>
             ))}

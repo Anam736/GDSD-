@@ -30,6 +30,10 @@ function Login() {
       });
       if (!response.ok) { throw new Error('Network response was not ok'); }
       const userType = await response.text();
+      if(userType.startsWith("BANNED!")) {
+        alert(userType);
+        return;
+      }
       const response2 = await fetch('/api/users/getToken?username=' + username, {
           method: 'GET', // Ensure POST method is specified
           headers: {
