@@ -10,7 +10,6 @@ function Students() {
   const [students, setStudents] = useState([]);
   const navigate = useNavigate();
 
-  // Navigation handlers
   const goToStudents = () => navigate("/Students");
   const goToLandlords = () => navigate("/Landlords");
   const goToListings = () => navigate("/adminListings");

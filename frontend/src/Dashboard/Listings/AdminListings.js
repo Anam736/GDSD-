@@ -6,6 +6,11 @@ import Header from "../../header";
 import Disclaimer from '../../components/Disclaimer';
 import { useNavigate } from "react-router-dom";
 
+const inappropriateWords = [
+  "scam", "fraud", "fake", "illegal", "violence", "drugs", "weapon", 
+  "spam", "hacked", "theft", "offensive", "adult", "hate", "lorem"
+];
+
 const AdminListings = () => {
 
   const navigate = useNavigate();
@@ -25,26 +30,41 @@ const AdminListings = () => {
     navigate("/Students");
   };
 
+  const goToLandlords = () => {
+    navigate("/Landlords");
+  };
+  
+
   // Fetch pending listings
   useEffect(() => {
     const fetchListings = async () => {
       try {
         const response = await fetch("/api/listings/pending");
         if (!response.ok) throw new Error("Failed to fetch listings");
-        const data = await response.json();
-        console.log(data);
-        
-        setListings(data);
+        let data = await response.json();
+  
+        // Check for inappropriate words
+        const updatedListings = data.map((listing) => {
+          const textData = listing.description.toLowerCase();
+          const containsBadWords = inappropriateWords.some((word) =>
+            textData.includes(word)
+          );
+  
+          listing.autoStatus = containsBadWords ? "Needs Review" : "Approved";
+          return listing;
+        });
+  
+        setListings(updatedListings);
       } catch (error) {
         console.error("Error fetching listings:", error);
       } finally {
         setLoading(false);
       }
     };
+  
     fetchListings();
   }, []);
-
-  // Handle Approve/Reject actions
+  
   const handleAction = async (id, action) => {
     const endpoint =
       action === "approved"
@@ -79,7 +99,7 @@ const AdminListings = () => {
           <div className="nav nav-tabs">
             <div className="tabs">
               <button className="tab" onClick={goToStudents}>Students</button>
-              <button className="tab">Landlords</button>
+              <button className="tab" onClick={goToLandlords}>Landlords</button>
               <button className="tab" onClick={goToAdminListings}>Listings</button>
             </div>
           </div>
@@ -103,6 +123,13 @@ const AdminListings = () => {
                 <div className="card">
                   <div className="card-body">
                     <h5 className="card-title">{listing.title}</h5>
+
+                    {/* Show Auto-Approval Status */}
+                    
+                    <p className={`badge ${listing.autoStatus === "Approved" ? "bg-success" : "bg-warning"}`}>
+                      {listing.autoStatus === "Approved" ? "Auto-Approved ✅" : "Needs Review ⚠️"}
+                    </p>
+
                     <div className="justify-content-between">
                       <div class="img"> <img src = {listing.media?.[0]?.path} class="img-fluid" alt="image"/> </div>
                       <div class="btns"> 
@@ -112,12 +139,15 @@ const AdminListings = () => {
                       >
                         View
                       </button>
-                      <button
-                        className="btn btn-success m-2"
-                        onClick={() => handleAction(listing.listingID, "approved")}
-                      >
-                        Approve
-                      </button>
+                      
+                        <button
+                          className="btn btn-success m-2"
+                          onClick={() => handleAction(listing.listingID, "approved")}
+                        >
+                          Approve
+                        </button>
+                     
+
                       <button
                         className="btn btn-danger m-2"
                         onClick={() => handleAction(listing.listingID, "rejected")}
