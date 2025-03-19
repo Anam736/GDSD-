@@ -189,6 +189,9 @@ public class UserController {
             Optional<User> oUser = userService.findUserByUsername(username);
             if(oUser.isPresent()) {
                 User user = oUser.get();
+                if(user.getBanned()) {
+                    return ResponseEntity.ok("BANNED! This account is banned.");
+                }
                 return ResponseEntity.ok(user.getUserType());
             }
         }                   
@@ -210,6 +213,21 @@ public class UserController {
         userService.saveUser(newUser);
         return ResponseEntity.ok(true);
     }
+    @PostMapping("/api/users/ban")
+    public ResponseEntity<?> banUser(@RequestParam (value = "username") String username) {
+        try {
+            Optional<User> oUser = userService.findUserByUsername(username);
+            if(!oUser.isPresent()) {
+                return ResponseEntity.status(HttpStatus.NOT_FOUND).body("User not found.");
+            }
+            User user = oUser.get();
+            user.setBanned(true);
+            userService.saveUser(user);
+            return ResponseEntity.ok(user);
+        } catch (Exception e) {
+            return ResponseEntity.badRequest().body("Error banning user. Maybe  you gave no username?");
+        }
+    }
 
     @PostMapping("/api/users/addFavorite")
     public ResponseEntity<?> addFavorite(@RequestBody Map<String, Object> request) {
@@ -217,7 +235,7 @@ public class UserController {
             String username = (String) request.get("username");
             Object idObject = request.get("listingID");
             Long id = null;
-
+          
             if (idObject instanceof Integer) {
                 id = ((Integer) idObject).longValue(); 
             } else if (idObject instanceof Long) {
