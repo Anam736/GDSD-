@@ -2,7 +2,9 @@ package com.example.sturent.Services;
 
 import com.example.sturent.Entities.Listing;
 import com.example.sturent.Entities.Recommendation;
+import com.example.sturent.Entities.RecommendationFeedback;
 import com.example.sturent.Repositories.ListingRepository;
+import com.example.sturent.Repositories.RecommendationFeedbackRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.Collections;
@@ -13,18 +15,28 @@ import java.util.stream.Collectors;
 @Service
 public class RecommendationService {
     private final ListingRepository listingRepository;
+    private final RecommendationFeedbackRepository feedbackRepository;
 
-    public RecommendationService(ListingRepository listingRepository) {
+    public RecommendationService(ListingRepository listingRepository,
+            RecommendationFeedbackRepository feedbackRepository) {
         this.listingRepository = listingRepository;
+        this.feedbackRepository = feedbackRepository;
     }
 
-    public List<Recommendation> getRecommendations(Long currentListingId) {
+    public List<Recommendation> getRecommendations(Long userId, Long currentListingId) {
         List<Listing> listings = listingRepository.findByApprovedTrue();
         Listing currentListing = listingRepository.findById(currentListingId).orElse(null);
         if (currentListing == null) return Collections.emptyList();
 
+        List<Long> dislikedListings = feedbackRepository.findByUserId(userId)
+                .stream()
+                .filter(feedback -> "dislike".equals(feedback.getFeedbackType()))
+                .map(RecommendationFeedback::getListingId)
+                .collect(Collectors.toList());
+
         return listings.stream()
-            .filter(listing -> !listing.getListingID().equals(currentListingId))  
+            .filter(listing -> !listing.getListingID().equals(currentListingId)) 
+            .filter(listing -> !dislikedListings.contains(listing.getListingID()))  
             .map(listing -> {
                 int score = 0;
                 List<String> similarAttributes = new ArrayList<>(); 

@@ -16,7 +16,7 @@ public class RecommendationController {
     }
 
     @GetMapping
-    public List<Recommendation> getRecommendations(@RequestParam Long currentListingId) {
-        return recommendationService.getRecommendations(currentListingId);
+    public List<Recommendation> getRecommendations(@RequestParam Long userId, @RequestParam Long currentListingId) {
+        return recommendationService.getRecommendations(userId, currentListingId);
     }
 }

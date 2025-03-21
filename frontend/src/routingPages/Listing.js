@@ -16,11 +16,11 @@ import RecommendationCard from "../components/RecommendationCard";
 function Listing() {
   const [isLoading, setLoading] = useState(true);
   const [listing, setListing] = useState(null);
-  const [handleMessagesCallBack, setHandleMessagesCallBack] = useState(null);
-  const [recommendations, setRecommendations] = useState([]); 
-  const [currentPage, setCurrentPage] = useState(1); 
-  const itemsPerPage = 3; 
-
+  const [recommendations, setRecommendations] = useState([]);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [sortCriteria, setSortCriteria] = useState('price');
+  const currentUserId = useState(sessionStorage.getItem("userId"));
+  const itemsPerPage = 3;
   const { id } = useParams();
 
   useEffect(() => {
@@ -30,8 +30,8 @@ function Listing() {
         if (response.ok) {
           const data = await response.json();
           setListing(data);
-          fetchRecommendations(data); 
-        } 
+          fetchRecommendations(data);
+        }
       } catch (error) {
         console.error("Error getting listing:", error);
       } finally {
@@ -41,7 +41,7 @@ function Listing() {
 
     const fetchRecommendations = async (listing) => {
       try {
-        const response = await fetch(`/api/recommendations?currentListingId=${listing.listingID}`);
+        const response = await fetch(`/api/recommendations?userId=${currentUserId[0]}&currentListingId=${listing.listingID}`);
         if (response.ok) {
           const data = await response.json();
           setRecommendations(data);
@@ -54,12 +54,23 @@ function Listing() {
     getListing();
   }, [id]);
 
+  // Handle feedback change (like/dislike)
+  const handleFeedbackChange = (listingID, feedbackType) => {
+    setRecommendations((prevRecommendations) => {
+      return prevRecommendations.map((rec) =>
+        rec.listingID === listingID
+          ? { ...rec, userFeedback: feedbackType }
+          : rec
+      );
+    });
+  };
+
   const pageRef = useRef(null);
 
   const downloadPDF = async () => {
     if (!pageRef.current) return;
 
-    const canvas = await html2canvas(pageRef.current, {useCORS: true});
+    const canvas = await html2canvas(pageRef.current, { useCORS: true });
     const imgData = canvas.toDataURL("image/png");
 
     const pdf = new jsPDF("p", "mm", "a4");
@@ -70,12 +81,18 @@ function Listing() {
     pdf.save(listing.title + ".pdf");
   };
 
-  const headerRef = useRef(null);
-
-  const currentRecommendations = recommendations.slice(
-    (currentPage - 1) * itemsPerPage,
-    currentPage * itemsPerPage
-  );
+  const currentRecommendations = recommendations
+    .filter((rec) => {
+      return true})
+    .sort((a, b) => {
+      if (sortCriteria === 'price') {
+        return a.price - b.price;
+      } else if (sortCriteria === 'similarity') {
+        return b.similarityScore - a.similarityScore;
+      }
+      return 0;
+    })
+    .slice((currentPage - 1) * itemsPerPage, currentPage * itemsPerPage);
 
   const next = () => {
     if (currentPage * itemsPerPage < recommendations.length) {
@@ -94,25 +111,40 @@ function Listing() {
   return (
     <div ref={pageRef} className="Filter">
       <Disclaimer />
-      <Header ref={headerRef}/>
+      <Header />
       <div className="container-listing">
         <div className="left-section">
-          <ProfileAndIcons listing={listing} downloadPDF={downloadPDF} headerRef={headerRef}/>
+          <ProfileAndIcons listing={listing} downloadPDF={downloadPDF} />
         </div>
         <div className="right-section">
           <ListingCardDetail listing={listing} />
           <Details listing={listing} />
           <Amenities listing={listing} />
-          <Map listing={listing}/>
+          <Map listing={listing} />
           <div className="recommendations-section">
             <h3>Similar Listings</h3>
+            <div className="filters">
+              <select onChange={(e) => setSortCriteria(e.target.value)}>
+                <option value="price">Sort by closest price</option>
+                <option value="similarity">Sort by similarity overall</option>
+              </select>
+            </div>
+
             <div className="recommendations-list">
               {currentRecommendations.length > 0 ? (
-                currentRecommendations.map((recommendation) => <RecommendationCard key={recommendation.listingID} recommendation={recommendation} />)
+                currentRecommendations.map((recommendation) => (
+                  <RecommendationCard
+                    key={recommendation.listingID}
+                    recommendation={recommendation}
+                    userId={currentUserId[0]} 
+                    onFeedbackChange={handleFeedbackChange}
+                  />
+                ))
               ) : (
-                <p>We found no recommendations for you.</p>
+                <p>No recommendations found based on your criteria.</p>
               )}
             </div>
+
             <div className="pagination-buttons">
               <button onClick={previous} disabled={currentPage === 1}>
                 Prev
