@@ -29,12 +29,17 @@ const StudentProfile = () => {
     navigate("/favoriteListings");
   };
 
+  const goToUserReport = () => {
+    navigate("/UserReport");
+  };
+
   return (
     <div>
       <Disclaimer />
       <Header />
       <div className="profile-buttons-container">
         <button className="favorite-button" onClick={goToFavorite}>Favorite listings</button>
+        <button className="report-button" onClick={goToUserReport}>Report a user</button>
       </div>
       <div className="profile-container">
         <div className="profile-header">
