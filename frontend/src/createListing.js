@@ -38,7 +38,7 @@ function CreateListing() {
     isFurnished: false,
     address: '',
     lon: '',
-    lat: ''
+    lat: '',
     username: username
   });
 

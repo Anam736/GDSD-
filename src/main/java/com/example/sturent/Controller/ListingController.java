@@ -42,7 +42,7 @@ public class ListingController {
         @RequestParam("files") MultipartFile[] files,
         @RequestParam("address") String address,
         @RequestParam("lat") float lat,
-        @RequestParam("lon") float lon) {
+        @RequestParam("lon") float lon, 
         @RequestParam("username") String username) {
         try {
             Set<Media> medias = new HashSet<>();
