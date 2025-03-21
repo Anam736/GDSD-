@@ -116,7 +116,7 @@ function CreateListing() {
         goToHome();
       } else {
         console.error("Failed to create listing:", response.statusText);
-        alert("Failed to create listing. Please try again.");
+        alert("Failed to create listing. Reason: " + response.statusText);
       }
     } catch (error) {
       console.error("Error connecting to backend:", error);

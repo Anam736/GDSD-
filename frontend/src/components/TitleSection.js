@@ -45,7 +45,7 @@ function TitleSection({ formData, handleChange }) {
           placeholder="Enter your sub title (optional)"
         />
       </div>
-      <a href="#home" className="help-link mt-3 d-block text-right">
+      <a href="#home" className="help-link d-block text-right">
         Help
       </a>
     </div>

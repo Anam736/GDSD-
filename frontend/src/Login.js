@@ -30,6 +30,10 @@ function Login() {
       });
       if (!response.ok) { throw new Error('Network response was not ok'); }
       const userType = await response.text();
+      if(userType.startsWith("BANNED!")) {
+        alert(userType);
+        return;
+      }
       const response2 = await fetch('/api/users/getToken?username=' + username, {
           method: 'GET', // Ensure POST method is specified
           headers: {
@@ -49,8 +53,9 @@ function Login() {
   };
 
   return (
+    <div>
+      <Disclaimer />
     <div className="login-container">
-      <Disclaimer/>
       {/* <div className="logo">
         <img src="https://via.placeholder.com/120" alt="StuRent Logo" />
       </div> */}
@@ -105,6 +110,7 @@ function Login() {
           </button>
         </form>
       </div>
+    </div>
     </div>
   );
 }

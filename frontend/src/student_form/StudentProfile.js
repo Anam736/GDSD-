@@ -3,33 +3,43 @@ import "./StudentProfile.css";
 import Footer from "../footer";
 import Header from "../header";
 import { useNavigate } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 import Disclaimer from '../components/Disclaimer';
 
 const StudentProfile = () => {
 
   const [user, setUser] = useState("");
-  
-    const fetchUser = async () => {
-      const response = await fetch("/api/users/get?username=" + sessionStorage.getItem("username"));
-      if(!response.ok) {
-        throw new Error("Error loading user");
-      }
-      const data = await response.json();
-      setUser(data);
-    };
-  
-    useEffect(() => {
-      fetchUser();
-    }, [])
+  const location = useLocation();
+  const studentUsername = location.state?.username || sessionStorage.getItem("username");
+  const isStudentViewing = studentUsername === sessionStorage.getItem("username");
+
+  const fetchUser = async () => {
+    const response = await fetch("/api/users/get?username=" + sessionStorage.getItem("username"));
+    if (!response.ok) {
+      throw new Error("Error loading user");
+    }
+    const data = await response.json();
+    setUser(data);
+  };
+
+  useEffect(() => {
+    fetchUser();
+  }, [studentUsername])
 
   const navigate = useNavigate();
 
   const goToStudentForm = () => navigate("/studentForm");
+  const goToFavorite = () => {
+    navigate("/favoriteListings");
+  };
 
   return (
     <div>
       <Disclaimer />
       <Header />
+      <div className="profile-buttons-container">
+        {isStudentViewing && <button className="favorite-button" onClick={goToFavorite}>Favorite listings</button>}
+      </div>
       <div className="profile-container">
         <div className="profile-header">
           <div className="profile-avatar">
@@ -43,7 +53,7 @@ const StudentProfile = () => {
               ★★★★☆ <span>(4.6 / 5 from 77 Reviews)</span>
             </div>
           </div>
-          <button className="edit-button" onClick={goToStudentForm}>Edit</button>
+          {isStudentViewing && <button className="edit-button" onClick={goToStudentForm}>Edit</button>}
         </div>
 
         <div className="profile-content">
@@ -85,7 +95,7 @@ const StudentProfile = () => {
               <strong>Budget Range:</strong>{user.budget}
             </p>
             <p>
-              <strong>Smoking Preference:</strong>{user.smoking?"Yes":"No"}
+              <strong>Smoking Preference:</strong>{user.smoking ? "Yes" : "No"}
             </p>
             <p>
               <strong>Pets:</strong>{user.pets}

@@ -4,6 +4,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
+import jakarta.transaction.Transactional;
 
 import com.example.sturent.Entities.Listing;
 import com.example.sturent.Entities.Media;
@@ -25,6 +28,9 @@ import java.util.*;
 @Service
 public class DatabaseService {
 
+    @PersistenceContext
+    private EntityManager entityManager;
+
     @Autowired
     private MediaRepository  mediaRepository;
 
@@ -42,7 +48,7 @@ public class DatabaseService {
 
     @Autowired
     JdbcTemplate jdbcTemplate;
-
+  
     private String[] addresses = {
         "Bahnhofstraße 16, 36037 Fulda",
         "Universitätsplatz 1, 36037 Fulda",
@@ -110,10 +116,93 @@ public class DatabaseService {
         9.7968135422121f, 9.6138064f, 9.5629351f, 9.7487639f
     };
     
+    @Transactional
     public void resetDatabase() {
+        entityManager.createNativeQuery("DROP TABLE IF EXISTS media;").executeUpdate();
+        entityManager.createNativeQuery("DROP TABLE IF EXISTS report;").executeUpdate();
+        entityManager.createNativeQuery("DROP TABLE IF EXISTS review;").executeUpdate();
+        entityManager.createNativeQuery("DROP TABLE IF EXISTS listing;").executeUpdate();
+        entityManager.createNativeQuery("DROP TABLE IF EXISTS user;").executeUpdate();
+    
+        entityManager.createNativeQuery("""
+            CREATE TABLE user (
+                id BIGINT AUTO_INCREMENT PRIMARY KEY,
+                username VARCHAR(255) NOT NULL,
+                first_name VARCHAR(255),
+                last_name VARCHAR(255),
+                password VARCHAR(255) NOT NULL,
+                email VARCHAR(255) NOT NULL,
+                user_type VARCHAR(50),
+                unread_messages INT,
+                doB DATE,
+                gender VARCHAR(50),
+                contact_number VARCHAR(50),
+                study_program VARCHAR(255),
+                semester INT,
+                mat_nr INT,
+                room_type VARCHAR(50),
+                budget VARCHAR(50),
+                smoking VARCHAR(50),
+                pets VARCHAR(50),
+                roomate_gender VARCHAR(50),
+                banned BOOLEAN
+            );
+        """).executeUpdate();
+    
+        entityManager.createNativeQuery("""
+            CREATE TABLE listing (
+                listingID BIGINT AUTO_INCREMENT PRIMARY KEY,
+                title VARCHAR(255) NOT NULL,
+                subtitle VARCHAR(255),
+                description TEXT,
+                price FLOAT,
+                available BOOLEAN,
+                approved BOOLEAN,
+                size FLOAT,
+                distance FLOAT,
+                furnished BOOLEAN,
+                landlord_username VARCHAR(255),
+                build_year INT,
+                further_features TEXT,
+                number_rooms INT,
+                type_heating VARCHAR(255),
+                published_date DATE,
+                address VARCHAR(255),
+                longitude FLOAT,
+                latitude FLOAT 
+            );
+        """).executeUpdate();
+    
+        entityManager.createNativeQuery("""
+            CREATE TABLE media (
+                id BIGINT AUTO_INCREMENT PRIMARY KEY,
+                listing_id BIGINT,
+                name VARCHAR(255),
+                path VARCHAR(255),
+                media_type VARCHAR(50),
+                FOREIGN KEY (listing_id) REFERENCES listing(listingID) ON DELETE CASCADE
+            );
+        """).executeUpdate();
+    
+        entityManager.createNativeQuery("""
+            CREATE TABLE report (
+                id BIGINT AUTO_INCREMENT PRIMARY KEY,
+                description TEXT,
+                reason VARCHAR(255),
+                status VARCHAR(50)
+            );
+        """).executeUpdate();
+    
+        entityManager.createNativeQuery("""
+            CREATE TABLE review (
+                id BIGINT AUTO_INCREMENT PRIMARY KEY,
+                numeric_rating INT,
+                description TEXT,
+                title VARCHAR(255),
+                published_date DATE
+            );
+        """).executeUpdate();
 
-        userRepository.deleteAll();
-        jdbcTemplate.execute("ALTER TABLE user AUTO_INCREMENT = 1");
         User[] users = new User[9];
         for(int i = 0; i < 9; i++) {
             User user = new User("tmp", "Max", "Mustermann", generateSHA256Hash("DemoPassword!"),
@@ -142,9 +231,7 @@ public class DatabaseService {
         for(int i = 0; i < 9; i++) {
             users[i] = userRepository.save(users[i]);
         }
-
-        mediaRepository.deleteAll();
-        jdbcTemplate.execute("ALTER TABLE media AUTO_INCREMENT = 1");
+                                        
         Media[] medias = new Media[80];
         for(int i = 0; i < 80; i++) {
             Media media = new Media("ExamplePicture", "pictures/exampleBuilding.jpg", MediaType.IMAGE);
@@ -152,8 +239,6 @@ public class DatabaseService {
             medias[i] = media;
         }
 
-        listingRepository.deleteAll();
-        jdbcTemplate.execute("ALTER TABLE listing AUTO_INCREMENT = 1");
         Listing[] listings = new Listing[40];
         for(int i = 0; i < 40; i++) {
             Listing listing = new Listing("Demo Listing " + i, "Demo Listing", "This is just a demo listing", 
@@ -172,8 +257,6 @@ public class DatabaseService {
             listings[i].setLon(longitudes[i]);
         }
 
-        reportRepository.deleteAll();
-        jdbcTemplate.execute("ALTER TABLE report AUTO_INCREMENT = 1");
         Report[] reports = new Report[10];
         for(int i = 0; i < 10; i++) {
             Report report = new Report("This is a demo report", "Harrassment", i%5==0? "closed":"open");
@@ -181,8 +264,6 @@ public class DatabaseService {
             reports[i] = report;
         }
 
-        reviewRepository.deleteAll(); 
-        jdbcTemplate.execute("ALTER TABLE review AUTO_INCREMENT = 1");
         Review[] reviews = new Review[8];
         for(int i = 0; i < 8; i++) {
             Review review = new Review(4, "This one did goot work",  "Good interactions", new Date(2025-1900, 1-1, 1));
