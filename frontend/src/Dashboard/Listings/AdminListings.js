@@ -131,7 +131,12 @@ const AdminListings = () => {
                     </p>
 
                     <div className="justify-content-between">
-                      <div class="img"> <img src = {listing.media?.[0]?.path} class="img-fluid" alt="image"/> </div>
+                      <div class="img"> 
+                        <img src={listing.media?.[0]?.path.includes("exampleBuilding.jpg")? 
+                          window.location.origin + "/" + listing.media?.[0]?.path : 
+                          window.location.origin + "/api/media?id=" + listing.media?.[0]?.id} 
+                          class="img-fluid" alt="image"/> 
+                      </div>
                       <div class="btns"> 
                       <button
                         className="btn btn-outline-secondary m-2"

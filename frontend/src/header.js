@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useImperativeHandle, forwardRef } from "react";
 import "bootstrap/dist/css/bootstrap.min.css";
 import { useNavigate } from "react-router-dom";
 import './header.css';
@@ -6,7 +6,7 @@ import Chatbox from "./chatbox/chatbox";
 
 
 
-const Header = () => {
+const Header = forwardRef((props, ref) => {
   const navigate = useNavigate();
   const [unreadMessages, setUnreadMessages] = useState(0);
   const [username, setUsername] = useState(sessionStorage.getItem("username"));
@@ -18,6 +18,12 @@ const Header = () => {
     setUserType(sessionStorage.getItem("userType"));
     setIsLoggedIn(userType !== null);
   }, [userType]);
+
+  useImperativeHandle(ref, () => ({
+    toggleMessages: () => {
+      setIsOpen(prev => !prev);
+    },
+  }));
 
   const fetchUsers = async () => {
     if(sessionStorage.getItem("userType") === null)
@@ -68,6 +74,7 @@ const Header = () => {
   const goToLogin = () => navigate("/login");
   const goToRegister = () => navigate("/register");
   const goToCreateListing = () => navigate("/createListing");
+  const goToCalendar = () => navigate("/calendar");
   const goToUserProfile = () => navigate("/studentProfile");
   const goToLandlordProfile = () => navigate("/landlordProfile");
   const goToHome = () => navigate("/");
@@ -85,9 +92,8 @@ const Header = () => {
     <nav className="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
       <div className="container-fluid">
         {/* Logo Section */}
-        <a className="navbar-brand d-flex align-items-center" href="#">
+        <a className="navbar-brand d-flex align-items-center" onClick={goToHome} href="#">
           <img src="/logo-horizontal.png" alt="StuRent Logo" className="logo me-2" style={{ height: "40px" }} />
-          <span className="logo-text fw-bold text-dark">StuRent</span>
         </a>
 
         {/* Toggle Button for Mobile View */}
@@ -107,9 +113,6 @@ const Header = () => {
         <div className="collapse navbar-collapse" id="navbarNav">
           <ul className="navbar-nav me-auto mb-2 mb-lg-0">
             <li className="nav-item">
-              <a className="nav-link active" aria-current="page" href="#home" onClick={goToHome}>Home</a>
-            </li>
-            <li className="nav-item">
               <a className="nav-link" href="#about">About</a>
             </li>
             <li className="nav-item">
@@ -126,9 +129,12 @@ const Header = () => {
             <div className="d-flex align-items-center me-3">
               <i className="bi bi-flag fs-5 mx-2"></i>
               {userType !== "student" && ( // Remove Plus Button for Students
-                <i className="bi bi-plus-circle-fill fs-5 mx-2" onClick={goToCreateListing}></i>
+                <i className="bi bi-plus-circle-fill fs-5 mx-2" 
+                  onClick={goToCreateListing}
+                  title="Create new Listing">
+                </i>
               )}
-              <i className="bi bi-calendar fs-5 mx-2"></i>
+              <i className="bi bi-calendar fs-5 mx-2" onClick={goToCalendar}></i>
               <i className="bi bi-envelope-fill fs-5 mx-2"></i>
               <div className="position-relative mx-2">
                 <a href="#" className="notification">
@@ -184,6 +190,6 @@ const Header = () => {
       </div>
     </nav>
   );
-};
+});
 
 export default Header;

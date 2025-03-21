@@ -53,8 +53,9 @@ function Login() {
   };
 
   return (
+    <div>
+      <Disclaimer />
     <div className="login-container">
-      <Disclaimer/>
       {/* <div className="logo">
         <img src="https://via.placeholder.com/120" alt="StuRent Logo" />
       </div> */}
@@ -109,6 +110,7 @@ function Login() {
           </button>
         </form>
       </div>
+    </div>
     </div>
   );
 }

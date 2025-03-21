@@ -1,13 +1,9 @@
 package com.example.sturent.Entities;
 
 import java.util.Date;
-
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.Temporal;  
-import jakarta.persistence.TemporalType; 
+import java.util.HashSet;
+import java.util.Set;
+import jakarta.persistence.*;
 
 import com.fasterxml.jackson.annotation.JsonFormat; 
 
@@ -42,6 +38,10 @@ public class User {
     private String pets;
     private String roomateGender;
     private Boolean banned;
+
+    @OneToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE})
+    @JoinColumn(name = "user_id")
+    private Set<Listing> favoriteListings;
 
 
     // Standardkonstruktor
@@ -244,5 +244,16 @@ public class User {
     
     public void setBanned(Boolean banned) {
         this.banned = banned;
+    }
+  
+    public Set<Listing> getFavoriteListings() {
+        if (favoriteListings == null) {
+            favoriteListings = new HashSet<>();
+        }
+        return favoriteListings;
+    }
+
+    public void setFavoriteListings(Set<Listing> favoriteListings) {
+        this.favoriteListings = favoriteListings;
     }
 }

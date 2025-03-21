@@ -1,0 +1,56 @@
+.appointment-list {
+    margin: 20px 60px;
+    display: grid;
+    gap: 20px;
+    padding: 5px 30px;
+  }
+  
+  .appointment-card {
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    display: flex;
+    padding: 20px;
+    gap: 20px;
+    position: relative;
+  }
+  
+  .appointment-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  
+  .appointment-info h4 {
+    margin: 0;
+    font-size: 18px;
+  }
+  
+  .appointment-info p {
+    margin: 5px 0px;
+    color: #555;
+    font-size: 14px;
+  }
+  
+  /* Responsive */
+  @media (max-width: 576px) {
+    .appointment-list {
+      padding: 5px 10px;
+    }
+  
+    .appointment-card {
+      padding: 10px; 
+      gap: 5px; 
+      flex-direction: column; 
+    }
+  
+    .appointment-info h4 {
+      font-size: 16px; 
+    }
+  
+    .appointment-info p {
+      font-size: 12px; 
+    }
+  }
+  

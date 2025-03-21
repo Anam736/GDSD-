@@ -33,7 +33,19 @@ function TitleSection({ formData, handleChange }) {
           placeholder="Enter your sub title (optional)"
         />
       </div>
-      <a href="#home" className="help-link mt-3 d-block text-right">
+      <div className="form-group">
+        <label htmlFor="address">Add an address - Format: Street Housenumber, PLZ City</label>
+        <input
+          type="text"
+          id="address"
+          name="address"
+          className="form-control"
+          value={formData.address}
+          onChange={handleChange}
+          placeholder="Enter your sub title (optional)"
+        />
+      </div>
+      <a href="#home" className="help-link d-block text-right">
         Help
       </a>
     </div>
