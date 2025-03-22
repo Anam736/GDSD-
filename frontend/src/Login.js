@@ -18,6 +18,8 @@ function Login() {
     console.log({ username, password, rememberMe });
     try {
       const hashPassword = CryptoJS.SHA256(password).toString(CryptoJS.enc.Hex);
+      console.log("hash: " + hashPassword);
+
       const response = await fetch('/api/users/login', {
         method: 'POST', // Ensure POST method is specified
         headers: {
@@ -26,7 +28,9 @@ function Login() {
         body: JSON.stringify({
           username: username,
           password: hashPassword,
+        
         }),
+        // console.log(body.password);
       });
       if (!response.ok) { throw new Error('Network response was not ok'); }
       const userType = await response.text();

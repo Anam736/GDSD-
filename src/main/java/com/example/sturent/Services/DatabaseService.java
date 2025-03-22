@@ -196,10 +196,12 @@ public class DatabaseService {
         entityManager.createNativeQuery("""
             CREATE TABLE review (
                 id BIGINT AUTO_INCREMENT PRIMARY KEY,
+                user_id BIGINT,
                 numeric_rating INT,
                 description TEXT,
                 title VARCHAR(255),
-                published_date DATE
+                published_date DATE,
+                FOREIGN KEY (user_id) REFERENCES user(id) ON DELETE CASCADE
             );
         """).executeUpdate();
 
@@ -266,7 +268,7 @@ public class DatabaseService {
 
         Review[] reviews = new Review[8];
         for(int i = 0; i < 8; i++) {
-            Review review = new Review(4, "This one did goot work",  "Good interactions", new Date(2025-1900, 1-1, 1));
+            Review review = new Review(4, "This one did good work",  "Good interactions", new Date(2025-1900, 1-1, 1), users[i+1]);
             review = reviewRepository.save(review);
             reviews[i] = review;
         }

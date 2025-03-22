@@ -23,6 +23,7 @@ import Calendar from './routingPages/Calendar';
 import StudentProfile from './student_form/StudentProfile.js';
 import LandlordForm from './profile_form_landlord/LandlordForm.js';
 import ProfileForm from './profile_form/profile_form.js';
+import Review from './components/Review.js';
 import MapSearch from './MapBasedSearch/mapSearch.js';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import "bootstrap-icons/font/bootstrap-icons.css";
@@ -51,6 +52,7 @@ root.render(
         <Route path="/studentProfile" element={< StudentProfile/>} />
         <Route path="/landlordForm" element={< LandlordForm/>} />
         <Route path="/studentForm" element={< ProfileForm/>} />
+        <Route path="/Review" element={<Review />} />
         <Route path="/favoriteListings" element={<Favorite/>} />
         <Route path="/mapSearch" element={< MapSearch/>} />
        </Routes>
