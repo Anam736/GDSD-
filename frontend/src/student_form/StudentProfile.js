@@ -3,11 +3,15 @@ import "./StudentProfile.css";
 import Footer from "../footer";
 import Header from "../header";
 import { useNavigate } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 import Disclaimer from '../components/Disclaimer';
 
 const StudentProfile = () => {
 
   const [user, setUser] = useState("");
+  const location = useLocation();
+  const studentUsername = location.state?.username || sessionStorage.getItem("username");
+  const isStudentViewing = studentUsername === sessionStorage.getItem("username");
 
   const fetchUser = async () => {
     const response = await fetch("/api/users/get?username=" + sessionStorage.getItem("username"));
@@ -20,7 +24,7 @@ const StudentProfile = () => {
 
   useEffect(() => {
     fetchUser();
-  }, [])
+  }, [studentUsername])
 
   const navigate = useNavigate();
 
@@ -38,8 +42,8 @@ const StudentProfile = () => {
       <Disclaimer />
       <Header />
       <div className="profile-buttons-container">
-        <button className="favorite-button" onClick={goToFavorite}>Favorite listings</button>
-        <button className="report-button" onClick={goToUserReport}>Report a user</button>
+        {!isStudentViewing && <button className="report-button" onClick={goToUserReport}>Report a user</button>}
+        {isStudentViewing && <button className="favorite-button" onClick={goToFavorite}>Favorite listings</button>}
       </div>
       <div className="profile-container">
         <div className="profile-header">
@@ -54,7 +58,7 @@ const StudentProfile = () => {
               ★★★★☆ <span>(4.6 / 5 from 77 Reviews)</span>
             </div>
           </div>
-          <button className="edit-button" onClick={goToStudentForm}>Edit</button>
+          {isStudentViewing && <button className="edit-button" onClick={goToStudentForm}>Edit</button>}
         </div>
 
         <div className="profile-content">

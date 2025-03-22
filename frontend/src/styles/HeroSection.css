@@ -12,6 +12,10 @@
   color: black;
 }
 
+.hero-section, .container {
+  height: 400px;
+}
+
 .hero-section img {
   max-width: 100%;
   height: auto;
@@ -55,6 +59,10 @@
   .hero-section {
     height: 350px;
     margin-top: -20px;
+  }
+
+  .hero-section, .container {
+    height: 350px;
   }
 
   .hero-section p {

@@ -168,8 +168,8 @@ public class DatabaseService {
                 type_heating VARCHAR(255),
                 published_date DATE,
                 address VARCHAR(255),
-                longitude FLOAT,
-                latitude FLOAT 
+                lon FLOAT,
+                lat FLOAT 
             );
         """).executeUpdate();
     

@@ -43,9 +43,9 @@ public class Listing {
 
     private String address;
 
-    private float lat;
+    private Float lat;
 
-    private float lon;
+    private Float lon;
 
     @Temporal(TemporalType.DATE)
     private Date publishedDate;

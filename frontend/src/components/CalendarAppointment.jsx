@@ -52,7 +52,7 @@ const CalendarAppointment = ({ appointments, setAppointments }) => {
                 width="20"
                 height="20"
                 fill="currentColor"
-                class="bi bi-trash"
+                className="bi bi-trash"
                 viewBox="0 0 16 16"
                 onClick={() => deleteAppointment(appointment.id)}
                 style={{ cursor: "pointer" }}
