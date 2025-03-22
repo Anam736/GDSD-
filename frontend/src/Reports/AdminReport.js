@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import "bootstrap/dist/css/bootstrap.min.css";
 import Header from '../header.js';
-import Footer from '../components/Footer.jsx';
+import Footer from '../footer.js';
 import Disclaimer from '../components/Disclaimer';
 
 const AdminReport = () => {
@@ -71,7 +71,8 @@ const AdminReport = () => {
   };
 
   return (
-    <>
+    <div>
+      <Disclaimer />
       <Header />
       <div className="container mt-4">
         <h2>Admin Report Management</h2>
@@ -137,9 +138,8 @@ const AdminReport = () => {
           </tbody>
         </table>
       </div>
-      <Disclaimer />
       <Footer />
-    </>
+    </div>
   );
 };
 

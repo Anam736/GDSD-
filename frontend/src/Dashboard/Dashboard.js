@@ -1,7 +1,7 @@
 import React from "react";
 import "./Dashboard.css";
 import Header from '../header.js';
-import Footer from '../components/Footer.jsx';
+import Footer from '../footer.js';
 import Disclaimer from '../components/Disclaimer';
 import { useNavigate } from "react-router-dom";
 import "./Listings/AdminListings.css";
