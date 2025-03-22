@@ -1,5 +1,9 @@
 import React, { useState, useEffect } from "react";
 import "bootstrap-icons/font/bootstrap-icons.css";
+import Footer from "../footer";
+import Header from "../header";
+import Disclaimer from './Disclaimer';
+import "../styles/BugFix.css";
 
 const Review = () => {
   const [userReview, setUserReview] = useState(null);
@@ -15,7 +19,7 @@ const Review = () => {
   // Fetch all reviews
   const fetchReviews = async () => {
     try {
-      const response = await fetch("/reviews/all");
+      const response = await fetch("/api/reviews/all");
       if (!response.ok) throw new Error("Failed to fetch reviews");
       const data = await response.json();
 
@@ -34,7 +38,7 @@ const Review = () => {
   // Fetch average rating
   const fetchAverageRating = async () => {
     try {
-      const response = await fetch("/reviews/average-rating");
+      const response = await fetch("/api/reviews/average-rating");
       if (!response.ok) throw new Error("Failed to fetch average rating");
       const avg = await response.json();
       setAverageRating(avg.toFixed(1));
@@ -68,7 +72,7 @@ const Review = () => {
     };
 
     try {
-      const url = userReview ? "/reviews/update" : "/reviews/create";
+      const url = userReview ? "/api/reviews/update" : "/api/reviews/create";
       const response = await fetch(url, {
         method: userReview ? "PUT" : "POST",
         headers: { "Content-Type": "application/json" },
@@ -100,79 +104,86 @@ const Review = () => {
   };
 
   const renderReviewCard = (review) => (
-    <div className="card shadow-sm p-3 h-100">
-      <div className="d-flex align-items-center mb-2">
-        <div className="avatar bg-primary text-white rounded-circle d-flex justify-content-center align-items-center me-2" style={{ width: '40px', height: '40px' }}>
-          {review.reviewingUser?.username?.charAt(0)?.toUpperCase() || 'U'}
+      <div className="card shadow-sm p-3 h-100">
+        <div className="d-flex align-items-center mb-2">
+          <div className="avatar bg-primary text-white rounded-circle d-flex justify-content-center align-items-center me-2" style={{ width: '40px', height: '40px' }}>
+            {review.reviewingUser?.username?.charAt(0)?.toUpperCase() || 'U'}
+          </div>
+          <div>
+            <h6 className="mb-0">{review.reviewingUser?.username || 'Anonymous'}</h6>
+            <small className="text-muted">{getDaysAgo(review.publishedDate)}</small>
+          </div>
         </div>
-        <div>
-          <h6 className="mb-0">{review.reviewingUser?.username || 'Anonymous'}</h6>
-          <small className="text-muted">{getDaysAgo(review.publishedDate)}</small>
-        </div>
-      </div>
-      <h5 className="text-dark">{review.title}</h5>
-      <p className="text-muted">{review.description}</p>
-      <div className="mb-2" style={{ color: "#ffc107" }}>
-        {Array.from({ length: review.numericRating }, (_, i) => (
-          <i key={i} className="bi bi-star-fill me-1"></i>
-        ))}
+        <h5 className="text-dark">{review.title}</h5>
+        <p className="text-muted">{review.description}</p>
+        <div className="mb-2" style={{ color: "#ffc107" }}>
+          {Array.from({ length: review.numericRating }, (_, i) => (
+            <i key={i} className="bi bi-star-fill me-1"></i>
+          ))}
       </div>
     </div>
   );
 
   return (
-    <div className="container my-5">
-      <h2 className="text-center fw-bold mb-4">What our customers say</h2>
+    <div>
+      <Disclaimer />
+      <Header />
+      <div className="bugfix">
+        <div className="container my-5">
+          <h2 className="text-center fw-bold mb-4">What our customers say</h2>
 
-      <div className="mb-5 text-center">
-        <h4 className="fw-semibold">Overall Rating</h4>
-        <div className="d-flex justify-content-center align-items-center fs-4">
-          <i className="bi bi-star-fill text-warning me-2"></i>
-          <span className="fw-bold text-warning">{averageRating}</span>
-          <span className="text-muted ms-1">/ 5</span>
-        </div>
-      </div>
-
-      {/* Write a Review */}
-      <div className="mb-5">
-        <h4 className="fw-bold mb-3">{userReview ? "Edit Your Review" : "Write a Review"}</h4>
-        {successMessage && <div className="alert alert-success">{successMessage}</div>}
-        <form onSubmit={handleSubmit} className="p-4 border rounded shadow-sm bg-light">
-          <div className="mb-3">
-            <input type="text" className="form-control" name="title" placeholder="Title" value={newReview.title} onChange={handleChange} required />
-          </div>
-          <div className="mb-3">
-            <textarea className="form-control" name="description" placeholder="Description" rows="4" value={newReview.description} onChange={handleChange} required />
-          </div>
-          <div className="mb-3">
-            <input type="number" className="form-control" name="numericRating" placeholder="Rating (1 to 5)" min="1" max="5" value={newReview.numericRating} onChange={handleChange} required />
-          </div>
-          <button type="submit" className="btn btn-primary">{userReview ? "Update Review" : "Submit Review"}</button>
-        </form>
-      </div>
-
-      {/* Review Sections */}
-      {userReview && (
-        <>
-          <h4 className="fw-bold mb-3">My Review</h4>
-          <div className="row mb-5">
-            <div className="col-md-6 col-lg-4">{renderReviewCard(userReview)}</div>
-          </div>
-        </>
-      )}
-
-      <h4 className="fw-bold mb-3">Other Reviews</h4>
-      {otherReviews.length === 0 ? (
-        <p className="text-muted">No other reviews yet.</p>
-      ) : (
-        <div className="row">
-          {otherReviews.map((review) => (
-            <div key={review.id} className="col-md-6 col-lg-4 mb-4">
-              {renderReviewCard(review)}
+          <div className="mb-5 text-center">
+            <h4 className="fw-semibold">Overall Rating</h4>
+            <div className="d-flex justify-content-center align-items-center fs-4">
+              <i className="bi bi-star-fill text-warning me-2"></i>
+              <span className="fw-bold text-warning">{averageRating}</span>
+              <span className="text-muted ms-1">/ 5</span>
             </div>
-          ))}
+          </div>
+
+          {/* Write a Review */}
+          <div className="mb-5">
+            <h4 className="fw-bold mb-3">{userReview ? "Edit Your Review" : "Write a Review"}</h4>
+            {successMessage && <div className="alert alert-success">{successMessage}</div>}
+            <form onSubmit={handleSubmit} className="p-4 border rounded shadow-sm bg-light">
+              <div className="mb-3">
+                <input type="text" className="form-control" name="title" placeholder="Title" value={newReview.title} onChange={handleChange} required />
+              </div>
+              <div className="mb-3">
+                <textarea className="form-control" name="description" placeholder="Description" rows="4" value={newReview.description} onChange={handleChange} required />
+              </div>
+              <div className="mb-3">
+                <input type="number" className="form-control" name="numericRating" placeholder="Rating (1 to 5)" min="1" max="5" value={newReview.numericRating} onChange={handleChange} required />
+              </div>
+              <button type="submit" className="btn btn-primary">{userReview ? "Update Review" : "Submit Review"}</button>
+            </form>
+          </div>
+
+          {/* Review Sections */}
+          {userReview && (
+            <>
+              <h4 className="fw-bold mb-3">My Review</h4>
+              <div className="row mb-5">
+                <div className="col-md-6 col-lg-4">{renderReviewCard(userReview)}</div>
+              </div>
+            </>
+          )}
+
+          <h4 className="fw-bold mb-3">Other Reviews</h4>
+          {otherReviews.length === 0 ? (
+            <p className="text-muted">No other reviews yet.</p>
+          ) : (
+            <div className="row">
+              {otherReviews.map((review) => (
+                <div key={review.id} className="col-md-6 col-lg-4 mb-4">
+                  {renderReviewCard(review)}
+                </div>
+              ))}
+            </div>
+          )}
         </div>
-      )}
+      </div>
+      <Footer />
     </div>
   );
 };

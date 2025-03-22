@@ -1,6 +1,9 @@
 package com.example.sturent.Entities;
 
 import java.util.Date;
+
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import jakarta.persistence.*;
 
 @Entity
@@ -17,8 +20,8 @@ public class Review {
     @Temporal(TemporalType.DATE)
     private Date publishedDate;
 
-    @ManyToOne
-    @JoinColumn(name = "reviewing_user_id", nullable = false)
+    @OneToOne
+    @JoinColumn(name = "user_id", unique = true)
     private User reviewingUser; // ✅ This field links the review to a user
 
     // Default Constructor

@@ -43,6 +43,8 @@ public class User {
     @JoinColumn(name = "user_id")
     private Set<Listing> favoriteListings;
 
+    @OneToOne(mappedBy = "reviewingUser", cascade = CascadeType.ALL)
+    private Review review;
 
     // Standardkonstruktor
     public User() {}
