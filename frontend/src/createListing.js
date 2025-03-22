@@ -12,6 +12,9 @@ import Disclaimer from './components/Disclaimer';
 import Footer from "./footer";
 import Header from "./header";
 import { useNavigate } from "react-router-dom";
+import VoiceAssistant from './components/VoiceAssistant';
+import { extractListingDetails } from './components/NLPprocessor';
+
 
 function CreateListing() {
 
@@ -49,6 +52,15 @@ function CreateListing() {
       [name]: value,
     }));
   };
+  const handleVoiceTranscription = (transcript) => {
+    const extracted = extractListingDetails(transcript); // <- NLP logic
+    setFormData((prevData) => ({
+      ...prevData,
+      ...extracted,
+      description: prevData.description + ' ' + transcript
+    }));
+  };
+  
 
   const handleMediaFileChange = (e) => {
     const newFiles = Array.from(e.target.files).filter(
@@ -142,6 +154,8 @@ function CreateListing() {
     <main>
       <Disclaimer />
       <Header />
+      <VoiceAssistant onTranscription={handleVoiceTranscription} />
+
       <form onSubmit={handleSubmit} className="container">
         <div className="scrollable-container">
           <div className="create-new-listing">
