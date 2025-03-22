@@ -1,4 +1,5 @@
 package com.example.sturent.Controller;
+import com.example.sturent.Repositories.ReviewRepository;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -23,6 +24,10 @@ public class ReviewController {
     @Autowired
     private UserRepository userRepository;
 
+    @Autowired
+    private ReviewRepository reviewRepository; // ✅ ADD THIS
+
+
     // API to create a new review using ReviewDTO
     @PostMapping("/create")
     public ResponseEntity<Review> createReview(@RequestBody Reviewdto dto) {
@@ -42,10 +47,35 @@ public class ReviewController {
             return ResponseEntity.ok(savedReview);
         } catch (Exception e) {
             e.printStackTrace();
-            return ResponseEntity.status(500).body(null);
+            return ResponseEntity.status(400).body(null); // Or return error message
         }
+        
     }
-    
+    // In ReviewController.java
+
+@PutMapping("/update")
+public ResponseEntity<Review> updateReview(@RequestBody Reviewdto dto) {
+    try {
+        User user = userRepository.findByUsername(dto.username)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+
+        Review existingReview = reviewRepository.findByReviewingUser(user)
+                .orElseThrow(() -> new RuntimeException("Review not found for update"));
+
+        existingReview.setTitle(dto.title);
+        existingReview.setDescription(dto.description);
+        existingReview.setNumericRating(dto.numericRating);
+        existingReview.setPublishedDate(Date.valueOf(dto.publishedDate));
+
+        Review updatedReview = reviewRepository.save(existingReview);
+        return ResponseEntity.ok(updatedReview);
+
+    } catch (Exception e) {
+        e.printStackTrace();
+        return ResponseEntity.status(500).body(null);
+    }
+}
+
     
     // Get all website reviews
     @GetMapping("/all")

@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from "react";
 import "bootstrap-icons/font/bootstrap-icons.css";
 
-
 const Review = () => {
-  const [reviews, setReviews] = useState([]);
+  const [userReview, setUserReview] = useState(null);
+  const [otherReviews, setOtherReviews] = useState([]);
   const [averageRating, setAverageRating] = useState(0);
   const [newReview, setNewReview] = useState({
     title: "",
@@ -12,14 +12,20 @@ const Review = () => {
   });
   const [successMessage, setSuccessMessage] = useState("");
 
-
   // Fetch all reviews
   const fetchReviews = async () => {
     try {
       const response = await fetch("/reviews/all");
       if (!response.ok) throw new Error("Failed to fetch reviews");
       const data = await response.json();
-      setReviews(data);
+
+      const username = sessionStorage.getItem("username");
+
+      const userReviewData = data.find(r => r.reviewingUser?.username === username);
+      const otherReviewsData = data.filter(r => r.reviewingUser?.username !== username);
+
+      setUserReview(userReviewData || null);
+      setOtherReviews(otherReviewsData);
     } catch (err) {
       console.error("Error fetching reviews:", err);
     }
@@ -37,7 +43,11 @@ const Review = () => {
     }
   };
 
-  // Handle form input
+  useEffect(() => {
+    fetchReviews();
+    fetchAverageRating();
+  }, []);
+
   const handleChange = (e) => {
     const { name, value } = e.target;
     setNewReview({
@@ -46,20 +56,21 @@ const Review = () => {
     });
   };
 
-  // Submit new review
   const handleSubmit = async (e) => {
     e.preventDefault();
     const username = sessionStorage.getItem("username");
+    const publishedDate = new Date().toISOString().split("T")[0];
+
+    const reviewToSend = {
+      ...newReview,
+      publishedDate,
+      username,
+    };
 
     try {
-      const reviewToSend = {
-        ...newReview,
-        publishedDate: new Date().toISOString().split("T")[0],
-        username: username,
-      };
-
-      const response = await fetch("/reviews/create", {
-        method: "POST",
+      const url = userReview ? "/reviews/update" : "/reviews/create";
+      const response = await fetch(url, {
+        method: userReview ? "PUT" : "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(reviewToSend),
       });
@@ -70,9 +81,9 @@ const Review = () => {
         throw new Error("Failed to submit review");
       }
 
-      setNewReview({ title: "", description: "", numericRating: 0 });
-      setSuccessMessage("✅ Review created successfully!");
+      setSuccessMessage(userReview ? "✅ Review updated successfully!" : "✅ Review created successfully!");
       setTimeout(() => setSuccessMessage(""), 3000);
+      setNewReview({ title: "", description: "", numericRating: "" });
 
       fetchReviews();
       fetchAverageRating();
@@ -81,21 +92,33 @@ const Review = () => {
     }
   };
 
-  useEffect(() => {
-    fetchReviews();
-    fetchAverageRating();
-  }, []);
-
-  const formatDate = (dateStr) => {
-    const date = new Date(dateStr);
-    return date.toLocaleDateString("en-US", { day: "numeric", month: "long", year: "numeric" });
-  };
   const getDaysAgo = (dateString) => {
     const date = new Date(dateString);
     const now = new Date();
     const diff = Math.floor((now - date) / (1000 * 60 * 60 * 24));
     return diff === 0 ? "Today" : `${diff} day${diff > 1 ? "s" : ""} ago`;
   };
+
+  const renderReviewCard = (review) => (
+    <div className="card shadow-sm p-3 h-100">
+      <div className="d-flex align-items-center mb-2">
+        <div className="avatar bg-primary text-white rounded-circle d-flex justify-content-center align-items-center me-2" style={{ width: '40px', height: '40px' }}>
+          {review.reviewingUser?.username?.charAt(0)?.toUpperCase() || 'U'}
+        </div>
+        <div>
+          <h6 className="mb-0">{review.reviewingUser?.username || 'Anonymous'}</h6>
+          <small className="text-muted">{getDaysAgo(review.publishedDate)}</small>
+        </div>
+      </div>
+      <h5 className="text-dark">{review.title}</h5>
+      <p className="text-muted">{review.description}</p>
+      <div className="mb-2" style={{ color: "#ffc107" }}>
+        {Array.from({ length: review.numericRating }, (_, i) => (
+          <i key={i} className="bi bi-star-fill me-1"></i>
+        ))}
+      </div>
+    </div>
+  );
 
   return (
     <div className="container my-5">
@@ -112,13 +135,8 @@ const Review = () => {
 
       {/* Write a Review */}
       <div className="mb-5">
-        <h4 className="fw-bold mb-3">Write a Review</h4>
-        {successMessage && (
-  <div className="alert alert-success" role="alert">
-    {successMessage}
-  </div>
-)}
-
+        <h4 className="fw-bold mb-3">{userReview ? "Edit Your Review" : "Write a Review"}</h4>
+        {successMessage && <div className="alert alert-success">{successMessage}</div>}
         <form onSubmit={handleSubmit} className="p-4 border rounded shadow-sm bg-light">
           <div className="mb-3">
             <input type="text" className="form-control" name="title" placeholder="Title" value={newReview.title} onChange={handleChange} required />
@@ -129,43 +147,34 @@ const Review = () => {
           <div className="mb-3">
             <input type="number" className="form-control" name="numericRating" placeholder="Rating (1 to 5)" min="1" max="5" value={newReview.numericRating} onChange={handleChange} required />
           </div>
-          <button type="submit" className="btn btn-primary">Submit Review</button>
+          <button type="submit" className="btn btn-primary">{userReview ? "Update Review" : "Submit Review"}</button>
         </form>
       </div>
 
-      {/* Reviews List */}
-      <h4 className="fw-bold mb-3">All Reviews</h4>
-      {reviews.length === 0 ? (
-        <p className="text-muted">No reviews yet.</p>
+      {/* Review Sections */}
+      {userReview && (
+        <>
+          <h4 className="fw-bold mb-3">My Review</h4>
+          <div className="row mb-5">
+            <div className="col-md-6 col-lg-4">{renderReviewCard(userReview)}</div>
+          </div>
+        </>
+      )}
+
+      <h4 className="fw-bold mb-3">Other Reviews</h4>
+      {otherReviews.length === 0 ? (
+        <p className="text-muted">No other reviews yet.</p>
       ) : (
         <div className="row">
-          {reviews.map((review) => (
+          {otherReviews.map((review) => (
             <div key={review.id} className="col-md-6 col-lg-4 mb-4">
-              <div className="card shadow-sm p-3 h-100">
-                <div className="d-flex align-items-center mb-2">
-                  <div className="avatar bg-primary text-white rounded-circle d-flex justify-content-center align-items-center me-2" style={{ width: '40px', height: '40px' }}>
-                    {review.reviewingUser?.username?.charAt(0)?.toUpperCase() || 'U'}
-                  </div>
-                  <div>
-                    <h6 className="mb-0">{review.reviewingUser?.username || 'Anonymous'}</h6>
-                    <small className="text-muted">{getDaysAgo(review.publishedDate)}</small>
-                  </div>
-                </div>
-                <h5 className="text-dark">{review.title}</h5>
-                <p className="text-muted">{review.description}</p>
-                <div className="mb-2" style={{ color: "#ffc107" }}>
-                  {Array.from({ length: review.numericRating }, (_, i) => (
-                    <i key={i} className=" bi-star-fill me-1"></i>
-                  ))}
-                </div>
-              </div>
+              {renderReviewCard(review)}
             </div>
           ))}
         </div>
       )}
     </div>
   );
-
 };
 
 export default Review;
