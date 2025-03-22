@@ -56,7 +56,6 @@ const LandlordProfile = () => {
           </div>
           {isLandlordViewing && <button className="edit-button" onClick={goToLandlordForm}>Edit</button>}
         </div>
-        <button className="edit-button" onClick={goToLandlordForm}>Edit</button>
           {isLandlordViewing && <button className="report-button" onClick={goToUserReport}>Report a user</button>}
       </div>
       <div>

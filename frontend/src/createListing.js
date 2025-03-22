@@ -14,6 +14,7 @@ import Header from "./header";
 import { useNavigate } from "react-router-dom";
 import VoiceAssistant from './components/VoiceAssistant';
 import { extractListingDetails } from './components/NLPprocessor';
+import "./styles/BugFix.css"
 
 
 function CreateListing() {
@@ -154,39 +155,41 @@ function CreateListing() {
     <main>
       <Disclaimer />
       <Header />
-      <VoiceAssistant onTranscription={handleVoiceTranscription} />
+      <div className="bugfix">
+        <VoiceAssistant onTranscription={handleVoiceTranscription} />
 
-      <form onSubmit={handleSubmit} className="container">
-        <div className="scrollable-container">
-          <div className="create-new-listing">
-            <h2 className="tag-align">Create your new Listing</h2>
+        <form onSubmit={handleSubmit} className="container">
+          <div className="scrollable-container">
+            <div className="create-new-listing">
+              <h2 className="tag-align">Create your new Listing</h2>
 
-            <TitleSection formData={formData} handleChange={handleChange} />
-            
-            <MediaUploadSection
-              handleFileChange={handleMediaFileChange}
-              files={formData.mediaFiles}
-              handleRemoveFile={handleRemoveMediaFile}
-            />
+              <TitleSection formData={formData} handleChange={handleChange} />
+              
+              <MediaUploadSection
+                handleFileChange={handleMediaFileChange}
+                files={formData.mediaFiles}
+                handleRemoveFile={handleRemoveMediaFile}
+              />
 
-            <AdditionalDetailsSection formData={formData} setFormData={setFormData} handleChange={handleChange} />
+              <AdditionalDetailsSection formData={formData} setFormData={setFormData} handleChange={handleChange} />
 
-            <FactsSection formData={formData} handleChange={handleChange} />
+              <FactsSection formData={formData} handleChange={handleChange} />
 
-            <DescriptionSection formData={formData} handleChange={handleChange} />
+              <DescriptionSection formData={formData} handleChange={handleChange} />
 
-            <PriceSection formData={formData} handleChange={handleChange} />
+              <PriceSection formData={formData} handleChange={handleChange} />
 
-            <DocumentUploadSection
-              handleFileChange={handleDocumentFileChange}
-              files={formData.documentFiles}
-              handleRemoveFile={handleRemoveDocumentFile}
-            />
-            
-            <ActionButtons />
+              <DocumentUploadSection
+                handleFileChange={handleDocumentFileChange}
+                files={formData.documentFiles}
+                handleRemoveFile={handleRemoveDocumentFile}
+              />
+              
+              <ActionButtons />
+            </div>
           </div>
-        </div>
-      </form>
+        </form>
+      </div>
       <Footer />
     </main>
   );

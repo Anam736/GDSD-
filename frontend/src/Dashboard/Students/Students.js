@@ -5,6 +5,7 @@ import Footer from "../../footer";
 import Header from "../../header";
 import Disclaimer from '../../components/Disclaimer';
 import { useNavigate } from "react-router-dom";
+import "../../styles/BugFix.css";
 
 function Students() {
   const [students, setStudents] = useState([]);
@@ -60,34 +61,36 @@ function Students() {
     <div>
       <Disclaimer />
       <Header />
-      <div className="container my-4">
-        {/* Navigation Tabs */}
-        <div className="d-flex justify-content-between mb-3">
-          <div className="nav nav-tabs">
-            <div className="tabs">
-              <button className="tab btn btn-outline-primary me-2" onClick={goToStudents}>Students</button>
-              <button className="tab btn btn-outline-primary me-2" onClick={goToLandlords}>Landlords</button>
-              <button className="tab btn btn-outline-primary" onClick={goToListings}>Listings</button>
+      <div className="bugfix">
+        <div className="container my-4">
+          {/* Navigation Tabs */}
+          <div className="d-flex justify-content-between mb-3">
+            <div className="nav nav-tabs">
+              <div className="tabs">
+                <button className="tab btn btn-outline-primary me-2" onClick={goToStudents}>Students</button>
+                <button className="tab btn btn-outline-primary me-2" onClick={goToLandlords}>Landlords</button>
+                <button className="tab btn btn-outline-primary" onClick={goToListings}>Listings</button>
+              </div>
             </div>
           </div>
-        </div>
 
-        <h2 className="mb-4">Registered Students</h2>
-        {students.length === 0 ? (
-          <p>No students found.</p>
-        ) : (
-          <div className="listings">
-            {students.map(student => (
-              <div key={student.id} className="listing-item card p-3 mb-3">
-                <span>{student.username} - {student.email}</span>
-                <div className="actions mt-2">
-                <button className="action-btn btn btn-primary m-1" onClick={() => goToView(student.username)}>View</button>
-                    <button className="action-btn btn btn-danger m-1" onClick={() => handleAction(student.username, student.id, 'ban')}>Ban</button>
+          <h2 className="mb-4">Registered Students</h2>
+          {students.length === 0 ? (
+            <p>No students found.</p>
+          ) : (
+            <div className="listings">
+              {students.map(student => (
+                <div key={student.id} className="listing-item card p-3 mb-3">
+                  <span>{student.username} - {student.email}</span>
+                  <div className="actions mt-2">
+                  <button className="action-btn btn btn-primary m-1" onClick={() => goToView(student.username)}>View</button>
+                      <button className="action-btn btn btn-danger m-1" onClick={() => handleAction(student.username, student.id, 'ban')}>Ban</button>
+                  </div>
                 </div>
-              </div>
-            ))}
-          </div>
-        )}
+              ))}
+            </div>
+          )}
+        </div>
       </div>
       <Footer />
     </div>
