@@ -1,7 +1,7 @@
 import React from "react";
 import "./Dashboard.css";
 import Header from '../header.js';
-import Footer from '../components/Footer.jsx';
+import Footer from '../footer.js';
 import Disclaimer from '../components/Disclaimer';
 import { useNavigate } from "react-router-dom";
 import "./Listings/AdminListings.css";
@@ -21,6 +21,10 @@ const Dashboard = () => {
     navigate("/Landlords");
   };
 
+  const goToReports = () => {
+    navigate("/AdminReport");
+  };
+
   return (
     <div>
       <Disclaimer />
@@ -31,7 +35,7 @@ const Dashboard = () => {
             <button className="tab" onClick={goToStudents}>Students</button>
             <button className="tab" onClick={goToLandlords}>Landlords</button>
             <button className="tab" onClick={goToAdminListings}>Listings</button>
-            <button className="tab reports-tab">Reports</button>
+            <button className="tab reports-tab" onClick={goToReports}>Reports</button>
           </div>
         </div>
 

@@ -30,6 +30,10 @@ const LandlordProfile = () => {
   const navigate = useNavigate();
 
   const goToLandlordForm = () => navigate("/landlordForm");
+  
+    const goToUserReport = () => {
+      navigate("/UserReport");
+    };
 
 
   return (
@@ -52,7 +56,10 @@ const LandlordProfile = () => {
           </div>
           {isLandlordViewing && <button className="edit-button" onClick={goToLandlordForm}>Edit</button>}
         </div>
-
+        <button className="edit-button" onClick={goToLandlordForm}>Edit</button>
+          {isLandlordViewing && <button className="report-button" onClick={goToUserReport}>Report a user</button>}
+      </div>
+      <div>
         <div className="landlord-content">
           <div className="landlord-box">
             <h3>Personal Information</h3>

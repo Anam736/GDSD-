@@ -8,7 +8,7 @@ import { useNavigate } from "react-router-dom";
 
 const inappropriateWords = [
   "scam", "fraud", "fake", "illegal", "violence", "drugs", "weapon", 
-  "spam", "hacked", "theft", "offensive", "adult", "hate", "lorem"
+  "spam", "hacked", "theft", "offensive", "adult", "hate", "racism"
 ];
 
 const AdminListings = () => {

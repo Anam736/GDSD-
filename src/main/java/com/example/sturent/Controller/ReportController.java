@@ -1,6 +1,8 @@
 package com.example.sturent.Controller;
 
 import com.example.sturent.Entities.Report;
+import com.example.sturent.Repositories.ReportRepository;
+import com.example.sturent.Repositories.UserRepository;
 import com.example.sturent.Services.ReportService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -16,8 +18,12 @@ public class ReportController {
     @Autowired
     private ReportService reportService;
 
+    @Autowired
+    private UserRepository userRepository;
+
+
     // Create a new report
-    @PostMapping
+    @PostMapping("/report")
     public ResponseEntity<Report> createReport(@RequestBody Report report) {
         Report createdReport = reportService.createReport(report);
         return new ResponseEntity<>(createdReport, HttpStatus.CREATED);
@@ -73,4 +79,11 @@ public class ReportController {
         List<Report> reports = reportService.getAllReports();
         return new ResponseEntity<>(reports, HttpStatus.OK);
     }
+    
+    // Check if username exists
+    @GetMapping("/exists/{username}")
+    public boolean doesUserExist(@PathVariable String username) {
+        return userRepository.existsByUsername(username);
+    }
+
 }
