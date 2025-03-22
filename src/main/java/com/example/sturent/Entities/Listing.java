@@ -43,9 +43,11 @@ public class Listing {
 
     private String address;
 
-    private float lat;
+    @Column(name = "latitude")
+    private Float lat;
 
-    private float lon;
+    @Column(name = "longitude")
+    private Float lon;
 
     @Temporal(TemporalType.DATE)
     private Date publishedDate;

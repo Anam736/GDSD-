@@ -20,3 +20,4 @@ public class RecommendationController {
         return recommendationService.getRecommendations(userId, currentListingId);
     }
 }
+

@@ -13,11 +13,9 @@ public class RecommendationFeedbackController {
     @Autowired
     private RecommendationFeedbackService feedbackService;
 
-    // Endpoint to submit feedback
     @PostMapping
     public ResponseEntity<?> submitFeedback(@RequestBody FeedbackRequest feedbackRequest) {
         try {
-            // Save the feedback in the database
             RecommendationFeedback feedback = feedbackService.saveFeedback(feedbackRequest.getListingId(),
                                                                 feedbackRequest.getUserId(),
                                                                 feedbackRequest.getFeedbackType());
@@ -26,20 +24,8 @@ public class RecommendationFeedbackController {
             return ResponseEntity.status(500).body("Error saving feedback");
         }
     }
-
-    // Endpoint to get feedback for a listing (optional)
-    @GetMapping("/listing/{listingId}")
-    public ResponseEntity<?> getFeedbackByListing(@PathVariable Long listingId) {
-        try {
-            // Retrieve all feedback for the listing
-            return ResponseEntity.ok(feedbackService.getFeedbackByListing(listingId));
-        } catch (Exception e) {
-            return ResponseEntity.status(500).body("Error retrieving feedback");
-        }
-    }
 }
 
-// DTO for request payload
 class FeedbackRequest {
     private Long listingId;
     private Long userId;

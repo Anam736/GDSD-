@@ -54,7 +54,6 @@ function Listing() {
     getListing();
   }, [id]);
 
-  // Handle feedback change (like/dislike)
   const handleFeedbackChange = (listingID, feedbackType) => {
     setRecommendations((prevRecommendations) => {
       return prevRecommendations.map((rec) =>
@@ -89,6 +88,8 @@ function Listing() {
         return a.price - b.price;
       } else if (sortCriteria === 'similarity') {
         return b.similarityScore - a.similarityScore;
+      } else if (sortCriteria === 'distance') {
+        return a.distance - b.distance;
       }
       return 0;
     })
@@ -125,18 +126,22 @@ function Listing() {
             <h3>Similar Listings</h3>
             <div className="filters">
               <select onChange={(e) => setSortCriteria(e.target.value)}>
-                <option value="price">Sort by closest price</option>
+                <option value="price">Sort by cheapest</option>
+                <option value="distance">Sort by distance</option>
                 <option value="similarity">Sort by similarity overall</option>
               </select>
             </div>
-
             <div className="recommendations-list">
               {currentRecommendations.length > 0 ? (
                 currentRecommendations.map((recommendation) => (
                   <RecommendationCard
                     key={recommendation.listingID}
                     recommendation={recommendation}
+                    recommendations={recommendations}
                     userId={currentUserId[0]} 
+                    currentListingPrice={listing.price}
+                    currentListingFurnished={listing.furnished}
+                    sortCriteria={sortCriteria}
                     onFeedbackChange={handleFeedbackChange}
                   />
                 ))

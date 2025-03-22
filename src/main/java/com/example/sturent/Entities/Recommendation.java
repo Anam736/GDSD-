@@ -1,5 +1,6 @@
 package com.example.sturent.Entities;
 import java.util.List;
+import java.util.Map;
 
 public class Recommendation {
     private Long listingID;
@@ -12,9 +13,10 @@ public class Recommendation {
     private Float distance;
     private String reason; 
     private List<String> similarAttributes;
+    private Map<String, Integer> attributeScores;
 
     public Recommendation(Long listingID, String title, String address, Float price, Float size,
-                          Boolean furnished, int numberRooms, Float distance, String reason, List<String> similarAttributes) { 
+                          Boolean furnished, int numberRooms, Float distance, String reason, List<String> similarAttributes, Map<String, Integer> attributeScores) {
         this.listingID = listingID;
         this.title = title;
         this.address = address;
@@ -25,6 +27,7 @@ public class Recommendation {
         this.distance = distance;
         this.reason = reason;
         this.similarAttributes = similarAttributes;
+        this.attributeScores = attributeScores;
 
     }
 
@@ -58,4 +61,7 @@ public class Recommendation {
 
     public List<String> getSimilarAttributes() { return similarAttributes; }
     public void setSimilarAttributes(List<String> similarAttributes) { this.similarAttributes = similarAttributes; }
+
+    public Map<String, Integer> getAttributeScores() { return attributeScores; }
+    public void setAttributeScores(Map<String, Integer> attributeScores) { this.attributeScores = attributeScores; }
 }

@@ -59,7 +59,7 @@ const ProfileAndIcons = ({ listing, downloadPDF, headerRef }) => {
     const username = sessionStorage.getItem("username");
     if (!username) return;
 
-    fetch(`/api/users/getFavorites?username=${username}`)
+    fetch(`/api/users/getFavorites?username=${username[0]}`)
       .then((response) => response.json())
       .then((data) => setUsersFavoriteListings(data))
       .catch((error) => console.error("Error fetching favorites:", error));

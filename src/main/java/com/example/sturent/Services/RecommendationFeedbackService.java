@@ -22,12 +22,4 @@ public class RecommendationFeedbackService {
         
         return feedbackRepository.save(feedback);
     }
-
-    public List<RecommendationFeedback> getFeedbackByListing(Long listingId) {
-        return feedbackRepository.findByListingId(listingId);
-    }
-
-    public Optional<RecommendationFeedback> getUserFeedback(Long listingId, Long userId) {
-        return feedbackRepository.findByListingIdAndUserId(listingId, userId).stream().findFirst();
-    }
 }
