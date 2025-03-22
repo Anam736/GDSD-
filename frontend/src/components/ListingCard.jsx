@@ -12,6 +12,7 @@ const ListingCard = ({ listing, onClick }) => {
     if (!username) {
       return;
     }
+    console.log(username);
 
     fetch(`/api/users/getFavorites?username=${username}`)
       .then((response) => response.json())
