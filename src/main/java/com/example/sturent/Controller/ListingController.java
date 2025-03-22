@@ -39,7 +39,11 @@ public class ListingController {
         @RequestParam("furtherFeatures") String furtherFeatures,
         @RequestParam("numberRooms") int numberRooms,
         @RequestParam("typeHeating") String typeHeating,
-        @RequestParam("files") MultipartFile[] files) {
+        @RequestParam("files") MultipartFile[] files,
+        @RequestParam("address") String address,
+        @RequestParam("lat") float lat,
+        @RequestParam("lon") float lon,
+        @RequestParam("username") String username) {
         try {
             Set<Media> medias = new HashSet<>();
             for(MultipartFile file : files) {
@@ -63,6 +67,10 @@ public class ListingController {
             newListing.setNumberRooms(numberRooms);
             newListing.setTypeHeating(typeHeating);
             newListing.setMedia(medias);
+            newListing.setAddress(address);
+            newListing.setLat(lat);
+            newListing.setLon(lon);
+            newListing.setLandlordUsername(username);
             Listing createdListing = listingService.saveListing(newListing);
             return ResponseEntity.ok(createdListing);
         } catch (Exception e) {
@@ -73,26 +81,36 @@ public class ListingController {
 
     @PostMapping("/approve")
     public ResponseEntity<?> approveListing(@RequestParam(value = "listingID") Long id) {
-        Optional<Listing> oListing = listingService.findListingById(id);
-        if(!oListing.isPresent()){
-            return ResponseEntity.status(500).body("Error approving listing: Listing ID not found.");
+        try {
+            Optional<Listing> oListing = listingService.findListingById(id);
+            if(!oListing.isPresent()){
+                return ResponseEntity.status(404).body("Error approving listing: Listing ID not found.");
+            }
+            Listing listing = oListing.get();
+            listing.setApproved(true);
+            listingService.saveListing(listing);
+            return ResponseEntity.ok(listing);
+        } catch (Exception e) {
+            e.printStackTrace();
+            return ResponseEntity.status(500).body("Error approving listing: " + e.getMessage());
         }
-        Listing listing = oListing.get();
-        listing.setApproved(true);
-        listingService.saveListing(listing);
-        return ResponseEntity.ok(listing);
     }
 
     @PostMapping("reject")
     public ResponseEntity<?> rejectListing(@RequestParam(value = "listingID") Long id) {
-        Optional<Listing> oListing = listingService.findListingById(id);
-        if(!oListing.isPresent()){
-            return ResponseEntity.status(500).body("Error rejecting listing: Listing ID not found.");
+        try {
+            Optional<Listing> oListing = listingService.findListingById(id);
+            if(!oListing.isPresent()){
+                return ResponseEntity.status(404).body("Error rejecting listing: Listing ID not found.");
+            }
+            Listing listing = oListing.get();
+            //delete for now, future -> landlord gets notification
+            listingService.deleteListing(listing);
+            return ResponseEntity.ok(listing);
+        } catch (Exception e) {
+            e.printStackTrace();
+            return ResponseEntity.status(500).body("Error rejecting listing: " + e.getMessage());
         }
-        Listing listing = oListing.get();
-        //delete for now, future -> landlord gets notification
-        listingService.deleteListing(listing);
-        return ResponseEntity.ok(listing);
     }
 
     @DeleteMapping("/{id}")
@@ -162,10 +180,12 @@ public class ListingController {
     public ResponseEntity<?> getLandlordListings(@RequestParam String username) {
         try {
             List<Listing> listings = listingService.findAllByLandlordUsername(username);
+            if(listings.isEmpty())
+                return ResponseEntity.status(404).body("Error getting listings: No listings found for this user");
             return ResponseEntity.ok(listings);
         } catch(Exception e) {
             e.printStackTrace();
-            return ResponseEntity.status(500).body("Error getting listing: " + e.getMessage());
+            return ResponseEntity.status(500).body("Error getting listings: " + e.getMessage());
         }
     }
 

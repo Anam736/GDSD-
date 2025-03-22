@@ -7,7 +7,7 @@ function DescriptionSection({ formData, handleChange }) {
   return (
     <div className="section description-box">
       <h2>Description</h2>
-      <label htmlFor="description">Add a deatiled Description of your lisitng</label>
+      <label htmlFor="description">Add a detailed Description of your lisitng</label>
       <textarea
         id="description"
         name="description"
@@ -16,7 +16,7 @@ function DescriptionSection({ formData, handleChange }) {
         rows="5"
         placeholder="Add details about the property..."
       ></textarea>
-       <a href="#home" className="help-link mt-3 d-block text-right">
+       <a href="#home" className="help-link d-block text-right">
         Help
       </a>
     </div>

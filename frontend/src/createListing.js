@@ -12,8 +12,14 @@ import Disclaimer from './components/Disclaimer';
 import Footer from "./footer";
 import Header from "./header";
 import { useNavigate } from "react-router-dom";
+import VoiceAssistant from './components/VoiceAssistant';
+import { extractListingDetails } from './components/NLPprocessor';
+import "./styles/BugFix.css"
+
 
 function CreateListing() {
+
+  const [username, setUsername] = useState(sessionStorage.getItem("username"));
 
   const navigate = useNavigate();
 
@@ -34,6 +40,10 @@ function CreateListing() {
     roomSize: '',
     distance: '',
     isFurnished: false,
+    address: '',
+    lon: '',
+    lat: '',
+    username: username
   });
 
   const handleChange = (e) => {
@@ -43,6 +53,15 @@ function CreateListing() {
       [name]: value,
     }));
   };
+  const handleVoiceTranscription = (transcript) => {
+    const extracted = extractListingDetails(transcript); // <- NLP logic
+    setFormData((prevData) => ({
+      ...prevData,
+      ...extracted,
+      description: prevData.description + ' ' + transcript
+    }));
+  };
+  
 
   const handleMediaFileChange = (e) => {
     const newFiles = Array.from(e.target.files).filter(
@@ -83,6 +102,7 @@ function CreateListing() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    await fetchCoordinates();
     console.log(formData);
     const formDataToSend = new FormData();
 
@@ -109,7 +129,7 @@ function CreateListing() {
         goToHome();
       } else {
         console.error("Failed to create listing:", response.statusText);
-        alert("Failed to create listing. Please try again.");
+        alert("Failed to create listing. Reason: " + response.statusText);
       }
     } catch (error) {
       console.error("Error connecting to backend:", error);
@@ -117,41 +137,59 @@ function CreateListing() {
     }
   };
 
+  const fetchCoordinates = async () => {
+    try {
+      const response = await fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(formData.address)}`);
+      const data = await response.json();
+      if (data.features.length > 0) {
+          const [lon, lat] = data.features[0].geometry.coordinates;
+          formData.lon = lon;
+          formData.lat = lat;
+      }
+    } catch (error) {
+      console.error("Error getting address coordinates: ", error);
+    }                               
+  };
+
   return (
     <main>
       <Disclaimer />
       <Header />
-      <form onSubmit={handleSubmit} className="container">
-        <div className="scrollable-container">
-          <div className="create-new-listing">
-            <h2 className="tag-align">Create your new Listing</h2>
+      <div className="bugfix">
+        <VoiceAssistant onTranscription={handleVoiceTranscription} />
 
-            <TitleSection formData={formData} handleChange={handleChange} />
-            
-            <MediaUploadSection
-              handleFileChange={handleMediaFileChange}
-              files={formData.mediaFiles}
-              handleRemoveFile={handleRemoveMediaFile}
-            />
+        <form onSubmit={handleSubmit} className="container">
+          <div className="scrollable-container">
+            <div className="create-new-listing">
+              <h2 className="tag-align">Create your new Listing</h2>
 
-            <AdditionalDetailsSection formData={formData} setFormData={setFormData} handleChange={handleChange} />
+              <TitleSection formData={formData} handleChange={handleChange} />
+              
+              <MediaUploadSection
+                handleFileChange={handleMediaFileChange}
+                files={formData.mediaFiles}
+                handleRemoveFile={handleRemoveMediaFile}
+              />
 
-            <FactsSection formData={formData} handleChange={handleChange} />
+              <AdditionalDetailsSection formData={formData} setFormData={setFormData} handleChange={handleChange} />
 
-            <DescriptionSection formData={formData} handleChange={handleChange} />
+              <FactsSection formData={formData} handleChange={handleChange} />
 
-            <PriceSection formData={formData} handleChange={handleChange} />
+              <DescriptionSection formData={formData} handleChange={handleChange} />
 
-            <DocumentUploadSection
-              handleFileChange={handleDocumentFileChange}
-              files={formData.documentFiles}
-              handleRemoveFile={handleRemoveDocumentFile}
-            />
-            
-            <ActionButtons />
+              <PriceSection formData={formData} handleChange={handleChange} />
+
+              <DocumentUploadSection
+                handleFileChange={handleDocumentFileChange}
+                files={formData.documentFiles}
+                handleRemoveFile={handleRemoveDocumentFile}
+              />
+              
+              <ActionButtons />
+            </div>
           </div>
-        </div>
-      </form>
+        </form>
+      </div>
       <Footer />
     </main>
   );

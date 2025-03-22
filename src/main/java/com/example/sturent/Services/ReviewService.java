@@ -1,5 +1,6 @@
 package com.example.sturent.Services;
-
+import java.util.Optional;
+import com.example.sturent.Entities.User;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import com.example.sturent.Entities.Review;
@@ -14,6 +15,12 @@ public class ReviewService {
 
     // Create a new review
     public Review createReview(Review review) {
+        Optional<Review> existing = reviewRepository.findByReviewingUser(review.getReviewingUser());
+    
+        if (existing.isPresent()) {
+            throw new RuntimeException("You have already submitted a review.");
+        }
+    
         return reviewRepository.save(review);
     }
 

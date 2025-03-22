@@ -2,18 +2,20 @@ import React, { useState, useEffect, useRef } from "react";
 import styles from "./Chatbox.module.css";
 import SockJS from "sockjs-client";
 import { Client } from "@stomp/stompjs";
+import { useNavigate } from "react-router-dom";
 
 const SOCKET_URL = "/wss";
 
 const Chatbox = ({ loggedInUsername }) => {
 
     const [newMessage, setNewMessage] = useState("");
-    const [username, setUsername] =  useState(loggedInUsername);
+    const [username, setUsername] = useState(loggedInUsername);
     const [error, setError] = useState("");
     const [users, setUsers] = useState([]);
     const [selectedUser, setSelectedUser] = useState(null);
     const [privateMessages, setPrivateMessages] = useState({});
     const [translateEnabled, setTranslateEnabled] = useState(false);
+    const navigate = useNavigate();
 
     const messagesEndRef = useRef(null);
     const stompClientRef = useRef(null);
@@ -348,6 +350,18 @@ const Chatbox = ({ loggedInUsername }) => {
         };
     }, []);
 
+    function goToUserProfile() {
+        //go through users and find the user with the selectedUser (username)
+        let user = users.find(user => user.username === selectedUser);
+        let usertype = user.userType;
+        if (usertype === "landlord") {
+            navigate("/landlordProfile", { state: { username: selectedUser } });
+        }
+        if (usertype === "student") {
+            navigate("/studentProfile", { state: { username: selectedUser } });
+        }
+    }
+
     return (
         <div>
             <div className={styles.chatContainer}>
@@ -378,7 +392,9 @@ const Chatbox = ({ loggedInUsername }) => {
                         {!selectedUser && <p>Choose a User to start</p>}
                         {selectedUser && (
                             <div className={styles.privateChat}>
-                                <div className={styles.chatHeader}>
+                                <div className={styles.chatHeader} onClick={goToUserProfile} style={{
+                                    cursor: "pointer"
+                                }}>
                                     Chat with {selectedUser}
                                 </div>
                                 <div className={styles.messagesContent}>
@@ -386,8 +402,7 @@ const Chatbox = ({ loggedInUsername }) => {
                                         privateMessages[selectedUser].map((msg) => (
                                             <div
                                                 key={msg.id ? msg.id : Math.random()}
-                                                className={`${styles.messageContainer} ${
-                                                    msg.sender === username ? styles.sent : styles.received}`}>
+                                                className={`${styles.messageContainer} ${msg.sender === username ? styles.sent : styles.received}`}>
                                                 <div className={styles.sender}>{msg.sender}</div>
                                                 <div className={styles.messageBubble}>
                                                     {(msg.isTranslated || (translateEnabled && msg.translatedContent))

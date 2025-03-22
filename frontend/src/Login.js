@@ -18,6 +18,8 @@ function Login() {
     console.log({ username, password, rememberMe });
     try {
       const hashPassword = CryptoJS.SHA256(password).toString(CryptoJS.enc.Hex);
+      console.log("hash: " + hashPassword);
+
       const response = await fetch('/api/users/login', {
         method: 'POST', // Ensure POST method is specified
         headers: {
@@ -26,10 +28,16 @@ function Login() {
         body: JSON.stringify({
           username: username,
           password: hashPassword,
+        
         }),
+        // console.log(body.password);
       });
       if (!response.ok) { throw new Error('Network response was not ok'); }
       const userType = await response.text();
+      if(userType.startsWith("BANNED!")) {
+        alert(userType);
+        return;
+      }
       const response2 = await fetch('/api/users/getToken?username=' + username, {
           method: 'GET', // Ensure POST method is specified
           headers: {
@@ -49,8 +57,9 @@ function Login() {
   };
 
   return (
+    <div>
+      <Disclaimer />
     <div className="login-container">
-      <Disclaimer/>
       {/* <div className="logo">
         <img src="https://via.placeholder.com/120" alt="StuRent Logo" />
       </div> */}
@@ -105,6 +114,7 @@ function Login() {
           </button>
         </form>
       </div>
+    </div>
     </div>
   );
 }
