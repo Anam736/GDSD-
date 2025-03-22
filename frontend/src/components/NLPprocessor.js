@@ -50,10 +50,10 @@ export function extractListingDetails(transcript) {
 
   // Title (fallback)
   if (!data.mainTitle) {
-    const titleMatch = normalized.match(/(?:listing|apartment|flat|house).*?(?=with|that|has|for|\.|,)/i);
-    if (titleMatch) data.mainTitle = `Nice ${titleMatch[1]}`;
-
+    const titleMatch = normalized.match(/(listing|apartment|flat|house).*?(?=with|that|has|for|\.|,)/i);
+    data.mainTitle = titleMatch ? `Nice ${titleMatch[0]}` : "New Listing";
   }
+  
   // Description fallback: use entire text if nothing else
   if (!data.description) data.description = normalized.trim();
   // Compose subTitle intelligently from known fields
