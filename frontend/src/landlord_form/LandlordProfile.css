@@ -70,6 +70,18 @@
   cursor: pointer;
 }
 
+.report-button {
+    position: absolute;
+    top: 140px;
+    right: 20px;
+    left: 10px;
+    padding: 8px 16px;
+    border: 1px solid #ccc;
+    background-color: transparent;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
 .favorites-button,
 .compare-button,
 .report-button {
@@ -86,16 +98,133 @@
 .landlord-content {
   display: flex;
   flex-direction: column;
-  align-items: flex-start; /* Align content closer to the left */
+  align-items: flex-start;
   margin-top: 20px;
 }
 
 .landlord-box {
-  width: 70%; /* Wider box to move closer to buttons */
+  width: 70%;
   border: 1px solid #ddd;
   padding: 20px;
   margin-bottom: 20px;
   background-color: #d3d3d3; /* Grey color */
   border-radius: 8px;
-  margin-left: 170px; /* Position boxes closer to buttons */
+  margin-left: 170px;
+}
+
+.landlord-listings {
+  width: 90%;
+  text-align: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  background-color: white;
+  border-radius: 8px;
+}
+
+/* Responsive styles */
+@media (max-width: 992px) {
+  .landlord-container {
+    width: 90%;
+    padding: 15px;
+  }
+
+  .landlord-buttons {
+    flex-direction: row; /* Align buttons horizontally for wider screens */
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+
+  .favorites-button,
+  .compare-button,
+  .report-button {
+    width: auto;
+    padding: 8px 12px;
+    margin-right: 10px;
+    font-size: 0.9rem;
+  }
+
+  .landlord-box {
+    width: 90%; /* Adjust box width to fit smaller screens */
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .landlord-header {
+    text-align: center;
+  }
+
+  .landlord-avatar img {
+    width: 100px;
+    height: 100px;
+  }
+
+  .landlord-details h2 {
+    font-size: 1.3rem;
+  }
+
+  .landlord-buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .favorites-button,
+  .compare-button,
+  .report-button {
+    width: 100%; /* Full-width buttons for smaller devices */
+    margin-bottom: 10px;
+  }
+
+  .edit-button {
+    position: static; /* Move the edit button below on smaller screens */
+    margin-top: 10px;
+  }
+
+  .landlord-box {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .landlord-listings {
+    width: 95%;
+    padding: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .landlord-avatar img {
+    width: 80px;
+    height: 80px;
+  }
+
+  .landlord-details h2 {
+    font-size: 1.1rem;
+  }
+
+  .landlord-details p {
+    font-size: 0.85rem;
+  }
+
+  .landlord-review {
+    font-size: 0.9rem;
+  }
+
+  .favorites-button,
+  .compare-button,
+  .report-button {
+    font-size: 0.85rem;
+    padding: 8px 10px;
+  }
+
+  .landlord-box {
+    padding: 15px;
+  }
+
+  .landlord-listings {
+    width: 100%;
+    box-shadow: none;
+    border-radius: 0;
+  }
 }

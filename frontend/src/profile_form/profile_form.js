@@ -2,52 +2,11 @@ import React, { useState, useEffect } from "react";
 import "./profile_form.css";
 import Footer from "../footer";
 import Header from "../header";
-import Disclaimer from '../components/Disclaimer';
+import Disclaimer from "../components/Disclaimer";
 import { useNavigate } from "react-router-dom";
 
 function ProfileForm() {
-
   const [user, setUser] = useState("");
-  
-    const fetchUser = async () => {
-      const response = await fetch("/api/users/get?username=" + sessionStorage.getItem("username"));
-      if(!response.ok) {
-        throw new Error("Error loading user");
-      }
-      const data = await response.json();
-      setUser(data);
-    };
-  
-    useEffect(() => {
-      fetchUser();
-    }, []);
-
-    useEffect(() => {
-      if (user) {
-        setFormData({
-          username: user.username || "",
-          lastName: user.lastName || "",
-          firstName: user.firstName || "",
-          dateOfBirth: user.doB || "",
-          gender: user.gender || "",
-          contactNumber: user.contactNumber || "",
-          email: user.email || "",
-          programOfStudy: user.studyProgram || "",
-          semester: user.semester || "",
-          matriculationNumber: user.matNr || "",
-          preferredRoomType: user.roomType || "",
-          smokingPreference: user.smoking || "",
-          pets: user.pets || "",
-          roommateGenderPreference: user.roomateGender || "",
-          budget: user.budget || "",
-        });
-      }
-    }, [user]);
-
-  const navigate = useNavigate();
-
-  const goToStudentProfile = () => navigate("/studentProfile");
-
   const [formData, setFormData] = useState({
     username: "",
     lastName: "",
@@ -66,7 +25,50 @@ function ProfileForm() {
     budgetRange: "",
   });
 
-  const [setErrors] = useState({});
+  const navigate = useNavigate();
+
+  const fetchUser = async () => {
+    try {
+      const response = await fetch(
+        "/api/users/get?username=" + sessionStorage.getItem("username")
+      );
+      if (!response.ok) {
+        throw new Error("Error loading user");
+      }
+      const data = await response.json();
+      setUser(data);
+    } catch (error) {
+      console.error("Failed to fetch user:", error);
+    }
+  };
+
+  useEffect(() => {
+    fetchUser();
+  }, []);
+
+  useEffect(() => {
+    if (user) {
+      setFormData({
+        username: user.username || "",
+        lastName: user.lastName || "",
+        firstName: user.firstName || "",
+        dateOfBirth: user.doB || "",
+        gender: user.gender || "",
+        contactNumber: user.contactNumber || "",
+        email: user.email || "",
+        programOfStudy: user.studyProgram || "",
+        semester: user.semester || "",
+        matriculationNumber: user.matNr || "",
+        preferredRoomType: user.roomType || "",
+        smokingPreference: user.smoking || "",
+        pets: user.pets || "",
+        roommateGenderPreference: user.roomateGender || "",
+        budgetRange: user.budget || "",
+      });
+    }
+  }, [user]);
+
+  const goToStudentProfile = () => navigate("/studentProfile");
 
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
@@ -75,13 +77,6 @@ function ProfileForm() {
       [name]: type === "checkbox" ? checked : value,
     });
   };
-
-  /*const handleFileUpload = (e) => {
-    setFormData({
-      ...formData,
-      documents: e.target.files[0],
-    });
-  };*/
 
   const validateForm = () => {
     const newErrors = {};
@@ -93,41 +88,44 @@ function ProfileForm() {
     if (!formData.contactNumber.trim())
       newErrors.contactNumber = "Contact number is required";
 
-    setErrors(newErrors);
-    return Object.keys(newErrors).length === 0;
+    if (Object.keys(newErrors).length > 0) {
+      alert(Object.values(newErrors).join("\n"));
+      return false;
+    }
+
+    return true;
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (validateForm()) {
-      if (validateForm()) {
+      const formDataToSend = new FormData();
 
-        const formDataToSend = new FormData();
+      for (const key in formData) {
+        formDataToSend.append(key, formData[key]);
+      }
 
-        // Append text fields
-        for (const key in formData) {
-          if (key !== "files") {
-            formDataToSend.append(key, formData[key]);
-          }
-        }
+      const fileInput = document.querySelector('input[name="documents"]');
+      if (fileInput && fileInput.files[0]) {
+        formDataToSend.append("documents", fileInput.files[0]);
+      }
 
-        try {
-          // Send to Backend
-          const response = await fetch("/api/users/changeUserInfo", {
-            method: "POST",
-            body: formDataToSend,
-          });
-      
-          if (response.ok) {
-            console.log("Submitted data:", formDataToSend);
-          } else {
-            console.error("Failed to save User Info:", response.statusText);
-          }
-        } catch (error) {
-          console.error("Error connecting to backend:", error);
-        } finally {
+      try {
+        const response = await fetch("/api/users/changeUserInfo", {
+          method: "POST",
+          body: formDataToSend,
+        });
+
+        if (response.ok) {
+          alert("Profile updated successfully!");
           goToStudentProfile();
+        } else {
+          const errorData = await response.json();
+          alert(`Failed to save: ${errorData.message || response.statusText}`);
         }
+      } catch (error) {
+        console.error("Error submitting form:", error);
+        alert("An error occurred while saving your data. Please try again.");
       }
     }
   };
@@ -296,13 +294,17 @@ function ProfileForm() {
               <h2>IV. Upload Documents</h2>
               <label>
                 Upload Documents:
-                <input type="file" name="documents"/>
+                <input type="file" name="documents" />
               </label>
               <small>*Only JPG, PNG, PDF, DOCX supported</small>
             </section>
 
             <div className="form-actions">
-              <button type="button" className="back-button" onClick={goToStudentProfile}>
+              <button
+                type="button"
+                className="back-button"
+                onClick={goToStudentProfile}
+              >
                 Back
               </button>
               <button type="submit" className="save-button">

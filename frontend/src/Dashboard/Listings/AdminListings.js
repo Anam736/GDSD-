@@ -6,6 +6,11 @@ import Header from "../../header";
 import Disclaimer from '../../components/Disclaimer';
 import { useNavigate } from "react-router-dom";
 
+const inappropriateWords = [
+  "scam", "fraud", "fake", "illegal", "violence", "drugs", "weapon", 
+  "spam", "hacked", "theft", "offensive", "adult", "hate", "racism"
+];
+
 const AdminListings = () => {
 
   const navigate = useNavigate();
@@ -21,9 +26,14 @@ const AdminListings = () => {
     navigate("/listing/" + id);
   };
 
-  const goToAdminDash = () => {
-    navigate("/admin");
-  }
+  const goToStudents = () => {
+    navigate("/Students");
+  };
+
+  const goToLandlords = () => {
+    navigate("/Landlords");
+  };
+  
 
   // Fetch pending listings
   useEffect(() => {
@@ -31,18 +41,30 @@ const AdminListings = () => {
       try {
         const response = await fetch("/api/listings/pending");
         if (!response.ok) throw new Error("Failed to fetch listings");
-        const data = await response.json();
-        setListings(data);
+        let data = await response.json();
+  
+        // Check for inappropriate words
+        const updatedListings = data.map((listing) => {
+          const textData = listing.description.toLowerCase();
+          const containsBadWords = inappropriateWords.some((word) =>
+            textData.includes(word)
+          );
+  
+          listing.autoStatus = containsBadWords ? "Needs Review" : "Approved";
+          return listing;
+        });
+  
+        setListings(updatedListings);
       } catch (error) {
         console.error("Error fetching listings:", error);
       } finally {
         setLoading(false);
       }
     };
+  
     fetchListings();
   }, []);
-
-  // Handle Approve/Reject actions
+  
   const handleAction = async (id, action) => {
     const endpoint =
       action === "approved"
@@ -56,12 +78,14 @@ const AdminListings = () => {
         },
       });
       if (!response.ok) throw new Error(`Failed to ${action} listing`);
-      setListings(listings.filter((listing) => listing.id !== id));
+      setListings((prevListings) =>
+        prevListings.filter((listing) => listing.listingID !== id)
+      );
     } catch (error) {
       console.error(`Error while trying to ${action} listing:`, error);
     }
   };
-
+  
   if (loading) {
     return <div className="text-center my-5">Loading listings...</div>;
   }
@@ -74,10 +98,9 @@ const AdminListings = () => {
         <div className="d-flex justify-content-between mb-3">
           <div className="nav nav-tabs">
             <div className="tabs">
-              <button className="tab">Students</button>
-              <button className="tab">Landlords</button>
-              {/* <button className="tab" onClick={goToAdminListings}>Listings</button> */}
-              <button className="tab dashboard-tab" onClick={goToAdminDash}>Listings</button>
+              <button className="tab" onClick={goToStudents}>Students</button>
+              <button className="tab" onClick={goToLandlords}>Landlords</button>
+              <button className="tab" onClick={goToAdminListings}>Listings</button>
             </div>
           </div>
         </div>
@@ -100,8 +123,20 @@ const AdminListings = () => {
                 <div className="card">
                   <div className="card-body">
                     <h5 className="card-title">{listing.title}</h5>
+
+                    {/* Show Auto-Approval Status */}
+                    
+                    <p className={`badge ${listing.autoStatus === "Approved" ? "bg-success" : "bg-warning"}`}>
+                      {listing.autoStatus === "Approved" ? "Auto-Approved ✅" : "Needs Review ⚠️"}
+                    </p>
+
                     <div className="justify-content-between">
-                      <div class="img"> <img src = {listing.img} class="img-fluid" alt="image"/> </div>
+                      <div class="img"> 
+                        <img src={listing.media?.[0]?.path.includes("exampleBuilding.jpg")? 
+                          window.location.origin + "/" + listing.media?.[0]?.path : 
+                          window.location.origin + "/api/media?id=" + listing.media?.[0]?.id} 
+                          class="img-fluid" alt="image"/> 
+                      </div>
                       <div class="btns"> 
                       <button
                         className="btn btn-outline-secondary m-2"
@@ -109,12 +144,15 @@ const AdminListings = () => {
                       >
                         View
                       </button>
-                      <button
-                        className="btn btn-success m-2"
-                        onClick={() => handleAction(listing.listingID, "approved")}
-                      >
-                        Approve
-                      </button>
+                      
+                        <button
+                          className="btn btn-success m-2"
+                          onClick={() => handleAction(listing.listingID, "approved")}
+                        >
+                          Approve
+                        </button>
+                     
+
                       <button
                         className="btn btn-danger m-2"
                         onClick={() => handleAction(listing.listingID, "rejected")}

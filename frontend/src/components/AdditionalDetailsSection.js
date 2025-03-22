@@ -28,7 +28,7 @@ function AdditionalDetailsSection({ formData, handleChange }) {
             <input
               type="radio"
               name="isAvailable"
-              value="no"
+              value="yes"
               checked={formData.isAvailable === 'no'}
               onChange={handleChange}
             />
@@ -39,7 +39,7 @@ function AdditionalDetailsSection({ formData, handleChange }) {
       </div>
 
       <div className="form-group">
-        <label htmlFor="room-size">Room Size (in sq ft):</label>
+        <label htmlFor="room-size">Room Size (in sq m):</label>
         <input
           type="number"
           id="room-size"
@@ -90,7 +90,7 @@ function AdditionalDetailsSection({ formData, handleChange }) {
 
         </div>
       </div>
-      <a href="#home" className="help-link mt-3 d-block text-right">
+      <a href="#home" className="help-link d-block text-right">
         Help
       </a>
     </div>
