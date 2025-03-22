@@ -17,7 +17,7 @@ public class RecommendationFeedbackController {
     public ResponseEntity<?> submitFeedback(@RequestBody FeedbackRequest feedbackRequest) {
         try {
             RecommendationFeedback feedback = feedbackService.saveFeedback(feedbackRequest.getListingId(),
-                                                                feedbackRequest.getUserId(),
+                                                                feedbackRequest.getUsername(),
                                                                 feedbackRequest.getFeedbackType());
             return ResponseEntity.ok(feedback);
         } catch (Exception e) {
@@ -28,7 +28,7 @@ public class RecommendationFeedbackController {
 
 class FeedbackRequest {
     private Long listingId;
-    private Long userId;
+    private String username;
     private String feedbackType;
 
     // Getters and setters
@@ -40,12 +40,12 @@ class FeedbackRequest {
         this.listingId = listingId;
     }
 
-    public Long getUserId() {
-        return userId;
+    public String getUsername() {
+        return username;
     }
 
-    public void setUserId(Long userId) {
-        this.userId = userId;
+    public void setUsername(String username) {
+        this.username = username;
     }
 
     public String getFeedbackType() {

@@ -15,7 +15,7 @@ public class RecommendationFeedback {
     private Long listingId;  
 
     @Column(nullable = false)
-    private Long userId;     
+    private String username;     
 
     @Column(nullable = false)
     private String feedbackType;  
@@ -40,12 +40,12 @@ public class RecommendationFeedback {
         this.listingId = listingId;
     }
 
-    public Long getUserId() {
-        return userId;
+    public String getUsername() {
+        return username;
     }
 
-    public void setUserId(Long userId) {
-        this.userId = userId;
+    public void setUsername(String username) {
+        this.username = username;
     }
 
     public String getFeedbackType() {

@@ -1,4 +1,4 @@
-package com.example.sturent.Controllers;
+package com.example.sturent.Controller;
 
 import com.example.sturent.Entities.Recommendation;
 import com.example.sturent.Services.RecommendationService;
@@ -16,8 +16,8 @@ public class RecommendationController {
     }
 
     @GetMapping
-    public List<Recommendation> getRecommendations(@RequestParam Long userId, @RequestParam Long currentListingId) {
-        return recommendationService.getRecommendations(userId, currentListingId);
+    public List<Recommendation> getRecommendations(@RequestParam String username, @RequestParam Long currentListingId) {
+        return recommendationService.getRecommendations(username, currentListingId);
     }
 }
 

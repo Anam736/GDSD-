@@ -32,7 +32,7 @@ ChartJS.register(
 function RecommendationCard({
   recommendation,
   recommendations,
-  userId,
+  username,
   onFeedbackChange,
   currentListingPrice,
   currentListingFurnished,
@@ -66,7 +66,7 @@ function RecommendationCard({
         },
         body: JSON.stringify({
           listingId: recommendation.listingID,
-          userId: userId,
+          username: username,
           feedbackType: type,
         }),
       });

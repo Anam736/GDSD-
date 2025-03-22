@@ -14,10 +14,10 @@ public class RecommendationFeedbackService {
     @Autowired
     private RecommendationFeedbackRepository feedbackRepository;
 
-    public RecommendationFeedback saveFeedback(Long listingId, Long userId, String feedbackType) {
+    public RecommendationFeedback saveFeedback(Long listingId, String username, String feedbackType) {
         RecommendationFeedback feedback = new RecommendationFeedback();
         feedback.setListingId(listingId);
-        feedback.setUserId(userId);
+        feedback.setUsername(username);
         feedback.setFeedbackType(feedbackType);
         
         return feedbackRepository.save(feedback);

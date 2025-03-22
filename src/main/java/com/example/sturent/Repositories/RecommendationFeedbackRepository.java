@@ -8,5 +8,5 @@ import java.util.List;
 
 @Repository
 public interface RecommendationFeedbackRepository extends JpaRepository<RecommendationFeedback, Long> {
-    List<RecommendationFeedback> findByUserId(Long userId);
+    List<RecommendationFeedback> findByUsername(String username);
 }

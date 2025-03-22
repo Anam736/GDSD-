@@ -37,12 +37,12 @@ public class RecommendationService {
     return distance;
     }
 
-    public List<Recommendation> getRecommendations(Long userId, Long currentListingId) {
+    public List<Recommendation> getRecommendations(String username, Long currentListingId) {
         List<Listing> listings = listingRepository.findByApprovedTrue();
         Listing currentListing = listingRepository.findById(currentListingId).orElse(null);
         if (currentListing == null) return Collections.emptyList();
 
-        List<Long> dislikedListings = feedbackRepository.findByUserId(userId)
+        List<Long> dislikedListings = feedbackRepository.findByUsername(username)
                 .stream()
                 .filter(feedback -> "dislike".equals(feedback.getFeedbackType()))
                 .map(RecommendationFeedback::getListingId)

@@ -19,7 +19,8 @@ function Listing() {
   const [recommendations, setRecommendations] = useState([]);
   const [currentPage, setCurrentPage] = useState(1);
   const [sortCriteria, setSortCriteria] = useState('price');
-  const currentUserId = useState(sessionStorage.getItem("userId"));
+  const currentUsername = useState(sessionStorage.getItem("username"));
+  const [handleMessagesCallBack, setHandleMessagesCallBack] = useState(null);
   const itemsPerPage = 3;
   const { id } = useParams();
 
@@ -41,7 +42,7 @@ function Listing() {
 
     const fetchRecommendations = async (listing) => {
       try {
-        const response = await fetch(`/api/recommendations?userId=${currentUserId[0]}&currentListingId=${listing.listingID}`);
+        const response = await fetch(`/api/recommendations?username=${currentUsername[0]}&currentListingId=${listing.listingID}`);
         if (response.ok) {
           const data = await response.json();
           setRecommendations(data);
@@ -53,6 +54,8 @@ function Listing() {
 
     getListing();
   }, [id]);
+
+  const headerRef = useRef(null);
 
   const handleFeedbackChange = (listingID, feedbackType) => {
     setRecommendations((prevRecommendations) => {
@@ -112,10 +115,10 @@ function Listing() {
   return (
     <div ref={pageRef} className="Filter">
       <Disclaimer />
-      <Header />
+      <Header ref={headerRef}/>
       <div className="container-listing">
         <div className="left-section">
-          <ProfileAndIcons listing={listing} downloadPDF={downloadPDF} />
+          <ProfileAndIcons listing={listing} downloadPDF={downloadPDF} headerRef={headerRef}/>
         </div>
         <div className="right-section">
           <ListingCardDetail listing={listing} />
@@ -138,7 +141,7 @@ function Listing() {
                     key={recommendation.listingID}
                     recommendation={recommendation}
                     recommendations={recommendations}
-                    userId={currentUserId[0]} 
+                    username={currentUsername[0]} 
                     currentListingPrice={listing.price}
                     currentListingFurnished={listing.furnished}
                     sortCriteria={sortCriteria}
