@@ -17,9 +17,9 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
 
     @Override
     public void registerStompEndpoints(StompEndpointRegistry registry) {
-        registry.addEndpoint("/wss")
-                .setAllowedOriginPatterns("http://localhost:3000")
-                .setAllowedOrigins("http://localhost:3000")
-                .withSockJS();
+       registry.addEndpoint("/wss")
+        .setAllowedOriginPatterns("https://sturent.westeurope.cloudapp.azure.com/")
+        .setAllowedOrigins("https://sturent.westeurope.cloudapp.azure.com/")
+        .withSockJS();
     }
 }
