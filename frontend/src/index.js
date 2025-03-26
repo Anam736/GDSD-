@@ -25,6 +25,7 @@ import LandlordForm from './profile_form_landlord/LandlordForm.js';
 import ProfileForm from './profile_form/profile_form.js';
 import Review from './components/Review.js';
 import MapSearch from './MapBasedSearch/mapSearch.js';
+import WebRTCComponent from './webrtc/Webrtc';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import "bootstrap-icons/font/bootstrap-icons.css";
 
@@ -55,6 +56,7 @@ root.render(
         <Route path="/Review" element={<Review />} />
         <Route path="/favoriteListings" element={<Favorite/>} />
         <Route path="/mapSearch" element={< MapSearch/>} />
+        <Route path="/webrtc" element={<WebRTCComponent />} />
        </Routes>
     </Router>
   </React.StrictMode>
