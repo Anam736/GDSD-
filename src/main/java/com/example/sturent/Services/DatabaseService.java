@@ -118,12 +118,13 @@ public class DatabaseService {
     
     @Transactional
     public void resetDatabase() {
+        //drop tables in this specific order  to account for foreign keys
         entityManager.createNativeQuery("DROP TABLE IF EXISTS media;").executeUpdate();
         entityManager.createNativeQuery("DROP TABLE IF EXISTS report;").executeUpdate();
         entityManager.createNativeQuery("DROP TABLE IF EXISTS review;").executeUpdate();
         entityManager.createNativeQuery("DROP TABLE IF EXISTS listing;").executeUpdate();
         entityManager.createNativeQuery("DROP TABLE IF EXISTS user;").executeUpdate();
-    
+
         entityManager.createNativeQuery("""
             CREATE TABLE user (
                 id BIGINT AUTO_INCREMENT PRIMARY KEY,
@@ -205,6 +206,7 @@ public class DatabaseService {
             );
         """).executeUpdate();
 
+        //fill tables in this specific order  to account for foreign keys
         User[] users = new User[9];
         for(int i = 0; i < 9; i++) {
             User user = new User("tmp", "Max", "Mustermann", generateSHA256Hash("DemoPassword!"),
@@ -274,25 +276,20 @@ public class DatabaseService {
         }
     }
 
-    // Methode, um einen SHA-256-Hash zu generieren
     public String generateSHA256Hash(String input) {
         try {
-            // Initialisiere die MessageDigest-Instanz mit SHA-256
             MessageDigest digest = MessageDigest.getInstance("SHA-256");
             
-            // Konvertiere den Input in Bytes (UTF-8 ist Standard in Java)
             byte[] hashBytes = digest.digest(input.getBytes(StandardCharsets.UTF_8));
             
-            // Konvertiere die Bytes in einen Hex-String
             StringBuilder hexString = new StringBuilder();
             for (byte b : hashBytes) {
                 hexString.append(String.format("%02x", b));
             }
 
-            // Rückgabe des Hashs als Hex-String
             return hexString.toString();
         } catch (NoSuchAlgorithmException e) {
-            throw new RuntimeException("SHA-256 Algorithmus nicht gefunden", e);
+            throw new RuntimeException("SHA-256 Algorithm not found", e);
         }
     }
 
