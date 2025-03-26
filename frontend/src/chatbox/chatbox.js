@@ -362,6 +362,29 @@ const Chatbox = ({ loggedInUsername }) => {
         }
     }
 
+    const startVideoCall = (targetUsername) => {
+        try {
+
+            const webrtcUrl = `/webrtc?clientId=${encodeURIComponent(username)}&targetId=${encodeURIComponent(targetUsername)}`;
+
+            const width = 900;
+            const height = 650;
+            const left = (window.innerWidth - width) / 2;
+            const top = (window.innerHeight - height) / 2;
+
+            window.open(
+                webrtcUrl, 
+                "VideoCall", 
+                `width=${width},height=${height},top=${top},left=${left},resizable=yes,scrollbars=no,status=no,location=no`
+            );
+            
+            // Log the action
+            console.log(`Starting video call with ${targetUsername}`);
+        } catch (error) {
+            console.error("Error starting video call:", error);
+        }
+    };
+
     return (
         <div>
             <div className={styles.chatContainer}>
@@ -378,10 +401,24 @@ const Chatbox = ({ loggedInUsername }) => {
                                     .map((user) => (
                                         <li
                                             key={user.id}
-                                            onClick={() => handleRecipientSelect(user.username)}
-                                            className={selectedUser === user.username ? styles.active : ""}
+                                            className={styles.sidebarItem + (selectedUser === user.username ? ' ' + styles.active : '')}
                                         >
-                                            {user.username}
+                                            <span 
+                                                className={styles.userName}
+                                                onClick={() => handleRecipientSelect(user.username)}
+                                            >
+                                                {user.username}
+                                            </span>
+                                            <button 
+                                                className={styles.videoCallButton}
+                                                onClick={(e) => {
+                                                    e.stopPropagation();
+                                                    startVideoCall(user.username);
+                                                }}
+                                                title="Start Video Call"
+                                            >
+                                                C
+                                            </button>
                                         </li>
                                     ))}
                             </ul>
